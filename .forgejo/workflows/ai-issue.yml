@@ -1,0 +1,27 @@
+name: AI Issue
+# Code Factory: Issue mit Label "ai-ready" -> Pull Request von ai-bot.
+# Aenderungswuensche: im PR einen Kommentar "/ai <was geaendert werden soll>" schreiben
+# (nur der Repo-Owner; Inline-Review-Kommentare werden mitgelesen).
+# Die Logik liegt zentral in tobiasga/code-factory. Einstellbar ueber Repo-Variablen:
+#   AI_MODEL (oder Secret AI_MODEL), TEST_CMD (Standard: npm test), AI_MAX_ROUNDS (Standard: 3)
+on:
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+
+jobs:
+  factory:
+    # Forgejo meldet "labeled" als label_updated; nur auf Label-Ereignisse bzw. /ai-Kommentare in PRs reagieren.
+    # Achtung: Diese Bedingung wird im zentralen Workflow erneut ausgewertet, dort ist event_name = workflow_call.
+    # Darum nur github.event.* verwenden, nicht github.event_name.
+    if: >-
+      ((github.event.action == 'labeled' || github.event.action == 'label_updated') && github.event.label.name == 'ai-ready') ||
+      (github.event.comment.id && github.event.issue.pull_request && startsWith(github.event.comment.body, '/ai') && github.event.comment.user.login == github.event.repository.owner.login)
+    uses: tobiasga/code-factory/.forgejo/workflows/ai-issue.yml@main
+    with:
+      model: ${{ vars.AI_MODEL }}
+      test_cmd: ${{ vars.TEST_CMD }}
+      max_rounds: ${{ vars.AI_MAX_ROUNDS }}
+      github_repo: ${{ vars.SYNC_GITHUB_REPO }}
+    secrets: inherit
