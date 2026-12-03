@@ -1,0 +1,17 @@
+name: GitHub-Sync
+# Code Factory: Standard-Branch zwischen diesem Forgejo-Repo und GitHub abgleichen (beide Richtungen).
+# Laeuft nach jedem Push/Merge auf main, taeglich und manuell. Vor jedem Factory-Lauf wird zusaetzlich synchronisiert.
+# Braucht Repo-Variable SYNC_GITHUB_REPO (owner/name) und Secret GH_SYNC_TOKEN (GitHub, Contents read/write).
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+jobs:
+  sync:
+    uses: tobiasga/code-factory/.forgejo/workflows/sync-github.yml@main
+    with:
+      github_repo: ${{ vars.SYNC_GITHUB_REPO }}
+    secrets: inherit
