@@ -1,0 +1,15 @@
+name: PR-Vorschau
+# Code Factory: jeder PR wird gebaut und unter http://<pi>:8080/_pr/<id> angezeigt (Link kommt als PR-Kommentar).
+# Beim Mergen/Schliessen wird die Vorschau geloescht.
+# Braucht Repo-Variablen PREVIEW_CMD (Build-Befehl) und PREVIEW_DIR (Ausgabeverzeichnis).
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+jobs:
+  preview:
+    uses: tobiasga/code-factory/.forgejo/workflows/preview.yml@main
+    with:
+      build_cmd: ${{ vars.PREVIEW_CMD }}
+      output_dir: ${{ vars.PREVIEW_DIR }}
+    secrets: inherit
