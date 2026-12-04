@@ -1,7 +1,7 @@
 name: AI Issue
 # Code Factory: Issue mit Label "ai-ready" -> Pull Request von ai-bot.
 # Aenderungswuensche: im PR einen Kommentar "/ai <was geaendert werden soll>" schreiben
-# (nur der Repo-Owner; Inline-Review-Kommentare werden mitgelesen).
+# (nur der Repo-Owner; Inline-Review-Kommentare werden mitgelesen). Nach dem Merge schliesst die Factory das Issue.
 # Die Logik liegt zentral in tobiasga/code-factory. Einstellbar ueber Repo-Variablen:
 #   AI_MODEL (oder Secret AI_MODEL), TEST_CMD (Standard: npm test), AI_MAX_ROUNDS (Standard: 3)
 on:
@@ -9,6 +9,8 @@ on:
     types: [labeled]
   issue_comment:
     types: [created]
+  pull_request:
+    types: [closed]
 
 jobs:
   factory:
@@ -17,7 +19,8 @@ jobs:
     # Darum nur github.event.* verwenden, nicht github.event_name.
     if: >-
       ((github.event.action == 'labeled' || github.event.action == 'label_updated') && github.event.label.name == 'ai-ready') ||
-      (github.event.comment.id && github.event.issue.pull_request && startsWith(github.event.comment.body, '/ai') && github.event.comment.user.login == github.event.repository.owner.login)
+      (github.event.comment.id && github.event.issue.pull_request && startsWith(github.event.comment.body, '/ai') && github.event.comment.user.login == github.event.repository.owner.login) ||
+      (github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'ai/issue-'))
     uses: tobiasga/code-factory/.forgejo/workflows/ai-issue.yml@main
     with:
       model: ${{ vars.AI_MODEL }}
