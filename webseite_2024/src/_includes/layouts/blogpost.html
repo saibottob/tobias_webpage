@@ -26,6 +26,48 @@ layout: layouts/base.html
       <span>Smart Energy &amp; Produktstrategie</span>
     </div>
   </div>
+
+  {%- set shareUrl = site.url + page.url -%}
+  <div class="post-share">
+    <span class="post-share-label">Beitrag teilen</span>
+    <div class="post-share-actions">
+      {# LinkedIn: share-offsite befuellt den Beitrag nicht mehr zuverlaessig; /feed/ mit Text enthaelt den Link direkt. #}
+      <a
+        class="post-share-link"
+        href="https://www.linkedin.com/feed/?shareActive=true&amp;text={{ (title + ' ' + shareUrl) | urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >LinkedIn</a>
+      <a
+        class="post-share-link"
+        href="https://wa.me/?text={{ (title + ' ' + shareUrl) | urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >WhatsApp</a>
+      <a
+        class="post-share-link"
+        href="https://twitter.com/intent/tweet?url={{ shareUrl | urlencode }}&amp;text={{ title | urlencode }}"
+        target="_blank"
+        rel="noopener noreferrer"
+      >X</a>
+      <a
+        class="post-share-link"
+        href="mailto:?subject={{ title | urlencode }}&amp;body={{ shareUrl | urlencode }}"
+      >E-Mail</a>
+      <button
+        type="button"
+        class="post-share-link"
+        data-copy-link="{{ shareUrl }}"
+        title="Link in die Zwischenablage kopieren"
+      ><span data-copy-link-label>Link kopieren</span></button>
+    </div>
+    <span
+      class="post-share-status"
+      data-copy-link-status
+      role="status"
+      aria-live="polite"
+    ></span>
+  </div>
 </div>
 
 <section class="section">

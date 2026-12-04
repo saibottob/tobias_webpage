@@ -187,6 +187,35 @@ function initFeedCopy() {
   });
 }
 
+/* ---------- Share post link ---------- */
+function initShareCopy() {
+  const buttons = $$("[data-copy-link]");
+  buttons.forEach((btn) => {
+    const label = $("[data-copy-link-label]", btn) || btn;
+    const status = btn.closest(".post-share")?.querySelector("[data-copy-link-status]");
+    const original = label.textContent.trim();
+    // Immer die kanonische Adresse teilen, nicht die aktuell angezeigte URL.
+    const url = btn.dataset.copyLink || $('link[rel="canonical"]')?.href || window.location.href;
+    let reset;
+
+    btn.addEventListener("click", async () => {
+      clearTimeout(reset);
+      try {
+        await copyText(url);
+        label.textContent = "Link kopiert";
+        if (status) status.textContent = "Link in die Zwischenablage kopiert.";
+      } catch {
+        label.textContent = original;
+        if (status) status.textContent = `Link: ${url}`;
+      }
+      reset = setTimeout(() => {
+        label.textContent = original;
+        if (status) status.textContent = "";
+      }, 3000);
+    });
+  });
+}
+
 /* ---------- Boot ---------- */
 try {
   initNav();
@@ -197,6 +226,7 @@ try {
   initGlow();
   initBlogFilter();
   initFeedCopy();
+  initShareCopy();
 
   const canvas = $("#hero-canvas");
   if (canvas && !reduceMotion) {
