@@ -23,7 +23,13 @@ description: Beiträge zu Energie, Technik und Gesellschaft
         <button class="blog-pill" data-category="Nachhaltigkeit">Nachhaltigkeit</button>
         <button class="blog-pill" data-category="Perspektiven">Perspektiven</button>
       </div>
-      <input class="blog-search" id="blog-search" type="search" placeholder="Beiträge durchsuchen…" aria-label="Beiträge durchsuchen" />
+      <div class="blog-tools-right">
+        <input class="blog-search" id="blog-search" type="search" placeholder="Beiträge durchsuchen…" aria-label="Beiträge durchsuchen" />
+        <a class="subscribe-link" href="#abonnieren" aria-label="Blog abonnieren – Feed-Reader und Feed-Adresse">
+          {% include "icons/rss.html" %}
+          Abonnieren
+        </a>
+      </div>
     </div>
 
     <div class="post-grid" id="blog-post-grid">
@@ -35,6 +41,59 @@ description: Beiträge zu Energie, Technik und Gesellschaft
 
     <div class="blog-empty-state" id="blog-empty-state" hidden>
       <p>Keine Beiträge gefunden.</p>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top: 0">
+  <div class="container">
+    <div class="subscribe-card" id="abonnieren" data-reveal>
+      <div class="subscribe-icon">
+        {% include "icons/rss.html" %}
+      </div>
+      <div class="subscribe-body">
+        <span class="eyebrow">Blog abonnieren</span>
+        <h2 class="subscribe-title">Neue Beiträge direkt im Feed-Reader</h2>
+        <p class="subscribe-text">
+          Der Blog erscheint auch als Atom-Feed – ohne Newsletter, ohne Tracking, ohne
+          E-Mail-Adresse. So bleibst du auf dem Laufenden:
+        </p>
+        <ol class="subscribe-steps">
+          <li>
+            <strong>Feed-Reader öffnen</strong> – zum Beispiel Feedly, Inoreader,
+            NetNewsWire oder Thunderbird.
+          </li>
+          <li>
+            <strong>Feed-Adresse einfügen</strong> –
+            <code>{{ site.url }}/feed.xml</code> (oder mit «Feed-Link kopieren»
+            in die Zwischenablage legen).
+          </li>
+          <li>
+            <strong>Fertig.</strong> Neue Beiträge erscheinen ab dann automatisch im
+            Reader.
+          </li>
+        </ol>
+      </div>
+      <div class="subscribe-actions">
+        <button
+          type="button"
+          class="btn btn--primary"
+          data-copy-feed
+          data-feed-url="{{ site.url }}/feed.xml"
+        >
+          <span data-copy-label>Feed-Link kopieren</span>
+        </button>
+        <a
+          class="subscribe-raw-link"
+          href="/feed.xml"
+          target="_blank"
+          rel="noopener"
+          title="Zeigt den reinen XML-Code des Feeds"
+        >
+          XML-Code direkt öffnen <span class="arrow">→</span>
+        </a>
+        <span class="subscribe-copy-status" data-copy-status role="status" aria-live="polite"></span>
+      </div>
     </div>
   </div>
 </section>

@@ -40,12 +40,36 @@
           </li>
         </ul>
       </div>
+      <div class="footer-subscribe">
+        <span class="footer-subscribe-label">Blog abonnieren</span>
+        <p class="footer-subscribe-text">
+          Neue Beiträge als Atom-Feed im Feed-Reader – ohne Newsletter und ohne
+          Tracking.
+        </p>
+        <button
+          type="button"
+          class="footer-subscribe-link"
+          data-copy-feed
+          data-feed-url="{{ site.url }}/feed.xml"
+          title="Feed-Adresse in die Zwischenablage kopieren"
+        >
+          {% include "icons/rss.html" %}
+          <span data-copy-label>Feed-Link kopieren</span>
+        </button>
+        <span
+          class="footer-subscribe-status"
+          data-copy-status
+          role="status"
+          aria-live="polite"
+        ></span>
+      </div>
       <nav class="footer-nav" aria-label="Footer">
         <a href="/">Home</a>
         <a href="/politics">Politik</a>
         <a href="/aboutme">Über mich</a>
         <a href="/blogs">Blog</a>
         <a href="/contact">Kontakt</a>
+        <a href="/blogs/#abonnieren">Blog abonnieren</a>
       </nav>
     </div>
     <div class="footer-bottom">

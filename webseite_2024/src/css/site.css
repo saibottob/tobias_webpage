@@ -160,6 +160,16 @@ body::before {
   font-weight: 600;
 }
 
+/* ============ Icons ============ */
+/* Feed-Glyphe (siehe _includes/icons/rss.html): immer quadratisch halten,
+   damit sie nicht gestaucht oder verzerrt wird. */
+.icon-rss {
+  display: block;
+  flex: none;
+  width: 1em;
+  height: 1em;
+}
+
 /* ============ Scroll progress ============ */
 #scroll-progress {
   position: fixed;
@@ -828,6 +838,152 @@ body::before {
   text-align: center;
   color: var(--text-mid);
 }
+.blog-tools-right {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+/* Unaufdringlicher Textlink: führt nur zur Erklärung weiter unten */
+.subscribe-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.35rem 0;
+  font-family: var(--font-m);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: color 0.25s;
+}
+.subscribe-link .icon-rss {
+  width: 1.25em;
+  height: 1.25em;
+  opacity: 0.75;
+  transition: opacity 0.25s;
+}
+.subscribe-link:hover {
+  color: var(--accent);
+}
+.subscribe-link:hover .icon-rss {
+  opacity: 1;
+}
+
+/* ============ Blog subscribe ============ */
+.subscribe-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1.5rem clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1.75rem, 4vw, 3rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(30rem 16rem at 100% 0%, var(--glow-1), transparent 70%),
+    var(--surface);
+  scroll-margin-top: 6rem;
+}
+.subscribe-icon {
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border-radius: var(--radius-md);
+  background: var(--amber);
+  color: #111;
+}
+.subscribe-icon .icon-rss {
+  width: 1.55rem;
+  height: 1.55rem;
+}
+.subscribe-title {
+  font-family: var(--font-d);
+  font-weight: 700;
+  line-height: 1.05;
+  text-transform: uppercase;
+  font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+  margin: 0.6rem 0 0.8rem;
+}
+.subscribe-text {
+  color: var(--text-mid);
+  max-width: 46rem;
+}
+.subscribe-steps {
+  margin-top: 1.25rem;
+  padding-left: 0;
+  counter-reset: subscribe-step;
+  display: grid;
+  gap: 0.7rem;
+  max-width: 46rem;
+}
+.subscribe-steps li {
+  position: relative;
+  padding-left: 2.35rem;
+  color: var(--text-mid);
+  font-size: 0.95rem;
+  counter-increment: subscribe-step;
+}
+.subscribe-steps li::before {
+  content: counter(subscribe-step);
+  position: absolute;
+  left: 0;
+  top: 0.05rem;
+  display: grid;
+  place-items: center;
+  width: 1.6rem;
+  height: 1.6rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  font-family: var(--font-m);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.subscribe-steps strong {
+  color: var(--text);
+}
+.subscribe-steps code {
+  font-family: var(--font-m);
+  font-size: 0.85em;
+  color: var(--text);
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.1rem 0.4rem;
+  overflow-wrap: anywhere;
+}
+.subscribe-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+.subscribe-actions .subscribe-copy-status {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+/* Roher XML-Code ist kein attraktives Ziel – bewusst zurückhaltend */
+.subscribe-raw-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.28em;
+  transition: color 0.2s;
+}
+.subscribe-raw-link:hover {
+  color: var(--text-soft);
+}
+.subscribe-raw-link .arrow {
+  transition: transform 0.3s var(--ease);
+}
+.subscribe-raw-link:hover .arrow {
+  transform: translateX(3px);
+}
 
 /* ============ Blog post ============ */
 .post-hero {
@@ -1331,6 +1487,52 @@ footer {
 .footer-nav a:hover {
   color: var(--accent);
 }
+.footer-subscribe {
+  display: grid;
+  align-content: start;
+  max-width: 20rem;
+}
+.footer-subscribe-label {
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+.footer-subscribe-text {
+  margin: 0.7rem 0 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-mid);
+}
+.footer-subscribe-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  justify-self: start;
+  padding: 0.45rem 1.05rem;
+  background: none;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  font: inherit;
+  font-size: 0.85rem;
+  color: var(--text-soft);
+  cursor: pointer;
+  transition: all 0.25s;
+}
+.footer-subscribe-link .icon-rss {
+  width: 1.1em;
+  height: 1.1em;
+}
+.footer-subscribe-link:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.footer-subscribe-status:not(:empty) {
+  margin-top: 0.55rem;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
 .footer-bottom {
   display: flex;
   flex-wrap: wrap;
@@ -1434,8 +1636,23 @@ footer {
   .blog-card--featured .blog-card-body {
     padding: 1.4rem 1.5rem 1.6rem;
   }
+  .blog-tools-right,
   .blog-search {
     width: 100%;
+  }
+  .subscribe-link {
+    justify-content: center;
+  }
+  .subscribe-card {
+    grid-template-columns: 1fr;
+  }
+  .subscribe-actions .btn {
+    width: 100%;
+    justify-content: center;
+  }
+  .subscribe-copy-status:not(:empty) {
+    width: 100%;
+    text-align: center;
   }
   .hero-hint,
   .hero-hud {
