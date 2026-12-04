@@ -5,3 +5,7 @@
 node_modules
 
 webseite_2024/dist
+
+# Local Claude Code state (not shared)
+.claude/worktrees/
+.claude/settings.local.json
