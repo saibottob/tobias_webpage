@@ -40,6 +40,22 @@ module.exports = function (eleventyConfig) {
     return v === "Politik" ? "Gesellschaft" : v;
   });
 
+  // Wandelt eine öffentliche LinkedIn-Beitrags-URL in die offizielle Embed-URL um.
+  eleventyConfig.addFilter("linkedinEmbed", function (url) {
+    const match = String(url || "").match(/(?:activity-|urn:li:activity:)(\d+)/);
+    return match
+      ? `https://www.linkedin.com/embed/feed/update/urn:li:activity:${match[1]}`
+      : "";
+  });
+
+  // Filtert die Social-Einträge nach Plattform (case-insensitiv).
+  eleventyConfig.addFilter("byPlatform", function (posts, platform) {
+    const wanted = String(platform || "").toLowerCase();
+    return (posts || []).filter(
+      (post) => String(post.platform || "").toLowerCase() === wanted
+    );
+  });
+
   eleventyConfig.addFilter("readingTime", function (html) {
     const words = String(html || "")
       .replace(/<[^>]*>/g, " ")

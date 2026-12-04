@@ -782,6 +782,51 @@ body::before {
   line-clamp: 4;
 }
 
+/* ============ LinkedIn embeds ============ */
+.social-embed-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
+  align-items: start;
+}
+.social-embed {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  min-width: 0;
+}
+/* Kompaktere Höhe: der Embed scrollt intern, die Seite bleibt ruhig. */
+.social-embed iframe {
+  width: 100%;
+  height: 460px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+}
+.social-embed-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--accent);
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+.social-embed-link .arrow {
+  transition: transform 0.3s var(--ease);
+}
+.social-embed-link:hover .arrow {
+  transform: translateX(4px);
+}
+.social-note {
+  margin-top: 1.5rem;
+  color: var(--text-muted);
+  font-size: 0.82rem;
+}
+.social-note a {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
 /* ============ Blog index ============ */
 .page-head {
   padding: 10rem 0 3rem;
@@ -1682,7 +1727,8 @@ footer {
 /* ============ Responsive ============ */
 @media (max-width: 960px) {
   .pillars,
-  .post-grid {
+  .post-grid,
+  .social-embed-grid {
     grid-template-columns: 1fr 1fr;
   }
   .about-hero-grid,
@@ -1723,8 +1769,12 @@ footer {
     font-size: 16px;
   }
   .pillars,
-  .post-grid {
+  .post-grid,
+  .social-embed-grid {
     grid-template-columns: 1fr;
+  }
+  .social-embed iframe {
+    height: 400px;
   }
   .blog-card--featured .blog-card-link {
     flex-direction: column;

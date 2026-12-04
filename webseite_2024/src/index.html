@@ -89,6 +89,59 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
   </div>
 </section>
 
+{% set linkedinPosts = social | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
+{% if linkedinPosts.length %}
+<section class="section" style="padding-top: 0">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow" data-reveal>Social Media</span>
+        <h2 class="h-section" data-reveal>Zuletzt geteilt</h2>
+        <p class="lead" data-reveal style="margin-top: 1rem">
+          Ausgewählte Beiträge von LinkedIn.
+        </p>
+      </div>
+      <a
+        href="{{ site.social.linkedin }}"
+        class="link-arrow"
+        target="_blank"
+        rel="noopener noreferrer"
+        data-reveal
+      >Profil besuchen <span class="arrow">→</span></a>
+    </div>
+
+    <div class="social-embed-grid">
+      {% for post in linkedinPosts | limit(3) %}
+        {% set embedUrl = post.url | linkedinEmbed %}
+        {% if embedUrl %}
+        <article class="social-embed" data-reveal>
+          <iframe
+            src="{{ embedUrl }}"
+            title="LinkedIn-Beitrag: {{ post.title }}"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer"
+          ></iframe>
+          <a
+            class="social-embed-link"
+            href="{{ post.url }}"
+            target="_blank"
+            rel="noopener noreferrer"
+          >Auf LinkedIn lesen <span class="arrow">→</span></a>
+        </article>
+        {% endif %}
+      {% endfor %}
+    </div>
+
+    <p class="social-note" data-reveal>
+      Beim Anzeigen der LinkedIn-Beiträge werden Inhalte von LinkedIn geladen.
+      Dabei können Cookies oder vergleichbare Technologien des Anbieters gesetzt
+      werden. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.
+    </p>
+  </div>
+</section>
+{% endif %}
+
 <section class="section cta-band" style="padding-top: 0">
   <div class="container">
     <div class="cta-card" data-reveal>
