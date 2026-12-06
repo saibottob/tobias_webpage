@@ -1,17 +1,17 @@
 # Deploy auf Hostpoint
 
-Ein Push auf `main`, der Dateien unter `webseite_2024/` oder den Deploy-Workflow ändert, baut die Seite und lädt nur den Build-Output per FTPS hoch. Derselbe Ablauf lässt sich unter **Actions** manuell starten. Änderungen nur an dieser Anleitung lösen keinen Deploy aus.
+Ein Push auf `main`, der Website-Dateien (z. B. unter `src/` oder `lib/`) oder den Deploy-Workflow ändert, baut die Seite und lädt nur den Build-Output per FTPS hoch. Derselbe Ablauf lässt sich unter **Actions** manuell starten. Änderungen nur an dieser Anleitung lösen keinen Deploy aus.
 
 ## Build
 
-Im Ordner `webseite_2024`:
+Im Repository-Root:
 
 ```bash
 npm ci
 npm run build
 ```
 
-`npm run build` führt Eleventy aus. Der Output steht in `webseite_2024/dist` (in `.eleventy.js` als `output: "dist"` festgelegt). Dieser Ordner steht in `.gitignore` und ist nicht im Repository. `npm start` ist nur der lokale Dev-Server.
+`npm run build` führt Eleventy aus. Der Output steht in `dist` (in `.eleventy.js` als `output: "dist"` festgelegt). Dieser Ordner steht in `.gitignore` und ist nicht im Repository. `npm start` ist nur der lokale Dev-Server.
 
 Node ist im Workflow auf Version 22 gesetzt. Eleventy 3.1.2 verlangt Node 18 oder neuer. Installiert wird exakt über `package-lock.json` (`npm ci`).
 
@@ -48,7 +48,7 @@ Wenn die Secrets schon vor dem Merge existieren, lädt der Merge sofort wirklich
 ## Was der Upload tut und was nicht
 
 - Protokoll: explizites FTPS auf Port 21 (`AUTH TLS`), Steuer- und Datenverbindung verschlüsselt. Das Zertifikat des Hostnamens wird geprüft. `FTP_SERVER` muss zum Zertifikat passen.
-- Hochgeladen wird nur der Inhalt von `webseite_2024/dist`, in den Zielordner hinein, nicht in einen Unterordner `dist`.
+- Hochgeladen wird nur der Inhalt von `dist`, in den Zielordner hinein, nicht in einen Unterordner `dist`.
 - Gleichnamige Dateien werden überschrieben. Dateien, die nur auf dem Server liegen (`.htaccess`, Statistiken, andere Domains, manuell hochgeladene Dateien), bleiben.
 - Es gibt kein `--delete` und kein `dangerous-clean-slate`. Ein Blogpost, der aus dem Repo verschwindet, bleibt online, bis er in FileZilla gelöscht wird.
 - Ein falscher, aber vorhandener Zielordner wird überschrieben. `www/` allein enthält die anderen Domains und wird vom Workflow abgelehnt. Vor dem ersten echten Lauf den Dry-Run machen und im Log prüfen, dass der Pfad der Website-Ordner ist und ein bekannter Blogpost vorkommt.

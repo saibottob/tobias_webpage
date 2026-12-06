@@ -64,7 +64,7 @@ dist/                         # Built output (git-ignored)
 **Data Sources**:
 
 - `src/experience/*.md` - Werdegang-Einträge mit `tags: experience`, gelesen über `collections.experience` (sortiert nach `startDate`, neueste zuerst)
-- `_data/social.json` - Manually curated LinkedIn posts for the homepage social embeds; see `webseite_2024/docs/social-beitraege.md`
+- `_data/social.json` - Manually curated LinkedIn posts for the homepage social embeds; see `docs/social-beitraege.md`
 - `_data/site.json` - Site metadata; `social.linkedin` holds the profile URL used for the social embeds, `social.x` the X profile link in footer and contact page
 - Markdown frontmatter - Each markdown file's YAML front matter becomes `post.data.*`
 
@@ -119,7 +119,7 @@ kategorie: technik # Politik wird in der Anzeige zu Gesellschaft
 
 3. Write content in Markdown below frontmatter
 
-Felder, `updated` und die SEO-Ausgabe: `webseite_2024/docs/blog-frontmatter.md`.
+Felder, `updated` und die SEO-Ausgabe: `docs/blog-frontmatter.md`.
 
 ### Adding a Social Post
 
@@ -135,7 +135,7 @@ Edit `src/_data/social.json` and add a new entry at the top:
 }
 ```
 
-The homepage shows the three newest LinkedIn posts with an activity ID as official LinkedIn embeds (compact height, three columns). Use only public post URLs with an activity ID; entries without one are skipped. X is not embedded because its timeline stays empty without login. X is only linked in the footer and on the contact page. Details: `webseite_2024/docs/social-beitraege.md`.
+The homepage shows the three newest LinkedIn posts with an activity ID as official LinkedIn embeds (compact height, three columns). Use only public post URLs with an activity ID; entries without one are skipped. X is not embedded because its timeline stays empty without login. X is only linked in the footer and on the contact page. Details: `docs/social-beitraege.md`.
 
 ### Adding Experience Entry
 

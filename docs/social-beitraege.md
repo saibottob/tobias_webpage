@@ -62,7 +62,7 @@ Danach:
 3. Prüfen, ob die URL eine Activity-ID enthält (`...activity-<id>-...`). Daraus erzeugt der Build die Embed-URL. Einträge ohne Activity-ID werden nicht angezeigt.
 4. `title` dient als Titel des Embeds und für die Barrierefreiheit.
 5. Die Liste auf drei aktuelle Einträge begrenzen. Auf der Startseite werden die drei neuesten angezeigt.
-6. `cd webseite_2024 && npm run build` ausführen und die Startseite prüfen.
+6. `npm run build` ausführen und die Startseite prüfen.
 
 X-Beiträge werden nicht mehr eingebunden. Das Profil ist im Footer und auf der Kontaktseite verlinkt.
 

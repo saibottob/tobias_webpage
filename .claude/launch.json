@@ -4,7 +4,7 @@
     {
       "name": "tobias_webpage",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["--prefix", "webseite_2024", "start"],
+      "runtimeArgs": ["start"],
       "port": 8080
     }
   ]

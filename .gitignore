@@ -4,7 +4,7 @@
 *.scss.map
 node_modules
 
-webseite_2024/dist
+dist
 
 # Local Claude Code state (not shared)
 .claude/worktrees/

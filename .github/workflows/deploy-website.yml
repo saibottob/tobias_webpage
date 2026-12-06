@@ -1,4 +1,4 @@
-# Baut die Eleventy-Seite und lädt nur webseite_2024/dist per explizitem FTPS hoch.
+# Baut die Eleventy-Seite und lädt nur dist per explizitem FTPS hoch.
 # Auf dem Server wird nichts gelöscht (kein clean-slate, kein mirror --delete).
 
 name: Website bauen und zu Hostpoint deployen
@@ -8,7 +8,11 @@ on:
     branches:
       - main
     paths:
-      - "webseite_2024/**"
+      - "src/**"
+      - "lib/**"
+      - ".eleventy.js"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/deploy-website.yml"
       - ".github/scripts/deploy-ftps.sh"
   workflow_dispatch:
@@ -31,9 +35,6 @@ jobs:
     name: Build und FTPS-Upload
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    defaults:
-      run:
-        working-directory: webseite_2024
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4
@@ -43,7 +44,7 @@ jobs:
         with:
           node-version: "22"
           cache: npm
-          cache-dependency-path: webseite_2024/package-lock.json
+          cache-dependency-path: package-lock.json
 
       - name: Abhängigkeiten installieren
         run: npm ci
@@ -52,7 +53,6 @@ jobs:
         run: npm run build
 
       - name: lftp installieren
-        working-directory: ${{ github.workspace }}
         run: sudo apt-get update && sudo apt-get install --yes lftp
 
       - name: Per FTPS hochladen
