@@ -74,7 +74,7 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
   </div>
 </section>
 
-<section class="section" id="werdegang" style="padding-top: 0">
+<section class="section section--flush-top" id="werdegang">
   <div class="container">
     <span class="eyebrow" data-reveal>Werdegang</span>
     <h2 class="h-section" data-reveal>Meine Reise</h2>
@@ -94,13 +94,13 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
   </div>
 </section>
 
-<section class="section" style="padding-top: 0" id="weiterbildung">
+<section class="section section--flush-top" id="weiterbildung">
   <div class="container">
     <span class="eyebrow" data-reveal>Weiterbildung &amp; Auftritte</span>
     <h2 class="h-section" data-reveal>Zertifiziert und auf der Bühne</h2>
     <div class="two-col">
       <div data-reveal>
-        <h3 class="eyebrow" style="margin-bottom: 1rem">Zertifikate</h3>
+        <h3 class="eyebrow eyebrow--heading">Zertifikate</h3>
         <div class="cred-list">
           {% for c in education.certificates %}
           <div class="cred">
@@ -112,7 +112,7 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
         </div>
       </div>
       <div data-reveal>
-        <h3 class="eyebrow" style="margin-bottom: 1rem">Kongresse &amp; Workshops</h3>
+        <h3 class="eyebrow eyebrow--heading">Kongresse &amp; Workshops</h3>
         <div class="cred-list">
           {% for e in education.events %}
           <div class="cred">
@@ -129,29 +129,29 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
   </div>
 </section>
 
-<section class="section" style="padding-top: 0">
+<section class="section section--flush-top">
   <div class="container">
     <span class="eyebrow" data-reveal>Kompetenzen</span>
     <h2 class="h-section" data-reveal>Was ich mitbringe</h2>
-    <div class="chips" style="margin-top: 2rem" data-reveal>
+    <div class="chips chips--spaced" data-reveal>
       {% for skill in skills %}<span class="chip">{{ skill.name }}</span>{% endfor %}
     </div>
   </div>
 </section>
 
-<section class="section" style="padding-top: 0">
+<section class="section section--flush-top">
   <div class="container">
     <span class="eyebrow" data-reveal>Ausgleich</span>
     <h2 class="h-section" data-reveal>Was mich sonst bewegt</h2>
     <div class="two-col">
       <div data-reveal>
-        <h3 class="eyebrow" style="margin-bottom: 1rem">Sport &amp; Bewegung</h3>
+        <h3 class="eyebrow eyebrow--heading">Sport &amp; Bewegung</h3>
         <div class="chips">
           <span class="chip">Golf</span><span class="chip">Handball</span><span class="chip">Gym</span><span class="chip">Velofahren</span><span class="chip">Wandern</span>
         </div>
       </div>
       <div data-reveal>
-        <h3 class="eyebrow" style="margin-bottom: 1rem">Wissen &amp; Neugier</h3>
+        <h3 class="eyebrow eyebrow--heading">Wissen &amp; Neugier</h3>
         <div class="chips">
           <span class="chip">Bücher lesen</span><span class="chip">Neues lernen</span><span class="chip">Technik verstehen</span>
         </div>

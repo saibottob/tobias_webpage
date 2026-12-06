@@ -30,12 +30,12 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
       <button type="button" id="hud-pause" class="hud-pause" aria-label="Animation pausieren" aria-pressed="false">❚❚</button>
     </div>
     <div aria-hidden="true">
-      <div class="hud-row" style="--dot:#f4c300"><i></i><span>Solar</span><output id="hud-pv">–</output></div>
-      <div class="hud-row" style="--dot:#ff7a59"><i></i><span>Verbrauch</span><output id="hud-load">–</output></div>
-      <div class="hud-row" style="--dot:#7ae582"><i></i><span>Speicher</span><output id="hud-soc">–</output></div>
-      <div class="hud-row" style="--dot:#5b7cff"><i></i><span>Netz</span><output id="hud-grid">–</output></div>
-      <div class="hud-row" style="--dot:#35c6f5"><i></i><span>Regenwasser</span><output id="hud-water">–</output></div>
-      <div class="hud-row" style="--dot:#b28dff"><i></i><span>Gemeinde</span><output id="hud-town">–</output></div>
+      <div class="hud-row hud-row--solar"><i></i><span>Solar</span><output id="hud-pv">–</output></div>
+      <div class="hud-row hud-row--load"><i></i><span>Verbrauch</span><output id="hud-load">–</output></div>
+      <div class="hud-row hud-row--storage"><i></i><span>Speicher</span><output id="hud-soc">–</output></div>
+      <div class="hud-row hud-row--grid"><i></i><span>Netz</span><output id="hud-grid">–</output></div>
+      <div class="hud-row hud-row--water"><i></i><span>Regenwasser</span><output id="hud-water">–</output></div>
+      <div class="hud-row hud-row--town"><i></i><span>Gemeinde</span><output id="hud-town">–</output></div>
     </div>
   </aside>
 </section>
@@ -45,7 +45,7 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
   <div class="container">
     <span class="eyebrow" data-reveal>Worum es geht</span>
     <h2 class="h-section" data-reveal>Technik trifft <span class="accent">Praxis.</span></h2>
-    <p class="lead" data-reveal style="margin-top: 1rem">
+    <p class="lead lead--spaced" data-reveal>
       Ich verbinde Smart-Energy-Know-how mit pragmatischer Umsetzung – im
       Beruf wie in der Gesellschaft.
     </p>
@@ -72,7 +72,7 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
   </div>
 </section>
 
-<section class="section" style="padding-top: 0">
+<section class="section section--flush-top">
   <div class="container">
     <div class="section-head">
       <div>
@@ -91,13 +91,13 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
 
 {% set linkedinPosts = social.posts | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
 {% if linkedinPosts.length %}
-<section class="section" style="padding-top: 0">
+<section class="section section--flush-top">
   <div class="container">
     <div class="section-head">
       <div>
         <span class="eyebrow" data-reveal>Social Media</span>
         <h2 class="h-section" data-reveal>Zuletzt geteilt</h2>
-        <p class="lead" data-reveal style="margin-top: 1rem">
+        <p class="lead lead--spaced" data-reveal>
           Ausgewählte Beiträge von LinkedIn.
         </p>
       </div>
@@ -142,13 +142,13 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
 </section>
 {% endif %}
 
-<section class="section cta-band" style="padding-top: 0">
+<section class="section cta-band section--flush-top">
   <div class="container">
     <div class="cta-card" data-reveal>
       <div>
         <span class="eyebrow">Austausch</span>
         <h2 class="h-section">Eine Idee oder <span class="accent">Frage?</span></h2>
-        <p class="lead" style="margin-top: 0.8rem">Ob Smart Energy, Technik oder Gemeinde – ich freue mich auf den Austausch.</p>
+        <p class="lead">Ob Smart Energy, Technik oder Gemeinde – ich freue mich auf den Austausch.</p>
       </div>
       <a href="/contact" class="btn btn--primary">Kontakt aufnehmen <span class="arrow">→</span></a>
     </div>

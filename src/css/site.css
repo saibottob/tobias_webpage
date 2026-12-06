@@ -57,6 +57,10 @@ button {
 .section {
   padding: var(--section-y) 0;
 }
+/* Section, die direkt an Hero oder Page-Head anschliesst. */
+.section--flush-top {
+  padding-top: 0;
+}
 
 /* ============ Accessibility ============ */
 /* Skip-Link: erster Tab-Stopp, sichtbar sobald er den Fokus hat. */
@@ -125,6 +129,10 @@ body::before {
   height: 1px;
   background: var(--accent);
 }
+/* Unterüberschrift über einer Liste oder einem Raster. */
+.eyebrow--heading {
+  margin-bottom: 1rem;
+}
 .h-display {
   font-family: var(--font-d);
   font-weight: 800;
@@ -145,6 +153,17 @@ body::before {
   font-size: clamp(1.05rem, 1.6vw, 1.25rem);
   color: var(--text-mid);
   max-width: 38rem;
+}
+.lead--spaced {
+  margin-top: 1rem;
+}
+.lead--spaced-lg {
+  margin-top: 1.5rem;
+}
+/* Einleitungsabsatz direkt unter dem Page-Head. */
+.lead--intro {
+  max-width: 46rem;
+  color: var(--text);
 }
 .accent {
   color: var(--accent);
@@ -173,6 +192,10 @@ body::before {
 .btn:hover {
   transform: translateY(-2px);
   border-color: var(--text);
+}
+/* Aktionszeile unter einem Textabschnitt. */
+.btn-row {
+  margin-top: 2rem;
 }
 .btn--primary {
   background: var(--amber);
@@ -580,6 +603,25 @@ body::before {
   gap: 0.5rem;
   padding: 0.1rem 0;
 }
+/* Farben der Messwert-Punkte im HUD. */
+.hud-row--solar {
+  --dot: #f4c300;
+}
+.hud-row--load {
+  --dot: #ff7a59;
+}
+.hud-row--storage {
+  --dot: #7ae582;
+}
+.hud-row--grid {
+  --dot: #5b7cff;
+}
+.hud-row--water {
+  --dot: #35c6f5;
+}
+.hud-row--town {
+  --dot: #b28dff;
+}
 .hud-row i {
   width: 8px;
   height: 8px;
@@ -609,6 +651,9 @@ body::before {
 .hud-pause:hover {
   color: var(--text);
   border-color: var(--text);
+}
+.cta-card .lead {
+  margin-top: 0.8rem;
 }
 .cta-card {
   display: flex;
@@ -1320,6 +1365,9 @@ body::before {
   flex-wrap: wrap;
   gap: 0.5rem;
 }
+.chips--spaced {
+  margin-top: 2rem;
+}
 .chip {
   padding: 0.4rem 0.95rem;
   border: 1px solid var(--border-strong);
@@ -1604,6 +1652,9 @@ body::before {
   line-height: 1.02;
   font-size: clamp(2rem, 5vw, 4rem);
   max-width: 60rem;
+}
+.quote--spaced {
+  margin-top: 1.2rem;
 }
 
 /* ============ Contact ============ */
