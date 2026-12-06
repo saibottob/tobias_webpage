@@ -1,0 +1,19 @@
+{#-
+  Social-Media-Profil-Links, gemeinsam genutzt von Footer und Kontaktseite.
+  Die Liste kommt aus src/_data/social.json (Feld `profiles`), damit ein neues
+  Netzwerk nur einen Dateneintrag und ein Icon unter src/assets/images/ braucht.
+-#}
+<ul class="social-media-links">
+  {% for profile in social.profiles %}
+    <li>
+      <a
+        href="{{ profile.url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="{{ profile.platform }}"
+      >
+        <img src="/assets/images/{{ profile.icon }}" alt="" />
+      </a>
+    </li>
+  {% endfor %}
+</ul>

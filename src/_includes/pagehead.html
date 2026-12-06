@@ -1,0 +1,24 @@
+{#-
+  Wiederverwendbarer Seitenkopf für Unterseiten.
+
+  Erwartet ein `pagehead`-Objekt mit:
+    eyebrow  – kleine Überschrift über dem Titel (Pflicht)
+    title    – Titeltext ohne Akzentwort (Pflicht)
+    lead     – optionaler Einleitungstext
+    accent   – optionales Akzentwort, wird im Titel mit .accent ergänzt
+    tall     – optional, setzt die Mindesthöhe der Kontaktseite
+
+  Zusätzlicher Inhalt innerhalb des Containers (z. B. Kontakt-Mail und
+  Social-Links) kann über `pageheadExtra` als vorgerendertes HTML übergeben
+  werden.
+-#}
+<section class="page-head{% if pagehead.tall %} page-head--tall{% endif %}">
+  <div class="container">
+    <span class="eyebrow">{{ pagehead.eyebrow }}</span>
+    <h1 class="h-display page-head-title">
+      {{ pagehead.title }}{% if pagehead.accent %} <span class="accent">{{ pagehead.accent }}</span>{% endif %}
+    </h1>
+    {% if pagehead.lead %}<p class="lead">{{ pagehead.lead }}</p>{% endif %}
+    {% if pageheadExtra %}{{ pageheadExtra | safe }}{% endif %}
+  </div>
+</section>

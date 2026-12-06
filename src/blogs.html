@@ -4,13 +4,12 @@ title: Blog – Tobias Gatschet
 description: Beiträge zu Energie, Technik und Gesellschaft
 ---
 
-<section class="page-head">
-  <div class="container">
-    <span class="eyebrow">Alle Beiträge</span>
-    <h1 class="h-display" style="font-size: clamp(3.2rem, 9vw, 7rem); margin-top: 1rem">Blog</h1>
-    <p class="lead">Gedanken zu Energie, Technik und Gesellschaft – pragmatisch und auf den Punkt.</p>
-  </div>
-</section>
+{% set pagehead = {
+  eyebrow: "Alle Beiträge",
+  title: "Blog",
+  lead: "Gedanken zu Energie, Technik und Gesellschaft – pragmatisch und auf den Punkt."
+} %}
+{% include "pagehead.html" %}
 
 <section class="section" style="padding-top: 0">
   <div class="container">

@@ -4,13 +4,12 @@ title: Datenschutzerklärung – Tobias Gatschet
 description: Wie diese Website mit Personendaten umgeht – Hosting bei Hostpoint, Server-Logs, anonyme Statistik mit GoatCounter, eingebettete Social-Media-Beiträge und Kontakt per E-Mail.
 ---
 
-<section class="page-head">
-  <div class="container">
-    <span class="eyebrow">Rechtliches</span>
-    <h1 class="h-display" style="font-size: clamp(3.2rem, 9vw, 7rem); margin-top: 1rem">Datenschutz</h1>
-    <p class="lead">Transparent und sparsam: Hier erfährst du, welche Daten beim Besuch dieser Website bearbeitet werden – und welche nicht.</p>
-  </div>
-</section>
+{% set pagehead = {
+  eyebrow: "Rechtliches",
+  title: "Datenschutz",
+  lead: "Transparent und sparsam: Hier erfährst du, welche Daten beim Besuch dieser Website bearbeitet werden – und welche nicht."
+} %}
+{% include "pagehead.html" %}
 
 <section class="section" style="padding-top: 0">
   <div class="container">

@@ -4,16 +4,13 @@ title: Perspektiven – Tobias Gatschet
 description: Meine Perspektiven auf Technologie, Energie und Zusammenarbeit
 ---
 
-<section class="page-head">
-  <div class="container">
-    <span class="eyebrow">Politik</span>
-    <h1 class="h-display" style="font-size: clamp(3.2rem, 9vw, 7rem); margin-top: 1rem">Meine <span class="accent">Perspektiven</span></h1>
-    <p class="lead">
-      Liberal, pragmatisch, lösungsorientiert – meine Sicht auf Energie,
-      Wirtschaft und Zusammenarbeit im Alltag.
-    </p>
-  </div>
-</section>
+{% set pagehead = {
+  eyebrow: "Politik",
+  title: "Meine",
+  accent: "Perspektiven",
+  lead: "Liberal, pragmatisch, lösungsorientiert – meine Sicht auf Energie, Wirtschaft und Zusammenarbeit im Alltag."
+} %}
+{% include "pagehead.html" %}
 
 <section class="section" style="padding-top: 0">
   <div class="container">

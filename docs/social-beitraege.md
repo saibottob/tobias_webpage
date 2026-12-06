@@ -13,7 +13,7 @@ Die Idee war, die letzten Beiträge von LinkedIn und X direkt auf der Website zu
 
 - Für einzelne **öffentliche** Beiträge bietet LinkedIn einen Einbettungscode an. Der Embed lädt Inhalte von LinkedIn und kann Cookies bzw. vergleichbare Technologien des Anbieters auslösen.
 - Für ein **persönliches Profil** gibt es keine offizielle, öffentlich nutzbare Timeline oder API, die die neuesten Beiträge automatisch liefert. Der Zugriff auf die LinkedIn-API ist auf Partnerprogramme beschränkt.
-- Eine automatische, offizielle Feed-Lösung für ein persönliches Profil ist damit nicht verfügbar. Deshalb werden ausgewählte Beiträge manuell in `src/_data/social.json` gepflegt und einzeln eingebettet.
+- Eine automatische, offizielle Feed-Lösung für ein persönliches Profil ist damit nicht verfügbar. Deshalb werden ausgewählte Beiträge manuell im Feld `posts` von `src/_data/social.json` gepflegt und einzeln eingebettet.
 
 ### Widget eines Drittanbieters (verworfen)
 
@@ -34,16 +34,16 @@ Die Idee war, die letzten Beiträge von LinkedIn und X direkt auf der Website zu
 ## Umsetzung
 
 - `src/index.html` enthält den Abschnitt «Zuletzt geteilt» ohne Tabs. Er zeigt ausschliesslich LinkedIn-Embeds.
-- Die drei neuesten Einträge aus `src/_data/social.json` mit einer LinkedIn-Activity-ID werden als offizielle Embeds ausgegeben. Die Embed-URL wird mit dem Filter `linkedinEmbed` aus der öffentlichen Beitrags-URL erzeugt.
+- Die drei neuesten Einträge aus dem Feld `posts` von `src/_data/social.json` mit einer LinkedIn-Activity-ID werden als offizielle Embeds ausgegeben. Die Embed-URL wird mit dem Filter `linkedinEmbed` aus der öffentlichen Beitrags-URL erzeugt.
 - Die Embeds sind bewusst kompakt (460 px hoch, mobil 400 px) und stehen in drei Spalten. Die Höhe wurde reduziert, die Breite der Embeds bleibt unverändert; der Embed scrollt bei langen Beiträgen intern.
 - Einträge ohne öffentliche LinkedIn-URL mit Activity-ID werden nicht angezeigt. Für den Abschnitt nur öffentliche LinkedIn-Beitrags-URLs erfassen.
-- Die Profil-URL liegt in `src/_data/site.json` unter `social.linkedin`.
+- Die Profil-Links (LinkedIn, X, Instagram, Facebook) liegen im Feld `profiles` von `src/_data/social.json`. Footer und Kontaktseite rendern sie über das gemeinsame Include `_includes/social-links.html`; ein neues Netzwerk braucht nur einen Eintrag in `profiles` und ein Icon unter `src/assets/images/`.
 - Die Gestaltung liegt in `src/css/site.css` bei «LinkedIn embeds».
 - Die Datenschutzerklärung weist auf die eingebetteten LinkedIn-Inhalte und die möglichen Cookies hin und hält fest, dass von X keine Inhalte eingebettet werden.
 
 ## Beiträge pflegen
 
-Neuen LinkedIn-Beitrag oben in `src/_data/social.json` ergänzen:
+Neuen LinkedIn-Beitrag oben im Feld `posts` von `src/_data/social.json` ergänzen:
 
 ```json
 {

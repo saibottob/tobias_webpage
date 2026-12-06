@@ -89,7 +89,7 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
   </div>
 </section>
 
-{% set linkedinPosts = social | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
+{% set linkedinPosts = social.posts | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
 {% if linkedinPosts.length %}
 <section class="section" style="padding-top: 0">
   <div class="container">
@@ -102,7 +102,7 @@ description: Wege finden statt Gründe suchen – für Energie, Technik und Gese
         </p>
       </div>
       <a
-        href="{{ site.social.linkedin }}"
+        href="{{ social.profiles | profileUrl('LinkedIn') }}"
         class="link-arrow"
         target="_blank"
         rel="noopener noreferrer"

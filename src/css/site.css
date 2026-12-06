@@ -873,6 +873,13 @@ body::before {
 .page-head {
   padding: 10rem 0 3rem;
 }
+.page-head--tall {
+  min-height: 80svh;
+}
+.page-head-title {
+  font-size: clamp(3.2rem, 9vw, 7rem);
+  margin-top: 1rem;
+}
 .page-head .lead {
   margin-top: 1.2rem;
 }
@@ -1282,6 +1289,10 @@ body::before {
   gap: 4rem;
   align-items: center;
 }
+.about-hero .h-display {
+  font-size: clamp(3rem, 8vw, 6.5rem);
+  margin-top: 1rem;
+}
 .about-hero .lead {
   margin: 1.5rem 0 2rem;
 }
@@ -1496,6 +1507,10 @@ body::before {
 /* ============ Experience detail ============ */
 .xp-hero {
   padding: 9rem 0 3rem;
+}
+.xp-hero .h-display {
+  font-size: clamp(3rem, 8vw, 6rem);
+  margin-top: 1rem;
 }
 .xp-position {
   margin-top: 1rem;

@@ -4,13 +4,12 @@ title: Impressum – Tobias Gatschet
 description: Impressum der Website von Tobias Gatschet mit Angaben zur verantwortlichen Person sowie Hinweisen zu Haftung und Urheberrecht.
 ---
 
-<section class="page-head">
-  <div class="container">
-    <span class="eyebrow">Rechtliches</span>
-    <h1 class="h-display" style="font-size: clamp(3.2rem, 9vw, 7rem); margin-top: 1rem">Impressum</h1>
-    <p class="lead">Angaben zur verantwortlichen Person und Hinweise zu Inhalten, Links und Urheberrecht.</p>
-  </div>
-</section>
+{% set pagehead = {
+  eyebrow: "Rechtliches",
+  title: "Impressum",
+  lead: "Angaben zur verantwortlichen Person und Hinweise zu Inhalten, Links und Urheberrecht."
+} %}
+{% include "pagehead.html" %}
 
 <section class="section" style="padding-top: 0">
   <div class="container">

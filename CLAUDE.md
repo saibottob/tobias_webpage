@@ -64,8 +64,8 @@ dist/                         # Built output (git-ignored)
 **Data Sources**:
 
 - `src/experience/*.md` - Werdegang-Einträge mit `tags: experience`, gelesen über `collections.experience` (sortiert nach `startDate`, neueste zuerst)
-- `_data/social.json` - Manually curated LinkedIn posts for the homepage social embeds; see `docs/social-beitraege.md`
-- `_data/site.json` - Site metadata; `social.linkedin` holds the profile URL used for the social embeds, `social.x` the X profile link in footer and contact page
+- `_data/social.json` - Social profile links (`profiles`, used by footer/contact via `_includes/social-links.html`) and manually curated LinkedIn posts (`posts`) for the homepage social embeds; see `docs/social-beitraege.md`
+- `_data/site.json` - Site metadata (URL, author, language, Feed-Titel, GoatCounter-ID); Social-Profil-Links liegen in `_data/social.json` (`profiles`)
 - `_data/build.js` - Build-Datum: `build.year` (Jahr im Footer-Copyright, wird bei jedem Build neu gesetzt) und `build.date` (ISO-Zeitstempel des Builds)
 - Markdown frontmatter - Each markdown file's YAML front matter becomes `post.data.*`
 
@@ -124,7 +124,7 @@ Felder, `updated` und die SEO-Ausgabe: `docs/blog-frontmatter.md`.
 
 ### Adding a Social Post
 
-Edit `src/_data/social.json` and add a new entry at the top:
+Edit `src/_data/social.json` and add a new entry at the top of the `posts` array:
 
 ```json
 {
@@ -136,7 +136,7 @@ Edit `src/_data/social.json` and add a new entry at the top:
 }
 ```
 
-The homepage shows the three newest LinkedIn posts with an activity ID as official LinkedIn embeds (compact height, three columns). Use only public post URLs with an activity ID; entries without one are skipped. X is not embedded because its timeline stays empty without login. X is only linked in the footer and on the contact page. Details: `docs/social-beitraege.md`.
+The homepage shows the three newest LinkedIn posts with an activity ID as official LinkedIn embeds (compact height, three columns). Use only public post URLs with an activity ID; entries without one are skipped. X is not embedded because its timeline stays empty without login. X is only linked in the footer and on the contact page. Social profile links live in `social.profiles` and are rendered by `_includes/social-links.html`; only that data entry and an icon are needed for a new network. Details: `docs/social-beitraege.md`.
 
 ### Adding Experience Entry
 
@@ -164,7 +164,7 @@ Entries are automatically sorted by `startDate` (newest first).
 
 ### Styling a New Page
 
-1. Create `src/pages/newpage.html` with frontmatter: `newpagecss: true`
+1. Create `src/pages/newpage.html` with frontmatter and use `{% include "pagehead.html" %}` with a `pagehead` object (`eyebrow`, `title`, optional `lead`/`accent`/`tall`) for the page header
 2. Create `src/css/newpage.css`
 3. Import in layout or reference via frontmatter
 4. Use CSS variables for consistency
