@@ -1901,6 +1901,78 @@ footer {
     justify-content: center;
   }
 }
+/* ============ Touch targets (mobile) ============ */
+/* WCAG 2.5.8 / Apple HIG: interaktive Ziele mindestens 44 x 44 px. */
+@media (max-width: 768px) {
+  .nav-brand,
+  .nav-links a,
+  .link-arrow,
+  .social-embed-link,
+  .blog-pill,
+  .blog-search,
+  .subscribe-link,
+  .subscribe-raw-link,
+  .post-back,
+  .post-share-link,
+  .footer-nav a,
+  .footer-subscribe-link,
+  .footer-bottom a,
+  .post-content a,
+  .xp-content a,
+  .legal a,
+  .prose a,
+  .social-note a {
+    min-height: 44px;
+  }
+
+  .nav-brand,
+  .nav-links a,
+  .link-arrow,
+  .social-embed-link,
+  .blog-pill,
+  .subscribe-link,
+  .subscribe-raw-link,
+  .post-back,
+  .post-share-link,
+  .footer-nav a,
+  .footer-subscribe-link,
+  .footer-bottom a,
+  .post-content a,
+  .xp-content a,
+  .legal a,
+  .prose a,
+  .social-note a {
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .post-share-link {
+    min-width: 44px;
+  }
+
+  .nav-links a,
+  .footer-nav a {
+    display: flex;
+  }
+
+  .footer-nav {
+    gap: 0.15rem;
+  }
+
+  .footer-bottom {
+    align-items: center;
+  }
+
+  .btn {
+    min-height: 44px;
+  }
+
+  .hud-pause {
+    width: 44px;
+    height: 44px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
