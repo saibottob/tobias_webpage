@@ -45,7 +45,14 @@ function initTheme() {
 /* ---------- Scroll reveals (Motion) ---------- */
 function initReveals() {
   const items = $$("[data-reveal]");
-  if (reduceMotion || !M) return;
+  if (reduceMotion) return;
+  // Motion.js kann blockiert sein oder gar nicht laden. Dann darf die
+  // `js`-Klasse nicht stehen bleiben, sonst bleiben alle Reveal-Inhalte
+  // unsichtbar (opacity: 0 in site.css).
+  if (!M || typeof M.inView !== "function" || typeof M.animate !== "function") {
+    document.documentElement.classList.remove("js");
+    return;
+  }
   items.forEach((el, i) => {
     M.inView(
       el,
