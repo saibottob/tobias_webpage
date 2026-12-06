@@ -2,6 +2,8 @@
 
 Ein Push auf `main`, der Website-Dateien (z. B. unter `src/` oder `lib/`) oder den Deploy-Workflow ändert, baut die Seite und lädt nur den Build-Output per FTPS hoch. Derselbe Ablauf lässt sich unter **Actions** manuell starten. Änderungen nur an dieser Anleitung lösen keinen Deploy aus.
 
+Wie dieser Workflow mit den Forgejo-Workflows (KI-Issues, PR-Vorschau, GitHub-Sync) zusammenspielt, steht in [`docs/ci-deployment.md`](ci-deployment.md).
+
 ## Build
 
 Im Repository-Root:

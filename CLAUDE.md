@@ -197,10 +197,38 @@ Edit `src/_includes/basenavigation.html` - add `<li>` to the `<ul>` in `.nav-lin
 
 ## Git Workflow Notes
 
-- Branch: `new-website` (currently active feature branch)
-- Main branch: `main` (production)
-- Recent changes: FDP design overhaul, About-Me timeline refactor, homepage hero redesign
-- No automatic deployments configured - manual build and push to dist required
+- Main branch: `main` (production); it is mirrored between Forgejo and GitHub in both directions (`sync-github.yml`)
+- The AI factory and PR previews run on Forgejo, the deploy runs on GitHub Actions
+- Deploy is automatic: a push on `main` touching website paths builds the site and uploads `dist` to Hostpoint
+- Details: [CI und Deployment](#ci-und-deployment), `docs/ci-deployment.md`, `docs/deploy-hostpoint.md`
+
+## CI und Deployment
+
+Two CI systems run side by side. The full description (triggers, secrets, labels, sync direction) is in `docs/ci-deployment.md`; this is the summary:
+
+| Workflow | System | Trigger | Effect |
+| --- | --- | --- | --- |
+| `deploy-website.yml` | GitHub | Push on `main` with changes under `src/`, `lib/`, `.eleventy.js`, `package*.json` or the workflow itself; manual run with optional dry-run | `npm ci` + `npm run build`, FTPS upload of `dist` to Hostpoint |
+| `ai-issue.yml` | Forgejo | Label `ai-ready` on an issue, `/ai <text>` comment in a PR (owner only), merge of an `ai/issue-*` PR | AI implements on branch `ai/issue-<n>`, opens a PR, tests with `TEST_CMD` |
+| `preview.yml` | Forgejo | PR opened, updated, reopened, closed | Builds and serves the PR at `http://<pi>:8080/_pr/<id>` |
+| `sync-github.yml` | Forgejo | Push on `main`, daily 03:17 UTC, manual | Mirrors `main` between Forgejo and GitHub, both directions |
+
+The four Forgejo files are thin wrappers around reusable workflows in `tobiasga/code-factory@main`; the logic (including label transitions) lives there, not in this repo.
+
+**Labels** (set on the Forgejo issue): `ai-ready` starts the bot immediately (the whole issue text is the prompt, so only set it when the issue is complete), `ai-working` while running, `ai-done` after PR merge and issue close, `ai-failed` when the run gave up (e.g. tests not green after `AI_MAX_ROUNDS`).
+
+**Variables/Secrets (names only)**
+
+- Forgejo — Settings → Actions: variables `AI_MODEL`, `TEST_CMD`, `AI_MAX_ROUNDS`, `PREVIEW_CMD`, `PREVIEW_DIR`, `SYNC_GITHUB_REPO`; secret `GH_SYNC_TOKEN`
+- GitHub — Settings → Secrets and variables → Actions: secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (see `docs/deploy-hostpoint.md`)
+- In this repo `TEST_CMD` should be `npm ci && npm run build` and `PREVIEW_DIR` `dist`; `package.json` has no real `test` script, so the factory default `npm test` fails.
+
+Locally run the same check as CI:
+
+```bash
+cd webseite_2024   # symlink to the repo root
+npm ci && npm run build
+```
 
 ## Notes for Next Sessions
 
