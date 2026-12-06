@@ -33,7 +33,7 @@ src/
 │   │   └── blogpost.html     # Blog post template
 │   ├── basenavigation.html   # Navigation component
 │   └── footer.html           # Footer component
-├── _data/                    # Global data (site, social, education, skills)
+├── _data/                    # Global data (site, social, education, skills, build)
 ├── blog/                     # Blog posts (Markdown files with frontmatter)
 ├── experience/               # Experience entries (Markdown, tags: experience)
 ├── css/
@@ -66,6 +66,7 @@ dist/                         # Built output (git-ignored)
 - `src/experience/*.md` - Werdegang-Einträge mit `tags: experience`, gelesen über `collections.experience` (sortiert nach `startDate`, neueste zuerst)
 - `_data/social.json` - Manually curated LinkedIn posts for the homepage social embeds; see `docs/social-beitraege.md`
 - `_data/site.json` - Site metadata; `social.linkedin` holds the profile URL used for the social embeds, `social.x` the X profile link in footer and contact page
+- `_data/build.js` - Build-Datum: `build.year` (Jahr im Footer-Copyright, wird bei jedem Build neu gesetzt) und `build.date` (ISO-Zeitstempel des Builds)
 - Markdown frontmatter - Each markdown file's YAML front matter becomes `post.data.*`
 
 **Template Hierarchy**:
