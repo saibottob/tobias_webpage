@@ -6,7 +6,7 @@ description: "Mietende und Stockwerkeigentümer sollen künftig eine Lade-Grundi
 permalink: "/blog/recht-auf-laden/"
 image: /assets/images/blogposts/recht-auf-laden.webp
 tags: blog
-kategorie: technik
+kategorie: Technik
 ---
 
 Ich wohne zur Miete und fahre ein Elektroauto. In unserer Tiefgarage kann ich trotzdem nicht laden, denn die Vermieter installieren keine Lademöglichkeit. Und das ist nicht nur bei mir so, sondern in der ganzen Siedlung.

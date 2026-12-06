@@ -6,6 +6,7 @@ const {
   feedUpdated,
   createImageDimensions,
   warnIncompleteBlogPosts,
+  warnUnknownBlogCategories,
   sitemapEntries,
   jsonld,
 } = require("./lib/seo");
@@ -83,6 +84,7 @@ module.exports = function (eleventyConfig) {
       return b.date - a.date; // Neueste zuerst
     });
     warnIncompleteBlogPosts(posts);
+    warnUnknownBlogCategories(posts);
     return posts;
   });
 

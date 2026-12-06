@@ -6,7 +6,7 @@ description: "Die geplante temporäre Mehrwertsteuer-Erhöhung ist ein Nullsumme
 permalink: "/blog/ahv-rente-mehrwertsteuer/"
 image: /assets/images/blogposts/ahv-rente-mwst.jpg
 tags: blog
-kategorie: Politik
+kategorie: Gesellschaft
 ---
 
 ## Das Problem mit der 13. AHV-Rente

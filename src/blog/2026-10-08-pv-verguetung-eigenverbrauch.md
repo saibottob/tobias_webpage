@@ -2,11 +2,11 @@
 layout: layouts/blogpost.html
 title: PV-Vergütung im Sinkflug – Warum sich Solarstrom vor allem selbst genutzt lohnt
 date: 2026-10-08
-description: Die Vergütung für eingespeisten Solarstrom ist 2026 um rund ein Viertel gesunken, und ab 2027 zählt der Börsenpreis. So machst du mit Wärmepumpe, Batterie und E-Auto mehr aus deinem Solarstrom.
+description: "Die Vergütung für eingespeisten Solarstrom ist 2026 um rund ein Viertel gesunken, und ab 2027 zählt der Börsenpreis. So machst du mit Wärmepumpe, Batterie und E-Auto mehr aus deinem Solarstrom."
 permalink: "/blog/pv-verguetung-eigenverbrauch/"
 image: /assets/images/blogposts/pv-verguetung.webp
 tags: blog
-kategorie: technik
+kategorie: Technik
 ---
 
 Für viele Solaranlagen ändert sich die Rechnung erneut. Ab dem 1. Januar 2027 richtet sich die Vergütung für eingespeisten Strom nach dem Marktpreis zum Zeitpunkt der Einspeisung, sofern Netzbetreiber und Produzent nichts anderes vereinbaren. Das hat der Bundesrat im Mai beschlossen. Und schon 2026 brachte einen deutlichen Einschnitt: Laut einer Umfrage des VESE bei den 30 grössten Netzbetreibern sanken die Vergütungen gegenüber 2025 um rund 25 Prozent, auf im Mittel etwa 9.6 Rp./kWh inklusive Herkunftsnachweis (HKN) für Anlagen bis 30 kW.

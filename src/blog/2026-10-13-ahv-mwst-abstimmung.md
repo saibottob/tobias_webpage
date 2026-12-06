@@ -2,11 +2,11 @@
 layout: layouts/blogpost.html
 title: "13. AHV-Rente: Nein zur Mehrwertsteuer-Erhöhung – Ja zu echten Reformen"
 date: 2026-10-13
-description: Am 29. November stimmen wir über 0,4 Prozentpunkte mehr Mehrwertsteuer für die 13. AHV-Rente ab. Warum ich Nein stimme und was die AHV stattdessen braucht.
+description: "Am 29. November stimmen wir über 0,4 Prozentpunkte mehr Mehrwertsteuer für die 13. AHV-Rente ab. Warum ich Nein stimme und was die AHV stattdessen braucht."
 permalink: "/blog/ahv-mwst-abstimmung-2026/"
 image: /assets/images/blogposts/mwst-nein.jpg
 tags: blog
-kategorie: politik
+kategorie: Gesellschaft
 ---
 
 ![Tobias Gatschet, Elektroingenieur: «Die Steuerspirale dreht sich immer weiter. Jetzt muss endlich der Bund sparen – nicht die Bevölkerung. NEIN zum MWST-Schwindel.» Am 29. November NEIN zum MwSt.-Schwindel.](/assets/images/blogposts/mwst-nein-full.jpg)

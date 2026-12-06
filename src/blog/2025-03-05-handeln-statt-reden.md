@@ -6,7 +6,7 @@ description: "Warum Diskussionen wichtig sind – aber irgendwann muss gehandelt
 permalink: "/blog/handeln-statt-reden/"
 image: /assets/images/blogposts/handeln-statt-reden.jpg
 tags: blog
-kategorie: Politik
+kategorie: Gesellschaft
 ---
 
 > Fortschritt entsteht durch Handeln – nicht durch endlose Diskussionen.

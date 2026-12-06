@@ -6,7 +6,7 @@ description: "Was ich vom Batteriekongress 2026 in Baden mitnehme: Die Technolog
 permalink: "/blog/batteriekongress-2026/"
 image: /assets/images/blogposts/batteriekongress-2026.jpg
 tags: blog
-kategorie: technik
+kategorie: Technik
 ---
 
 Am 20. Oktober durfte ich am Batteriekongress von Swissolar in Baden vor rund 350 Leuten den Soleco Optimizer pitchen. Mein Thema: wie man die neue Abnahmevergütung ab 2027 im Alltag umsetzt. Ab dann folgt die Vergütung für eingespeisten Solarstrom dem Marktpreis. Was das für dich als PV-Besitzer heisst, habe ich im Beitrag [«PV-Vergütung im Sinkflug»](/blog/pv-verguetung-eigenverbrauch/) erklärt.

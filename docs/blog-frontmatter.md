@@ -1,6 +1,6 @@
 # Frontmatter für Blogposts
 
-Neue Beiträge liegen unter `src/blog/YYYY-MM-DD-slug.md`.
+Neue Beiträge liegen unter `src/blog/YYYY-MM-DD-slug.md`. Das Datum im Dateinamen entspricht dem Feld `date`. Die URL kommt ausschliesslich aus `permalink`; eine Umbenennung der Datei ändert die URL deshalb nicht.
 
 ```yaml
 ---
@@ -8,15 +8,22 @@ layout: layouts/blogpost.html
 title: Titel des Beitrags
 date: 2026-10-25
 updated: 2026-11-02
-description: Ein bis zwei Sätze für Suche, Social Cards und den Feed.
+description: "Ein bis zwei Sätze für Suche, Social Cards und den Feed."
 permalink: "/blog/slug/"
 image: /assets/images/blogposts/bild.jpg
 # imageWidth: 2000
 # imageHeight: 1333
 tags: blog
-kategorie: technik
+kategorie: Technik
 ---
 ```
+
+## Konventionen
+
+- **Dateiname** — `YYYY-MM-DD-slug.md`. Das Datum entspricht `date`; der Slug darf vom Permalink abweichen.
+- **description** — immer in doppelten Anführungszeichen. So bleiben Sätze mit Doppelpunkten, Kommas oder anderen YAML-Sonderzeichen eindeutig.
+- **kategorie** — immer genau eine dieser Schreibweisen verwenden: `Technik`, `Gesellschaft`, `Innovation`, `Nachhaltigkeit`, `Perspektiven`. Das ist die Anzeige-Schreibweise; der Build warnt bei unbekannten oder nicht normiert geschriebenen Kategorien (`warnUnknownBlogCategories` in `lib/seo.js`). `Politik` wird nur noch aus älteren Beiträgen als `Gesellschaft` angezeigt, für neue Beiträge gilt `Gesellschaft`.
+- **permalink** — fest setzen und beim Umbenennen von Dateien unverändert lassen. Die URL unter `/blog/…` darf sich nicht ändern.
 
 ## Felder
 
