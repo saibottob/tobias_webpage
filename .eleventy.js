@@ -4,6 +4,11 @@ const filters = require("./lib/filters");
 const socialFilters = require("./lib/social");
 const { createImageDimensions } = require("./lib/images");
 const {
+  BLOG_CATEGORIES,
+  normalizeCategory,
+  categorySlug,
+} = require("./lib/categories");
+const {
   warnIncompleteBlogPosts,
   warnUnknownBlogCategories,
 } = require("./lib/warnings");
@@ -55,6 +60,34 @@ module.exports = function (eleventyConfig) {
     warnIncompleteBlogPosts(posts);
     warnUnknownBlogCategories(posts);
     return posts;
+  });
+
+  // Kategorien aus den tatsächlich vorhandenen Blogposts ableiten, damit neue
+  // Frontmatter-Kategorien automatisch als Filter erscheinen. Bekannte
+  // Kategorien behalten die Reihenfolge aus lib/categories.js.
+  eleventyConfig.addCollection("blogCategories", function (collectionApi) {
+    const categories = new Map();
+    for (const post of collectionApi.getFilteredByTag("blog")) {
+      const category = normalizeCategory(post.data && post.data.kategorie);
+      if (!category) continue;
+
+      const entry = categories.get(category.slug);
+      if (entry) {
+        entry.count += 1;
+      } else {
+        categories.set(category.slug, { ...category, count: 1 });
+      }
+    }
+
+    const knownOrder = new Map(
+      BLOG_CATEGORIES.map((name, index) => [categorySlug(name), index])
+    );
+    const unknownRank = BLOG_CATEGORIES.length;
+    return [...categories.values()].sort((a, b) => {
+      const rankA = knownOrder.has(a.slug) ? knownOrder.get(a.slug) : unknownRank;
+      const rankB = knownOrder.has(b.slug) ? knownOrder.get(b.slug) : unknownRank;
+      return rankA - rankB || a.name.localeCompare(b.name, "de");
+    });
   });
 
   eleventyConfig.addCollection("experience", function (collectionApi) {

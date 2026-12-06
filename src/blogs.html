@@ -15,13 +15,16 @@ description: Beiträge zu Energie, Technik und Gesellschaft
 <section class="section" style="padding-top: 0">
   <div class="container">
     <div class="blog-tools">
-      <div class="blog-filter-pills" role="group" aria-label="Kategorie">
-        <button class="blog-pill active" data-category="all">Alle</button>
-        <button class="blog-pill" data-category="Technik">Technik</button>
-        <button class="blog-pill" data-category="Gesellschaft">Gesellschaft</button>
-        <button class="blog-pill" data-category="Innovation">Innovation</button>
-        <button class="blog-pill" data-category="Nachhaltigkeit">Nachhaltigkeit</button>
-        <button class="blog-pill" data-category="Perspektiven">Perspektiven</button>
+      <div class="blog-filter-pills" role="group" aria-label="Nach Kategorie filtern">
+        <button type="button" class="blog-pill active" data-category="all" aria-pressed="true">Alle</button>
+        {% for category in collections.blogCategories %}
+          <button
+            type="button"
+            class="blog-pill"
+            data-category="{{ category.slug }}"
+            aria-pressed="false"
+          >{{ category.name }}</button>
+        {% endfor %}
       </div>
       <div class="blog-tools-right">
         <input class="blog-search" id="blog-search" type="search" placeholder="Beiträge durchsuchen…" aria-label="Beiträge durchsuchen" />
@@ -31,6 +34,16 @@ description: Beiträge zu Energie, Technik und Gesellschaft
         </a>
       </div>
     </div>
+
+    <p
+      class="sr-only"
+      id="blog-result-count"
+      data-result-count
+      role="status"
+      aria-live="polite"
+    >
+      {{ collections.blog.length }} Beiträge
+    </p>
 
     <div class="post-grid" id="blog-post-grid">
       {% for post in collections.blog %}
