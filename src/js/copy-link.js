@@ -50,6 +50,42 @@ export function initFeedCopy() {
   });
 }
 
+/* ---------- Copy e-mail address ---------- */
+export function initEmailCopy() {
+  const buttons = $$("[data-copy-email]");
+  buttons.forEach((btn) => {
+    const label = $("[data-copy-email-label]", btn) || btn;
+    const status = btn.parentElement?.querySelector("[data-copy-email-status]");
+    const original = label.textContent.trim();
+    const email =
+      btn.dataset.copyEmail ||
+      btn
+        .closest(".contact-actions")
+        ?.querySelector(".contact-mail")
+        ?.getAttribute("href")
+        ?.replace(/^mailto:/i, "");
+    if (!email) return;
+    let reset;
+
+    btn.addEventListener("click", async () => {
+      clearTimeout(reset);
+      try {
+        await copyText(email);
+        label.textContent = "Kopiert";
+        if (status) status.textContent = `E-Mail-Adresse kopiert: ${email}`;
+      } catch {
+        // Kein Zugriff auf die Zwischenablage: Adresse zum manuellen Kopieren zeigen
+        label.textContent = original;
+        if (status) status.textContent = `E-Mail-Adresse: ${email}`;
+      }
+      reset = setTimeout(() => {
+        label.textContent = original;
+        if (status) status.textContent = "";
+      }, 3000);
+    });
+  });
+}
+
 /* ---------- Share post link ---------- */
 export function initShareCopy() {
   const buttons = $$("[data-copy-link]");

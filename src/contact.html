@@ -9,7 +9,23 @@ description: Tritt mit mir in Kontakt
     <span class="eyebrow">Kontakt</span>
     <h1 class="h-display" style="font-size: clamp(3.2rem, 9vw, 7rem); margin-top: 1rem">Lass uns <span class="accent">reden.</span></h1>
     <p class="lead">Ich freue mich über deine Nachricht! Schreib mir per E-Mail oder über die sozialen Kanäle.</p>
-    <a class="contact-mail" href="mailto:info@tobias-gatschet.ch">info@tobias-gatschet.ch</a>
+    <div class="contact-actions">
+      <a class="contact-mail" href="mailto:info@tobias-gatschet.ch">info@tobias-gatschet.ch</a>
+      <button
+        type="button"
+        class="btn contact-copy"
+        data-copy-email="info@tobias-gatschet.ch"
+        title="E-Mail-Adresse in die Zwischenablage kopieren"
+      >
+        <span data-copy-email-label>E-Mail-Adresse kopieren</span>
+      </button>
+      <span
+        class="contact-copy-status"
+        data-copy-email-status
+        role="status"
+        aria-live="polite"
+      ></span>
+    </div>
     <ul class="social-media-links">
       <li>
         <a href="{{ site.social.linkedin }}" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img src="/assets/images/linkedin.svg" alt="" /></a>

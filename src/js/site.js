@@ -6,7 +6,7 @@ import { initHeroText } from "./hero-text.js";
 import { initTimeline } from "./timeline.js";
 import { initGlow } from "./glow.js";
 import { initBlogFilter } from "./blog-filter.js";
-import { initFeedCopy, initShareCopy } from "./copy-link.js";
+import { initFeedCopy, initEmailCopy, initShareCopy } from "./copy-link.js";
 import { initHeroCanvas } from "./hero-canvas.js";
 
 const modules = [
@@ -19,6 +19,7 @@ const modules = [
   ["Glow-Effekt", initGlow],
   ["Blog-Filter", initBlogFilter],
   ["Feed-Link kopieren", initFeedCopy],
+  ["E-Mail-Adresse kopieren", initEmailCopy],
   ["Beitragslink kopieren", initShareCopy],
   ["Hero-Canvas", initHeroCanvas],
 ];
