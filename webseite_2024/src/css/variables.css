@@ -64,7 +64,8 @@
   --border-strong: rgba(0, 45, 125, 0.25);
   --text: #0a1538;
   --text-mid: #46527a;
-  --text-muted: #7a85a8;
+  /* WCAG AA: >= 4.5:1 auf --bg, --bg-raised und --surface */
+  --text-muted: #5a6485;
   --text-soft: #2a3558;
   --accent: #003da5;
   --stroke: rgba(0, 45, 125, 0.55);
