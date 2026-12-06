@@ -58,6 +58,32 @@ button {
   padding: var(--section-y) 0;
 }
 
+/* ============ Accessibility ============ */
+/* Skip-Link: erster Tab-Stopp, sichtbar sobald er den Fokus hat. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+  transform: translateY(calc(-100% - 1rem));
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+
 /* Ambient background glow shared by all pages */
 body::before {
   content: "";

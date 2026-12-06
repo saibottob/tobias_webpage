@@ -84,8 +84,9 @@
   </head>
   <body>
     <div id="scroll-progress" aria-hidden="true"></div>
+    <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
     <header>{% include "basenavigation.html" %}</header>
-    <main>{{ content | safe }}</main>
+    <main id="main-content" tabindex="-1">{{ content | safe }}</main>
 
     {% include "footer.html" %}
 
