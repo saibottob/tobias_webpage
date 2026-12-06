@@ -239,9 +239,9 @@ npm ci && npm run build
 
 ## Redesign (Sept 2026)
 
-Dark, technical redesign on the same FDP palette (tokens in `src/css/variables.css`, all styles in `src/css/site.css`; old per-page CSS and `blog-filter.js` removed).
+Dark, technical redesign on the same FDP palette (tokens in `src/css/variables.css`, all styles in `src/css/site.css`; old per-page CSS removed).
 - **Animation libs are self-hosted**: `.eleventy.js` copies three.js, Anime.js (v4) and Motion (vanilla; Framer Motion is React-only) from `node_modules` to `dist/vendor/`. `base.html` has an importmap for `three` and `animejs`.
-- `src/js/site.js` (module): nav, scroll progress, Motion scroll reveals (`data-reveal`), Anime.js hero text, timeline line, blog filter+search. `src/js/hero.js`: Three.js energy-flow network, only loaded on the homepage (`#hero-canvas`), skipped with `prefers-reduced-motion`.
+- `src/js/site.js` (module): enthält nur Importe und den Start der Module. Pro Funktionsbereich ein Modul (`nav.js`, `scroll.js`, `theme.js`, `reveal.js`, `hero-text.js`, `timeline.js`, `glow.js`, `blog-filter.js`, `copy-link.js`, `hero-canvas.js`); `dom.js` bündelt DOM-Helfer und `prefers-reduced-motion`. Fehler in einem Modul werden zentral geloggt, ohne die übrigen Module zu blockieren. `src/js/hero.js`: Three.js energy-flow network, only loaded on the homepage (`#hero-canvas`), skipped with `prefers-reduced-motion`.
 - Mobiles Menü: Escape schliesst es, Tab/Shift+Tab bleiben im Menü (Burger + Links), beim Schliessen geht der Fokus zum Burger zurück. Im geschlossenen Zustand sind die Links per `visibility: hidden` aus der Tab-Reihenfolge.
 - Blog cards are one partial: `_includes/blogcard.html` (expects `post`, optional `featured`).
 - No per-page CSS flags anymore; new pages only need `layout: layouts/base.html`.
