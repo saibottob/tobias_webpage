@@ -22,7 +22,7 @@ kategorie: Technik
 
 - **Dateiname** — `YYYY-MM-DD-slug.md`. Das Datum entspricht `date`; der Slug darf vom Permalink abweichen.
 - **description** — immer in doppelten Anführungszeichen. So bleiben Sätze mit Doppelpunkten, Kommas oder anderen YAML-Sonderzeichen eindeutig.
-- **kategorie** — immer genau eine dieser Schreibweisen verwenden: `Technik`, `Gesellschaft`, `Innovation`, `Nachhaltigkeit`, `Perspektiven`. Das ist die Anzeige-Schreibweise; der Build warnt bei unbekannten oder nicht normiert geschriebenen Kategorien (`warnUnknownBlogCategories` in `lib/seo.js`). `Politik` wird nur noch aus älteren Beiträgen als `Gesellschaft` angezeigt, für neue Beiträge gilt `Gesellschaft`.
+- **kategorie** — immer genau eine dieser Schreibweisen verwenden: `Technik`, `Gesellschaft`, `Innovation`, `Nachhaltigkeit`, `Perspektiven`. Das ist die Anzeige-Schreibweise; der Build warnt bei unbekannten oder nicht normiert geschriebenen Kategorien (`warnUnknownBlogCategories` in `lib/warnings.js`). `Politik` wird nur noch aus älteren Beiträgen als `Gesellschaft` angezeigt, für neue Beiträge gilt `Gesellschaft`.
 - **permalink** — fest setzen und beim Umbenennen von Dateien unverändert lassen. Die URL unter `/blog/…` darf sich nicht ändern.
 
 ## Felder
@@ -46,6 +46,6 @@ Diese Werte sind für `kategorie` vorgesehen. Die Schreibweise ist egal, der Bui
 | `nachhaltigkeit` | Nachhaltigkeit |
 | `perspektiven` | Perspektiven |
 
-`politik` (auch `Politik`) wird als `Gesellschaft` angezeigt. Massgebend ist der Filter `displayCategory` in `.eleventy.js`; die Filter auf `/blogs` verwenden dieselben Anzeigenamen. Diese Tabelle ist die einzige Referenz für gültige Kategorien und ihre Anzeigenamen.
+`politik` (auch `Politik`) wird als `Gesellschaft` angezeigt. Massgebend ist `normalizeCategory` in `lib/categories.js`; der Filter `displayCategory` in `lib/filters.js`, die Blogkarten und die Kategorie-Pills verwenden dieselben Anzeigenamen. Diese Tabelle ist die einzige Referenz für gültige Kategorien und ihre Anzeigenamen.
 
 Der Atom-Feed steht unter `/feed.xml`. Jede Seite verlinkt ihn im Head mit `<link rel="alternate" type="application/atom+xml">`.

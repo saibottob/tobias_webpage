@@ -1,15 +1,25 @@
 const path = require("path");
 const { rssPlugin } = require("@11ty/eleventy-plugin-rss");
+const filters = require("./lib/filters");
+const socialFilters = require("./lib/social");
+const { createImageDimensions } = require("./lib/images");
+const {
+  warnIncompleteBlogPosts,
+  warnUnknownBlogCategories,
+} = require("./lib/warnings");
 const {
   isoDate,
   modifiedDate,
   feedUpdated,
-  createImageDimensions,
-  warnIncompleteBlogPosts,
-  warnUnknownBlogCategories,
   sitemapEntries,
   jsonld,
 } = require("./lib/seo");
+
+function registerFilters(eleventyConfig, filterSet) {
+  for (const [name, filter] of Object.entries(filterSet)) {
+    eleventyConfig.addFilter(name, filter);
+  }
+}
 
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(rssPlugin);
@@ -27,55 +37,14 @@ module.exports = function (eleventyConfig) {
     "node_modules/motion/dist/motion.js": "vendor/motion.js",
   });
 
-  eleventyConfig.addFilter("limit", (arr, limit) => arr.slice(0, limit));
+  registerFilters(eleventyConfig, filters);
+  registerFilters(eleventyConfig, socialFilters);
   eleventyConfig.addFilter("isoDate", isoDate);
   eleventyConfig.addFilter("modifiedDate", modifiedDate);
   eleventyConfig.addFilter("feedUpdated", feedUpdated);
   eleventyConfig.addFilter("imageDimensions", createImageDimensions(path.join(__dirname, "src")));
   eleventyConfig.addFilter("sitemapEntries", sitemapEntries);
   eleventyConfig.addFilter("jsonld", jsonld);
-
-  eleventyConfig.addFilter("displayCategory", function (value) {
-    if (!value) return "";
-    const v = value.charAt(0).toUpperCase() + value.slice(1).toLowerCase();
-    return v === "Politik" ? "Gesellschaft" : v;
-  });
-
-  // Wandelt eine öffentliche LinkedIn-Beitrags-URL in die offizielle Embed-URL um.
-  eleventyConfig.addFilter("linkedinEmbed", function (url) {
-    const match = String(url || "").match(/(?:activity-|urn:li:activity:)(\d+)/);
-    return match
-      ? `https://www.linkedin.com/embed/feed/update/urn:li:activity:${match[1]}`
-      : "";
-  });
-
-  // Filtert die Social-Einträge nach Plattform (case-insensitiv).
-  eleventyConfig.addFilter("byPlatform", function (posts, platform) {
-    const wanted = String(platform || "").toLowerCase();
-    return (posts || []).filter(
-      (post) => String(post.platform || "").toLowerCase() === wanted
-    );
-  });
-
-  eleventyConfig.addFilter("readingTime", function (html) {
-    const words = String(html || "")
-      .replace(/<[^>]*>/g, " ")
-      .split(/\s+/)
-      .filter(Boolean).length;
-    return Math.max(1, Math.round(words / 200));
-  });
-
-  eleventyConfig.addFilter("date", function (value, format) {
-    const d = new Date(value);
-    if (!format || format === "dd.MM.yyyy") {
-      return d.toLocaleDateString("de-CH", {
-        day: "2-digit",
-        month: "2-digit",
-        year: "numeric",
-      });
-    }
-    return d.toLocaleDateString("de-CH");
-  });
 
   eleventyConfig.addWatchTarget("src/css/");
 
