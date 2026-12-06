@@ -68,4 +68,4 @@ Wie nutzt du deinen Solarstrom heute: Speist du vor allem ein, oder steuerst du 
 - [ElCom – Leicht sinkende Strompreise 2027 (08.09.2026)](https://www.elcom.admin.ch/de/newnsb/1miE201yRzoA)
 - [VSE – Dynamische Abnahmevergütung für Strom aus Solaranlagen ab 2027](https://www.strom.ch/de/news-und-medien/dynamische-abnahmeverguetung-fuer-strom-aus-solaranlagen-ab-2027)
 - [EKZ – Rückliefertarife für Solarenergie: Das ändert sich 2027](https://www.ekz.ch/de/blue/wissen/2025/rueckliefertarife-2027.html)
-- [Batteriekongress – Referentinnen und Referenten: Tobias Gatschet](https://www.batteriekongress.ch/referentinnen-und-referenten?speakerId=85842)
+- [Batteriekongress – Referierende: Tobias Gatschet](https://www.batteriekongress.ch/referierende?speakerId=85842)

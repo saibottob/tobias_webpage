@@ -14,8 +14,14 @@ The Eleventy project is the repository root (`.eleventy.js`, `package.json`, `sr
 # Install dependencies exactly as locked
 npm ci
 
-# Build for production (outputs to dist/)
+# Build for production (Eleventy + link/HTML checks, outputs to dist/)
 npm run build
+
+# Only run the link/HTML checks against an existing dist/
+npm run check
+
+# Also check external links (warnings only, never fails the build)
+npm run check:external
 
 # Start the development server with live reload (default port 8080)
 npm start
@@ -24,7 +30,7 @@ npm start
 cd webseite_2024 && npm ci && npm run build
 ```
 
-The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `package.json` has **no real test script** (`npm test` deliberately exits with an error), so CI and the AI factory use `npm ci && npm run build` as `TEST_CMD`.
+The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `npm run build` runs Eleventy and then `lib/check-site.js`; `npm test` is an alias for the full build. CI and the AI factory use `npm ci && npm run build` as `TEST_CMD`.
 
 ## Project Architecture
 
@@ -42,6 +48,7 @@ The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `p
 │   └── sync-github.yml
 ├── lib/                       # Build-time helpers used by .eleventy.js
 │   ├── categories.js          # Blog category normalisation and slugs
+│   ├── check-site.js          # Link/HTML checks for dist/ (alt, duplicate IDs, dead links)
 │   ├── filters.js             # limit, readingTime, date, category filters
 │   ├── images.js              # Reads og:image dimensions from src/assets
 │   ├── seo.js                 # Dates, feed updated, sitemap filter, JSON-LD
@@ -112,7 +119,7 @@ The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `p
 - `src/_data/skills.json` – skill names rendered as chips on the about page.
 - Markdown frontmatter – every Markdown file's YAML front matter becomes `post.data.*` / `page.data.*`.
 
-**Build helpers in `lib/`**: category normalisation, reading time and date filters, image dimensions for Open Graph, SEO/feed/sitemap helpers, LinkedIn embed URL generation and build warnings. `.eleventy.js` registers them as Nunjucks filters; prefer extending these files over duplicating logic in templates.
+**Build helpers in `lib/`**: category normalisation, reading time and date filters, image dimensions for Open Graph, SEO/feed/sitemap helpers, LinkedIn embed URL generation and build warnings. `.eleventy.js` registers them as Nunjucks filters; prefer extending these files over duplicating logic in templates. `lib/check-site.js` is the post-build link/HTML checker described under [Build Checks](#build-checks).
 
 **Layouts and includes**:
 
@@ -300,6 +307,17 @@ The category pills on `/blogs/` are built from `collections.blogCategories`. `sr
 - When closed, the links are removed from the tab order with `visibility: hidden`.
 - The mobile breakpoint is 768px; additional layout breakpoints around 900/960px handle grids and the about layout.
 
+### Build Checks
+
+`lib/check-site.js` runs after Eleventy as part of `npm run build`. It scans the generated HTML in `dist/` and fails the build on real errors:
+
+- `<img>`, `<input type="image">` and `<area>` without an `alt` attribute
+- duplicate `id` values within the same page
+- internal links and local resources (`href`, `src`, `srcset`, `poster`, …) that do not resolve to a file in `dist/`
+- missing fragment targets such as `/aboutme#werdegang`
+
+External `http(s)` links are checked with `HEAD` requests. They only produce warnings, never a non-zero exit code, so a temporarily unreachable site cannot block a deploy. Because the check needs network access, it runs automatically when `CI` is set; locally use `npm run check:external`. `--no-external` or `CHECK_EXTERNAL_LINKS=0` disables it explicitly. Same-origin absolute URLs (`https://tobias-gatschet.ch/...`) are treated as internal links and checked against `dist/`.
+
 ## Git Workflow Notes
 
 - Main branch: `main` (production); it is mirrored between Forgejo and GitHub in both directions by `sync-github.yml`.
@@ -326,7 +344,7 @@ The three Forgejo files are thin wrappers around reusable workflows in `tobiasga
 
 - Forgejo — Settings → Actions: variables `AI_MODEL`, `TEST_CMD`, `AI_MAX_ROUNDS`, `PREVIEW_CMD`, `PREVIEW_DIR`, `SYNC_GITHUB_REPO`; secret `GH_SYNC_TOKEN`
 - GitHub — Settings → Secrets and variables → Actions: secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` (see `docs/deploy-hostpoint.md`)
-- In this repo `TEST_CMD` should be `npm ci && npm run build` and `PREVIEW_DIR` `dist`; `package.json` has no real `test` script, so the factory default `npm test` fails.
+- In this repo `TEST_CMD` should be `npm ci && npm run build` and `PREVIEW_DIR` `dist`; `npm test` now runs the same full build including the link/HTML checks.
 
 ### Hostpoint Deploy Details
 
@@ -343,7 +361,7 @@ cd webseite_2024   # symlink to the repository root
 npm ci && npm run build
 ```
 
-The build output lands in `dist/` (git-ignored). `npm start` is only the local dev server on port 8080.
+The build output lands in `dist/` (git-ignored). `npm start` is only the local dev server on port 8080. `npm run check` validates an existing `dist/` without rebuilding; add `--external` via `npm run check:external` to include external link warnings.
 
 ## Notes for Next Sessions
 
@@ -351,4 +369,5 @@ The build output lands in `dist/` (git-ignored). `npm start` is only the local d
 - **Experience data**: Markdown-based in `src/experience/`; add `tags: experience` and a `startDate` so the entry appears in the timeline.
 - **Image references**: The portrait is `/assets/images/Portrait.jpg`; blog images live under `/assets/images/blogposts/`.
 - **Mobile menu**: Uses a fixed-position overlay on small screens; test keyboard and Escape behaviour when modifying it.
+- **Build checks**: `lib/check-site.js` validates the generated HTML; keep internal links and fragment targets working, and add an `alt` attribute to every content image.
 - **More docs**: `docs/blog-frontmatter.md`, `docs/social-beitraege.md`, `docs/ci-deployment.md`, `docs/deploy-hostpoint.md`.

@@ -5,9 +5,12 @@
   "main": "index.js",
   "homepage": "https://tobias-gatschet.ch",
   "scripts": {
-    "build": "eleventy",
+    "build": "npm run build:site && npm run check",
+    "build:site": "eleventy",
+    "check": "node lib/check-site.js",
+    "check:external": "node lib/check-site.js --external",
     "start": "npx eleventy --serve",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "npm run build"
   },
   "keywords": [],
   "author": "Tobias Gatschet",

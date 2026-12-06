@@ -24,7 +24,7 @@ Der Deploy läuft **nur** bei einem Push auf `main` und **nur**, wenn einer dies
 
 Reine Doku-Änderungen (`docs/`, `CLAUDE.md`, `.forgejo/`) lösen deshalb keinen Deploy aus. Derselbe Ablauf lässt sich jederzeit manuell starten: **Actions** → *Website bauen und zu Hostpoint deployen* → **Run workflow**, optional mit **Dry-Run** (baut und verbindet, lädt aber nichts hoch).
 
-Ablauf im Job: Repository auschecken → Node.js 22 → `npm ci` → `npm run build` → `lftp` installieren → `.github/scripts/deploy-ftps.sh` (FTPS auf Port 21, `AUTH TLS`). Die Concurrency-Gruppe `deploy-hostpoint` verhindert parallele Uploads; ein laufender Deploy wird nicht abgebrochen.
+Ablauf im Job: Repository auschecken → Node.js 22 → `npm ci` → `npm run build` → `lftp` installieren → `.github/scripts/deploy-ftps.sh` (FTPS auf Port 21, `AUTH TLS`). `npm run build` führt Eleventy aus und prüft danach den Output in `dist/` (tote interne Links, fehlende `alt`-Texte, doppelte IDs). Bei echten Fehlern bricht der Build vor dem Upload ab; externe Links erzeugen nur Warnungen. Die Concurrency-Gruppe `deploy-hostpoint` verhindert parallele Uploads; ein laufender Deploy wird nicht abgebrochen.
 
 Die vier Secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD`, `FTP_SERVER_DIR` müssen in GitHub unter **Settings → Secrets and variables → Actions** gesetzt sein. Werte stehen bewusst nirgends im Repository. Auf dem Server wird nichts gelöscht (kein `--delete`, kein `clean-slate`); gleichnamige Dateien werden überschrieben.
 
@@ -90,7 +90,7 @@ Die Übergänge zwischen den Labels implementiert `tobiasga/code-factory`; die N
 | `FTP_PASSWORD` | Secret | FTP-Passwort |
 | `FTP_SERVER_DIR` | Secret | Zielordner der Website nach dem FTP-Login |
 
-Für dieses Repository gehören in `TEST_CMD` und `PREVIEW_CMD` jeweils `npm ci && npm run build` bzw. `npm run build`, weil `package.json` kein echtes `test`-Skript hat (`npm test` bricht absichtlich ab). `PREVIEW_DIR` ist `dist`.
+Für dieses Repository gehören in `TEST_CMD` und `PREVIEW_CMD` jeweils `npm ci && npm run build` bzw. `npm run build`. `npm run build` enthält die Link-/HTML-Prüfung; `npm test` ist ein Alias für denselben Ablauf. `PREVIEW_DIR` ist `dist`.
 
 ## Abläufe
 
@@ -134,11 +134,21 @@ npm run build
 
 Das ist derselbe Befehl wie im Deploy-Workflow und der sinnvolle Inhalt von `TEST_CMD`. Der Output landet in `dist/` (git-ignoriert). `npm start` ist nur der Dev-Server auf Port 8080.
 
+Die Prüfung lässt sich einzeln ausführen:
+
+```bash
+npm run check           # interner Link-/HTML-Check gegen das vorhandene dist/
+npm run check:external  # zusätzlich externe Links prüfen (nur Warnungen)
+```
+
+Externe Links laufen im Build-Workflow automatisch mit, weil dort `CI` gesetzt ist. Sie können den Build nie rot machen; nicht erreichbare Seiten erscheinen als Warnung. Mit `--no-external` oder `CHECK_EXTERNAL_LINKS=0` werden sie übersprungen.
+
 ## Fehlersuche
 
 - **Website unverändert nach dem Push:** Wurde nur Doku geändert? Greift der Pfadfilter? Sonst den GitHub-Actions-Lauf ansehen.
 - **Deploy bricht vor dem Upload ab:** Meist fehlt eines der vier `FTP_*`-Secrets, oder `FTP_SERVER_DIR` zeigt auf `www/` statt auf den Website-Unterordner. Siehe [`docs/deploy-hostpoint.md`](deploy-hostpoint.md).
 - **`ai-ready` gesetzt, aber nichts passiert:** Label exakt geschrieben? Workflow-Lauf im Forgejo unter Actions prüfen; das zentrale Repository `tobiasga/code-factory` muss erreichbar sein.
-- **Bot scheitert an den Tests:** `TEST_CMD` prüfen. Mit dem Standard `npm test` kann dieses Repository nicht grün werden.
+- **Build bricht vor dem Upload ab:** Die Ausgabe von `npm run check` lesen. Sie nennt Datei, Zeile und Ursache (fehlendes `alt`, doppelte ID, toter interner Link oder fehlendes Sprungziel). Externe Link-Warnungen sind kein Abbruchgrund.
+- **Bot scheitert an den Tests:** `TEST_CMD` prüfen. `npm test` baut die Seite inklusive Link-/HTML-Prüfung.
 - **Vorschau fehlt:** `PREVIEW_CMD`/`PREVIEW_DIR` prüfen; die Vorschau wird beim Schliessen des PRs gelöscht und muss neu gebaut werden.
 - **Zwei Systeme, ein Branch:** Nach einem Merge kurz prüfen, ob der GitHub-Sync gelaufen ist, bevor du auf GitHub weiterarbeitest.

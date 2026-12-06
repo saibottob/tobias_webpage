@@ -13,7 +13,7 @@ npm ci
 npm run build
 ```
 
-`npm run build` führt Eleventy aus. Der Output steht in `dist` (in `.eleventy.js` als `output: "dist"` festgelegt). Dieser Ordner steht in `.gitignore` und ist nicht im Repository. `npm start` ist nur der lokale Dev-Server.
+`npm run build` führt Eleventy aus und prüft danach den Output in `dist/` auf fehlende `alt`-Texte, doppelte IDs und tote interne Links. Bei echten Fehlern bricht der Build ab, bevor etwas hochgeladen wird. Externe Links erzeugen nur Warnungen. Der Output steht in `dist` (in `.eleventy.js` als `output: "dist"` festgelegt). Dieser Ordner steht in `.gitignore` und ist nicht im Repository. `npm start` ist nur der lokale Dev-Server; `npm run check` prüft ein bereits gebautes `dist/` ohne erneuten Build.
 
 Node ist im Workflow auf Version 22 gesetzt. Eleventy 3.1.2 verlangt Node 18 oder neuer. Installiert wird exakt über `package-lock.json` (`npm ci`).
 
