@@ -25,6 +25,20 @@ kategorie: technik
 - **image** — Pfad ab der Site-Wurzel, zum Beispiel `/assets/images/blogposts/bild.jpg`. Wird als Hero, `og:image`/`twitter:image` und JSON-LD-Bild verwendet. Fehlt das Feld, warnt der Build; ausgegeben wird dann `/assets/images/hero-image.jpg`.
 - **updated** — optional, letzte inhaltliche Änderung als `YYYY-MM-DD`. Setzt `article:modified_time`, JSON-LD `dateModified` und `lastmod` in der Sitemap. Ohne Feld gilt `date`.
 - **imageWidth** und **imageHeight** — optional. Nur gemeinsam gesetzt überschreiben sie die Bildgrösse, die der Build sonst aus der Datei liest (`og:image:width` / `og:image:height`). Ist die Datei nicht lesbar und keine Masse angegeben, entfallen die beiden Tags; der Build bricht nicht ab.
-- **kategorie** — optional. Wird wie die Anzeige im Blog normalisiert und als `article:section` ausgegeben: erster Buchstabe gross, übrige klein. `Politik` wird zu `Gesellschaft` (auch bei anderer Gross-/Kleinschreibung).
+- **kategorie** — optional. Der Wert wird normalisiert und als `article:section` ausgegeben. Gültige Werte und Anzeigenamen: siehe [Kategorien](#kategorien).
+
+## Kategorien
+
+Diese Werte sind für `kategorie` vorgesehen. Die Schreibweise ist egal, der Build normalisiert auf den Anzeigenamen (erster Buchstabe gross, übrige klein):
+
+| Wert | Anzeige |
+| --- | --- |
+| `technik` | Technik |
+| `gesellschaft` | Gesellschaft |
+| `innovation` | Innovation |
+| `nachhaltigkeit` | Nachhaltigkeit |
+| `perspektiven` | Perspektiven |
+
+`politik` (auch `Politik`) wird als `Gesellschaft` angezeigt. Massgebend ist der Filter `displayCategory` in `.eleventy.js`; die Filter auf `/blogs` verwenden dieselben Anzeigenamen. Diese Tabelle ist die einzige Referenz für gültige Kategorien und ihre Anzeigenamen.
 
 Der Atom-Feed steht unter `/feed.xml`. Jede Seite verlinkt ihn im Head mit `<link rel="alternate" type="application/atom+xml">`.

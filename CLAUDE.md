@@ -113,7 +113,7 @@ description: Short description
 permalink: "/blog/slug/"
 image: /assets/images/blogposts/image.png
 tags: blog
-kategorie: technik # Politik wird in der Anzeige zu Gesellschaft
+kategorie: technik # gültige Werte und Anzeigenamen: docs/blog-frontmatter.md
 ---
 ```
 
