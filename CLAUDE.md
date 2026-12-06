@@ -33,10 +33,9 @@ src/
 │   │   └── blogpost.html     # Blog post template
 │   ├── basenavigation.html   # Navigation component
 │   └── footer.html           # Footer component
-├── _data/
-│   └── experience.json       # Experience data for about-me timeline (JSON)
+├── _data/                    # Global data (site, social, education, skills)
 ├── blog/                     # Blog posts (Markdown files with frontmatter)
-├── experience/               # Additional experience data
+├── experience/               # Experience entries (Markdown, tags: experience)
 ├── css/
 │   ├── variables.css         # Design tokens (colors, spacing, etc.)
 │   ├── global.css            # Global styles and navigation
@@ -64,7 +63,7 @@ dist/                         # Built output (git-ignored)
 
 **Data Sources**:
 
-- `_data/experience.json` - Global data accessible as `experience` variable in templates
+- `src/experience/*.md` - Werdegang-Einträge mit `tags: experience`, gelesen über `collections.experience` (sortiert nach `startDate`, neueste zuerst)
 - `_data/social.json` - Manually curated LinkedIn posts for the homepage social embeds; see `webseite_2024/docs/social-beitraege.md`
 - `_data/site.json` - Site metadata; `social.linkedin` holds the profile URL used for the social embeds, `social.x` the X profile link in footer and contact page
 - Markdown frontmatter - Each markdown file's YAML front matter becomes `post.data.*`
@@ -140,21 +139,27 @@ The homepage shows the three newest LinkedIn posts with an activity ID as offici
 
 ### Adding Experience Entry
 
-Edit `src/_data/experience.json` and add object:
+Create a Markdown file in `src/experience/` with frontmatter:
 
-```json
-{
-  "title": "Company Name",
-  "period": "Start - End",
-  "startDate": "YYYY-MM-DD",
-  "year": 2025,
-  "position": "Your Role",
-  "description": "What you did",
-  "showYear": true  # Shows year in timeline circle
-}
+```yaml
+---
+layout: layouts/experience.html
+title: Company Name
+period: Start - End
+startDate: YYYY-MM-DD
+year: 2025
+position: Your Role
+description: What you did
+permalink: /experience/company-name/
+tags: experience
+xpTechnologies:
+  - Technology
+xpSkills:
+  - Skill
+---
 ```
 
-Entries are automatically sorted by startDate (newest first).
+Entries are automatically sorted by `startDate` (newest first).
 
 ### Styling a New Page
 
@@ -173,8 +178,8 @@ Edit `src/_includes/basenavigation.html` - add `<li>` to the `<ul>` in `.nav-lin
 
 - Hero section is very large (380px portrait, 3.5em title)
 - Timeline items use year markers (blue circles) for milestone years
-- Experience data is in `_data/experience.json` (not markdown files)
-- Timeline renders newest-to-oldest via `| reverse` filter
+- Experience data lives as Markdown files in `src/experience/`
+- Timeline renders `collections.experience` newest-to-oldest (sorted by `startDate`)
 
 ### Responsive Design
 
@@ -200,7 +205,7 @@ Edit `src/_includes/basenavigation.html` - add `<li>` to the `<ul>` in `.nav-lin
 ## Notes for Next Sessions
 
 - **Recent redesign (April 2025)**: Complete FDP Switzerland color scheme implementation, modern hero sections, and footer redesign. Future work should maintain this cohesive design language.
-- **Experience data**: Currently JSON-based in `_data/experience.json`. If bulk editing needed, validate JSON syntax carefully.
+- **Experience data**: Markdown-based in `src/experience/`; add `tags: experience` and a `startDate` so the entry appears in the timeline.
 - **Image references**: Portrait uses `/assets/images/Portrait.jpg` - should be user-swappable
 - **Mobile menu**: Uses fixed positioning overlay on small screens - test carefully when modifying
 
