@@ -22,6 +22,7 @@ const {
 } = require("./lib/seo");
 const { cacheBust } = require("./lib/cache-bust");
 const { imageFormats } = require("./lib/image-formats");
+const { minifyThree } = require("./lib/minify-vendor");
 
 function registerFilters(eleventyConfig, filterSet) {
   for (const [name, filter] of Object.entries(filterSet)) {
@@ -72,10 +73,9 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/js/");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
-  // Self-hosted animation libs
+  // Self-hosted animation libs. Three.js wird nicht direkt kopiert, sondern
+  // nach dem Build minifiziert (siehe lib/minify-vendor.js).
   eleventyConfig.addPassthroughCopy({
-    "node_modules/three/build/three.module.js": "vendor/three/three.module.js",
-    "node_modules/three/build/three.core.js": "vendor/three/three.core.js",
     "node_modules/animejs/dist/bundles/anime.esm.min.js": "vendor/anime.esm.min.js",
     "node_modules/motion/dist/motion.js": "vendor/motion.js",
   });
@@ -94,6 +94,7 @@ module.exports = function (eleventyConfig) {
   // CSS/JS nach dem Build mit einem Inhalts-Hash versionieren, damit nach
   // einem Deploy keine veralteten Dateien aus dem Browser-Cache geladen werden.
   eleventyConfig.on("eleventy.after", function () {
+    minifyThree(path.join(__dirname, "dist"));
     cacheBust(path.join(__dirname, "dist"));
   });
 

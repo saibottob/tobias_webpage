@@ -64,12 +64,13 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 │   ├── ai-issue.yml
 │   ├── preview.yml
 │   └── sync-github.yml
-├── test/                      # Unit tests (node:test) for lib/
+├── test/                      # Unit tests (node:test) for lib/ and browser modules
 ├── lib/                       # Build-time helpers used by .eleventy.js
 │   ├── categories.js          # Blog category normalisation and slugs
 │   ├── check-site.js          # Link/HTML checks for dist/ (alt, duplicate IDs, dead links)
 │   ├── filters.js             # limit, readingTime, date, category filters
 │   ├── images.js              # Reads og:image dimensions from src/assets
+│   ├── minify-vendor.js       # Minifies the Three.js builds into dist/vendor
 │   ├── seo.js                 # Dates, feed updated, sitemap filter, JSON-LD
 │   ├── social.js              # LinkedIn embed URL, profile and platform filters
 │   └── warnings.js            # Build warnings for missing metadata / unknown categories
@@ -309,7 +310,7 @@ Edit `src/_includes/basenavigation.html` – add an `<li>` to the `<ul class="na
 - `glow.js` – pillar cursor glow
 - `blog-filter.js` – category filter, search and result count
 - `copy-link.js` – copy feed link, e-mail address and article link
-- `hero-canvas.js` – loads the Three.js homepage scene when `#hero-canvas` exists
+- `hero-canvas.js` – loads the Three.js homepage scene when `#hero-canvas` is visible and `saveData` is not set
 - `hero.js` – Three.js energy-flow network; only imported on the homepage
 - `dom.js` – shared DOM helpers and the `prefers-reduced-motion` check
 
@@ -317,7 +318,7 @@ Each module starts independently; an error is logged centrally without blocking 
 
 ### Vendored Animation Libraries
 
-`.eleventy.js` copies Three.js, Anime.js v4 and Motion (vanilla) from `node_modules` into `dist/vendor/`. `src/_includes/layouts/base.html` contains an import map for `three` and `animejs`; Motion is loaded from the generated `/vendor/motion.js`. Because the files are self-hosted, the site makes no requests to a CDN for them.
+`.eleventy.js` copies Anime.js v4 and Motion (vanilla) from `node_modules` into `dist/vendor/` and minifies the Three.js builds with esbuild via `lib/minify-vendor.js` (`three.module.min.js` / `three.core.min.js`). `src/_includes/layouts/base.html` contains an import map for `three` and `animejs`; Motion is loaded from the generated `/vendor/motion.js`. Because the files are self-hosted, the site makes no requests to a CDN for them.
 
 ### Blog Filter and Cards
 
