@@ -26,6 +26,20 @@ svg {
   display: block;
   max-width: 100%;
 }
+/* Der Bild-Transform setzt width/height-Attribute, damit der Browser den
+   Platz reserviert. Ohne height:auto bleibt die Höhe beim Verkleinern auf dem
+   Attributwert stehen und das Bild wird in die Höhe gezerrt. Die Regel greift
+   nur bei Bildern mit expliziten Massen und hat dank :where() keine eigene
+   Spezifität, sodass Komponenten mit fester Höhe (.post-hero-bg, .portrait img,
+   .post-author img, …) unverändert gewinnen. */
+:where(img[width][height]) {
+  height: auto;
+}
+/* <picture> ist nur eine Hülle für die Quellen; das <img> bleibt das
+   Layout-Element. So funktionieren bestehende img-Regeln unverändert. */
+picture {
+  display: contents;
+}
 a {
   color: inherit;
   text-decoration: none;

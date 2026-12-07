@@ -46,7 +46,7 @@ Der Bot arbeitet auf einem Branch `ai/issue-<nummer>`, öffnet einen PR, lässt 
 
 ### `preview.yml` — Vorschau pro Pull Request
 
-Jeder PR wird mit `PREVIEW_CMD` gebaut und das Ergebnis aus `PREVIEW_DIR` unter `http://<pi>:8080/_pr/<id>` ausgeliefert; der Link kommt als PR-Kommentar. Beim Schliessen oder Mergen wird die Vorschau wieder gelöscht. Das ist der schnellste Weg, eine Änderung anzusehen, ohne zu deployen.
+Jeder PR wird mit `PREVIEW_CMD` gebaut und das Ergebnis aus `PREVIEW_DIR` unter `http://<pi>:8080/_pr/<id>` ausgeliefert; der Link kommt als PR-Kommentar. Beim Schliessen oder Mergen wird die Vorschau wieder gelöscht. Das ist der schnellste Weg, eine Änderung anzusehen, ohne zu deployen. Der Preview-Runner muss Node.js 22 bereitstellen, da `@11ty/eleventy-img` 7 Node.js 22 voraussetzt; der GitHub-Deploy-Workflow nutzt bereits Node.js 22.
 
 ### `sync-github.yml` — Abgleich mit GitHub
 

@@ -1,5 +1,6 @@
 const path = require("path");
 const { rssPlugin } = require("@11ty/eleventy-plugin-rss");
+const { eleventyImageTransformPlugin } = require("@11ty/eleventy-img");
 const filters = require("./lib/filters");
 const socialFilters = require("./lib/social");
 const { createImageDimensions } = require("./lib/images");
@@ -27,8 +28,43 @@ function registerFilters(eleventyConfig, filterSet) {
   }
 }
 
+// Breite der erzeugten Bildvarianten. Einzelne Bilder können dies mit
+// `eleventy:widths` überschreiben (siehe Templates); sehr kleine Bilder wie
+// Social-Icons werden mit `eleventy:ignore` ausgelassen.
+const IMAGE_WIDTHS = [320, 480, 640, 960, 1280, 1600, 1920];
+
 module.exports = function (eleventyConfig) {
   eleventyConfig.addPlugin(rssPlugin);
+
+  // Bilder beim Build in AVIF/WebP/JPEG umwandeln, mehrere Breiten erzeugen und
+  // mit width/height ausliefern. Die optimierten Dateien landen unter
+  // /assets/images/optimized/ in dist/.
+  eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
+    formats: ["avif", "webp", "jpeg"],
+    widths: IMAGE_WIDTHS,
+    urlPath: "/assets/images/optimized/",
+    htmlOptions: {
+      imgAttributes: {
+        decoding: "async",
+      },
+    },
+  });
+
+  // Markdown-Bilder erhalten ebenfalls Lazy-Loading und eine Grössenangabe,
+  // damit der Bild-Transform sinnvolle srcset-Kandidaten wählen kann. Die
+  // Angabe entspricht der Textbreite von Blog- und Erfahrungsseiten (max. 760px).
+  eleventyConfig.amendLibrary("md", function (md) {
+    const defaultImage = md.renderer.rules.image;
+    md.renderer.rules.image = function (tokens, index, options, env, self) {
+      const token = tokens[index];
+      token.attrSet("loading", "lazy");
+      token.attrSet("decoding", "async");
+      if (!token.attrGet("sizes")) {
+        token.attrSet("sizes", "(min-width: 820px) 760px, 92vw");
+      }
+      return defaultImage(tokens, index, options, env, self);
+    };
+  });
 
   eleventyConfig.addPassthroughCopy("src/assets/");
   eleventyConfig.addPassthroughCopy("src/css/");

@@ -12,7 +12,13 @@
         rel="noopener noreferrer"
         aria-label="{{ profile.platform }}"
       >
-        <img src="/assets/images/{{ profile.icon }}" alt="" />
+        <img
+          src="/assets/images/{{ profile.icon }}"
+          alt=""
+          width="20"
+          height="20"
+          eleventy:ignore
+        />
       </a>
     </li>
   {% endfor %}

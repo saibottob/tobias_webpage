@@ -30,7 +30,7 @@ npm start
 cd webseite_2024 && npm ci && npm run build
 ```
 
-The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `npm run build` runs Eleventy and then `lib/check-site.js`; `npm test` is an alias for the full build. CI and the AI factory use `npm ci && npm run build` as `TEST_CMD`.
+The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or newer, but `@11ty/eleventy-img` 7 requires Node.js 22+, so the project now targets Node.js 22. `npm run build` runs Eleventy and then `lib/check-site.js`; `npm test` is an alias for the full build. CI and the AI factory use `npm ci && npm run build` as `TEST_CMD`.
 
 ## Project Architecture
 
@@ -120,6 +120,8 @@ The GitHub workflow uses Node.js 22. Eleventy 3 requires Node.js 18 or newer. `n
 - Markdown frontmatter – every Markdown file's YAML front matter becomes `post.data.*` / `page.data.*`.
 
 **Build helpers in `lib/`**: category normalisation, reading time and date filters, image dimensions for Open Graph, SEO/feed/sitemap helpers, LinkedIn embed URL generation and build warnings. `.eleventy.js` registers them as Nunjucks filters; prefer extending these files over duplicating logic in templates. `lib/check-site.js` is the post-build link/HTML checker described under [Build Checks](#build-checks).
+
+**Bildoptimierung**: `@11ty/eleventy-img` läuft als Eleventy-Transform über alle HTML-Ausgaben (bewusst kein Shortcode wie im ursprünglichen Issue vorgeschlagen). Dadurch werden auch bestehende `<img>`-Tags in Karten, Hero und Autorenbox automatisch erfasst. Bilder werden in AVIF, WebP und JPEG, in mehreren Breiten und mit `srcset`/`sizes` sowie `width`/`height` ausgegeben; die Varianten landen unter `/assets/images/optimized/` in `dist/` (nicht eingecheckt). Pro Bild lassen sich die Breiten mit `eleventy:widths` steuern, sehr kleine oder bereits optimierte Bilder mit `eleventy:ignore` ausnehmen. Markdown-Bilder erhalten `loading="lazy"` und eine `sizes`-Angabe über die Markdown-It-Konfiguration in `.eleventy.js`. Bei mehreren Breiten sollte ein `sizes`-Attribut gesetzt werden, damit der Browser die passende Variante wählt.
 
 **Layouts and includes**:
 
@@ -312,6 +314,7 @@ The category pills on `/blogs/` are built from `collections.blogCategories`. `sr
 `lib/check-site.js` runs after Eleventy as part of `npm run build`. It scans the generated HTML in `dist/` and fails the build on real errors:
 
 - `<img>`, `<input type="image">` and `<area>` without an `alt` attribute
+- local `<img>` elements without `width`/`height` (CLS protection); external image URLs are exempt because the Eleventy image transform cannot resolve them
 - duplicate `id` values within the same page
 - internal links and local resources (`href`, `src`, `srcset`, `poster`, …) that do not resolve to a file in `dist/`
 - missing fragment targets such as `/aboutme#werdegang`

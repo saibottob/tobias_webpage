@@ -6,7 +6,16 @@
 >
   <a href="{{ post.url }}" class="blog-card-link">
     <div class="blog-card-image">
-      {% if post.data.image %}<img src="{{ post.data.image }}" alt="" loading="lazy" />{% endif %}
+      {% if post.data.image %}
+      <img
+        src="{{ post.data.image }}"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        sizes="{% if featured %}(min-width: 960px) 55vw, 92vw{% else %}(min-width: 960px) 30vw, (min-width: 600px) 45vw, 92vw{% endif %}"
+        eleventy:widths="{% if featured %}480,768,1024,1440{% else %}320,480,640,960{% endif %}"
+      />
+      {% endif %}
       {% if post.data.kategorie %}<span class="blog-tag">{{ post.data.kategorie | displayCategory }}</span>{% endif %}
     </div>
     <div class="blog-card-body">

@@ -21,7 +21,13 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
       </div>
     </div>
     <div class="portrait">
-      <img src="/assets/images/Portrait.jpg" alt="Portrait Tobias Gatschet" />
+      <img
+        src="/assets/images/Portrait.jpg"
+        alt="Portrait Tobias Gatschet"
+        decoding="async"
+        sizes="(min-width: 1100px) 480px, (min-width: 900px) 42vw, 92vw"
+        eleventy:widths="320,480,640,800,900"
+      />
     </div>
   </div>
 </section>
@@ -116,7 +122,17 @@ description: Erfahre mehr über mich, meine Interessen und meinen beruflichen We
         <div class="cred-list">
           {% for e in education.events %}
           <div class="cred">
-            {% if e.image %}<img class="cred-photo" src="{{ e.image }}" alt="{{ e.alt }}" loading="lazy" />{% endif %}
+            {% if e.image %}
+            <img
+              class="cred-photo"
+              src="{{ e.image }}"
+              alt="{{ e.alt }}"
+              loading="lazy"
+              decoding="async"
+              sizes="(min-width: 900px) 45vw, 92vw"
+              eleventy:widths="320,480,640,960"
+            />
+            {% endif %}
             <span class="tl-period">{{ e.role }}{% if e.period %} · {{ e.period }}{% endif %}</span>
             <h4>{{ e.title }}</h4>
             <p>{{ e.detail }}</p>
