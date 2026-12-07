@@ -21,6 +21,7 @@ const {
   jsonld,
 } = require("./lib/seo");
 const { cacheBust } = require("./lib/cache-bust");
+const { imageFormats } = require("./lib/image-formats");
 
 function registerFilters(eleventyConfig, filterSet) {
   for (const [name, filter] of Object.entries(filterSet)) {
@@ -40,7 +41,7 @@ module.exports = function (eleventyConfig) {
   // mit width/height ausliefern. Die optimierten Dateien landen unter
   // /assets/images/optimized/ in dist/.
   eleventyConfig.addPlugin(eleventyImageTransformPlugin, {
-    formats: ["avif", "webp", "jpeg"],
+    formats: imageFormats(),
     widths: IMAGE_WIDTHS,
     urlPath: "/assets/images/optimized/",
     htmlOptions: {
