@@ -8,7 +8,7 @@ export function initReveals() {
   const M = window.Motion;
   // Motion.js kann blockiert sein oder gar nicht laden. Dann darf die
   // `js`-Klasse nicht stehen bleiben, sonst bleiben alle Reveal-Inhalte
-  // unsichtbar (opacity: 0 in site.css).
+  // unsichtbar (opacity: 0 in base.css).
   if (!M || typeof M.inView !== "function" || typeof M.animate !== "function") {
     document.documentElement.classList.remove("js");
     return;

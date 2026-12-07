@@ -38,7 +38,7 @@ Die Idee war, die letzten Beiträge von LinkedIn und X direkt auf der Website zu
 - Die Embeds sind bewusst kompakt (460 px hoch, mobil 400 px) und stehen in drei Spalten. Die Höhe wurde reduziert, die Breite der Embeds bleibt unverändert; der Embed scrollt bei langen Beiträgen intern.
 - Einträge ohne öffentliche LinkedIn-URL mit Activity-ID werden nicht angezeigt. Für den Abschnitt nur öffentliche LinkedIn-Beitrags-URLs erfassen.
 - Die Profil-Links (LinkedIn, X, Instagram, Facebook) liegen im Feld `profiles` von `src/_data/social.json`. Footer und Kontaktseite rendern sie über das gemeinsame Include `_includes/social-links.html`; ein neues Netzwerk braucht nur einen Eintrag in `profiles` und ein Icon unter `src/assets/images/`.
-- Die Gestaltung liegt in `src/css/site.css` bei «LinkedIn embeds».
+- Die Gestaltung liegt in `src/css/components.css` bei «LinkedIn embeds».
 - Die Datenschutzerklärung weist auf die eingebetteten LinkedIn-Inhalte und die möglichen Cookies hin und hält fest, dass von X keine Inhalte eingebettet werden.
 
 ## Beiträge pflegen

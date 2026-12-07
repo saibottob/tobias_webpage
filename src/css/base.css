@@ -1,0 +1,215 @@
+/* Basis: Reset, Grundtypografie, Accessibility-Hilfsklassen, Reveal und
+   globale Responsive-Grundlagen. Wird nach variables.css eingebunden. */
+
+/* ============ Base ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-b);
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+/* Der Bild-Transform setzt width/height-Attribute, damit der Browser den
+   Platz reserviert. Ohne height:auto bleibt die Höhe beim Verkleinern auf dem
+   Attributwert stehen und das Bild wird in die Höhe gezerrt. Die Regel greift
+   nur bei Bildern mit expliziten Massen und hat dank :where() keine eigene
+   Spezifität, sodass Komponenten mit fester Höhe (.post-hero-bg, .portrait img,
+   .post-author img, …) unverändert gewinnen. */
+:where(img[width][height]) {
+  height: auto;
+}
+/* <picture> ist nur eine Hülle für die Quellen; das <img> bleibt das
+   Layout-Element. So funktionieren bestehende img-Regeln unverändert. */
+picture {
+  display: contents;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+ul {
+  list-style: none;
+}
+button {
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+::selection {
+  background: var(--amber);
+  color: #111;
+}
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+}
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+.section {
+  padding: var(--section-y) 0;
+}
+/* Section, die direkt an Hero oder Page-Head anschliesst. */
+.section--flush-top {
+  padding-top: 0;
+}
+
+/* ============ Accessibility ============ */
+/* Skip-Link: erster Tab-Stopp, sichtbar sobald er den Fokus hat. */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 300;
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--amber);
+  color: #111;
+  font-weight: 600;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.35);
+  transform: translateY(calc(-100% - 1rem));
+  transition: transform 0.2s var(--ease);
+}
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+main:focus {
+  outline: none;
+}
+/* Nur für Screenreader: Statusmeldungen ohne visuelle Änderung. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Ambient background glow shared by all pages */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(60rem 40rem at 85% -10%, var(--glow-1), transparent 60%),
+    radial-gradient(40rem 30rem at -10% 40%, var(--glow-2), transparent 60%),
+    var(--bg);
+}
+
+/* ============ Typography ============ */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-m);
+  font-size: 0.75rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.eyebrow::before {
+  content: "";
+  width: 1.6rem;
+  height: 1px;
+  background: var(--accent);
+}
+/* Unterüberschrift über einer Liste oder einem Raster. */
+.eyebrow--heading {
+  margin-bottom: 1rem;
+}
+.h-display {
+  font-family: var(--font-d);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  font-size: clamp(3.2rem, 10vw, 8rem);
+}
+.h-section {
+  font-family: var(--font-d);
+  font-weight: 700;
+  line-height: 1;
+  text-transform: uppercase;
+  font-size: clamp(2.2rem, 5vw, 3.8rem);
+  margin-top: 0.8rem;
+}
+.lead {
+  font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+  color: var(--text-mid);
+  max-width: 38rem;
+}
+.lead--spaced {
+  margin-top: 1rem;
+}
+.lead--spaced-lg {
+  margin-top: 1.5rem;
+}
+/* Einleitungsabsatz direkt unter dem Page-Head. */
+.lead--intro {
+  max-width: 46rem;
+  color: var(--text);
+}
+.accent {
+  color: var(--accent);
+}
+.outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--stroke);
+}
+
+/* ============ Reveal (JS adds .js to <html>) ============ */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+/* ============ Responsive Grundlagen ============ */
+@media (max-width: 680px) {
+  body {
+    font-size: 16px;
+  }
+  :root {
+    --section-y: 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+}

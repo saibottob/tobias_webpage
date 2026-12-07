@@ -107,7 +107,9 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 │   ├── experience/            # Experience entries (Markdown, `tags: experience`)
 │   ├── css/
 │   │   ├── variables.css      # Design tokens, dark default and light theme
-│   │   ├── site.css           # All component and page styles
+│   │   ├── base.css           # Reset, Typografie, Accessibility, Reveal
+│   │   ├── components.css     # Nav, Buttons, Karten, Embeds, Social-Links, Footer
+│   │   ├── pages.css          # Hero, Timeline, Blog, Kontakt-Seiten
 │   │   └── fonts.css          # Self-hosted @font-face declarations
 │   ├── js/                    # Small ES modules started by site.js
 │   └── assets/
@@ -152,7 +154,16 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 
 ## Design System
 
-All styles live in `src/css/variables.css` (tokens and themes) and `src/css/site.css` (components and pages). There are no per-page CSS files and no CSS frontmatter flags anymore.
+All styles live in `src/css/`. `base.html` links `variables.css`, `base.css`, `components.css` and `pages.css` in that order (plus `fonts.css`); the cascade depends on it, so append new rules at the end of the fitting file instead of reordering the links. There are no per-page CSS files and no CSS frontmatter flags anymore.
+
+| File | Contents |
+| --- | --- |
+| `variables.css` | Design tokens, `:root` defaults and the `[data-theme="light"]` overrides |
+| `base.css` | Reset/box model, typography (`.h-display`, `.eyebrow`, `.lead`, …), accessibility helpers (`.skip-link`, `.sr-only`), reveal states and the global responsive basics (`body` font size, `--section-y`, reduced motion) |
+| `components.css` | Reusable pieces: buttons, icons, scroll progress, navigation, section header row, blog cards, LinkedIn embeds, social profile links, footer, plus their media queries |
+| `pages.css` | Page-specific styles: homepage (hero, pillars), blog index and subscribe block, blog posts, about (timeline, `.cred` cards), experience detail pages, politics, contact, 404, plus their media queries and mobile touch targets |
+
+Each file ends with its own responsive block; the media queries stay next to the rules they belong to. `lib/cache-bust.js` versions every linked stylesheet individually, so a change in `pages.css` does not invalidate `base.css` in the browser cache.
 
 ### Colors (CSS Variables)
 
@@ -269,7 +280,7 @@ xpSkills:
 {% include "pagehead.html" %}
 ```
 
-3. Add any new component or page styles to `src/css/site.css` and use the tokens from `src/css/variables.css`. Do not create per-page CSS files.
+3. Add new component styles to `src/css/components.css` and page styles to `src/css/pages.css`; use the tokens from `src/css/variables.css`. Do not create per-page CSS files.
 4. If the page should be reachable from the main navigation, add it to `src/_includes/basenavigation.html`.
 
 ### Adding Navigation Items
@@ -387,7 +398,8 @@ The build output lands in `dist/` (git-ignored). `npm start` is only the local d
 
 ## Notes for Next Sessions
 
-- **Redesign (September 2026)**: Dark, technical look with the FDP palette, self-hosted fonts/animations, a light theme and JS feature modules. Keep changes consistent with `src/css/variables.css` and `src/css/site.css`.
+- **Redesign (September 2026)**: Dark, technical look with the FDP palette, self-hosted fonts/animations, a light theme and JS feature modules. Keep changes consistent with `src/css/variables.css` and the split stylesheets `base.css`, `components.css` and `pages.css`.
+- **CSS split (December 2026)**: `site.css` was split into `base.css`, `components.css` and `pages.css` (see [Design System](#design-system)). The split preserves the original rule order per selector; when moving rules between files, move the matching media queries with them.
 - **Experience data**: Markdown-based in `src/experience/`; add `tags: experience` and a `startDate` so the entry appears in the timeline.
 - **Image references**: The portrait is `/assets/images/Portrait.jpg`; blog images live under `/assets/images/blogposts/`.
 - **Mobile menu**: Uses a fixed-position overlay on small screens; test keyboard and Escape behaviour when modifying it.
