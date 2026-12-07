@@ -19,7 +19,7 @@ jobs:
     # Darum nur github.event.* verwenden, nicht github.event_name.
     if: >-
       ((github.event.action == 'labeled' || github.event.action == 'label_updated') && github.event.label.name == 'ai-ready') ||
-      (github.event.comment.id && github.event.issue.pull_request && startsWith(github.event.comment.body, '/ai') && github.event.comment.user.login == github.event.repository.owner.login) ||
+      (github.event.comment.id && github.event.issue.pull_request && startsWith(github.event.comment.body, '/ai') && (github.event.comment.user.login == github.event.repository.owner.login || (github.event.comment.user.login == 'ai-bot' && startsWith(github.event.comment.body, '/ai autofix')))) ||
       (github.event.pull_request.merged && startsWith(github.event.pull_request.head.ref, 'ai/issue-'))
     uses: tobiasga/code-factory/.forgejo/workflows/ai-issue.yml@main
     with:
