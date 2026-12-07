@@ -2,7 +2,7 @@ name: AI Review
 # Code Factory: zweites Modell prueft jeden Factory-PR; Auto-Merge nur mit Repo-Variable AI_AUTOMERGE=true.
 # pull_request_target: es gilt immer diese Datei vom Standard-Branch, ein PR kann sie nicht veraendern.
 # Weitere Repo-Variablen: AI_REVIEW_MODEL, AI_DECIDE_MODEL, AI_MAX_LINES (150), AI_MAX_FILES (8),
-# AI_PROTECTED (zusaetzliche Muster, Komma-getrennt), AI_TRUSTED_AUTHORS
+# AI_PROTECTED (zusaetzliche Muster, Komma-getrennt), AI_TRUSTED_AUTHORS, AI_AUTOFIX (false = keine Korrekturrunde)
 on:
   pull_request_target:
     types: [opened, synchronize, reopened]
@@ -15,6 +15,7 @@ jobs:
       review_model: ${{ vars.AI_REVIEW_MODEL }}
       decide_model: ${{ vars.AI_DECIDE_MODEL }}
       automerge: ${{ vars.AI_AUTOMERGE }}
+      autofix: ${{ vars.AI_AUTOFIX }}
       max_lines: ${{ vars.AI_MAX_LINES }}
       max_files: ${{ vars.AI_MAX_FILES }}
       protected: ${{ vars.AI_PROTECTED }}
