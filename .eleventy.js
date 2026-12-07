@@ -19,6 +19,7 @@ const {
   sitemapEntries,
   jsonld,
 } = require("./lib/seo");
+const { cacheBust } = require("./lib/cache-bust");
 
 function registerFilters(eleventyConfig, filterSet) {
   for (const [name, filter] of Object.entries(filterSet)) {
@@ -52,6 +53,12 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("jsonld", jsonld);
 
   eleventyConfig.addWatchTarget("src/css/");
+
+  // CSS/JS nach dem Build mit einem Inhalts-Hash versionieren, damit nach
+  // einem Deploy keine veralteten Dateien aus dem Browser-Cache geladen werden.
+  eleventyConfig.on("eleventy.after", function () {
+    cacheBust(path.join(__dirname, "dist"));
+  });
 
   eleventyConfig.addCollection("blog", function (collectionApi) {
     const posts = collectionApi.getFilteredByTag("blog").sort((a, b) => {
