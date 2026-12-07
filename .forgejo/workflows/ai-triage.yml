@@ -1,0 +1,25 @@
+name: AI Triage
+# Code Factory: waehlt das naechste Issue und gibt ihm ai-ready. Nur aktiv mit Repo-Variable AI_TRIAGE=true.
+# Laeuft stuendlich, bei neuen Issues, nach geschlossenen PRs und manuell.
+# Weitere Repo-Variablen: AI_DECIDE_MODEL, AI_MAX_OPEN_PRS (1), AI_MAX_PER_DAY (ohne Limit), AI_TRUSTED_AUTHORS, AI_DRY_RUN
+# Jev als Entscheidungsmodell: Secret TYPESAFE_API_KEY setzen.
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+  issues:
+    types: [opened]
+  pull_request_target:
+    types: [closed]
+
+jobs:
+  triage:
+    if: vars.AI_TRIAGE == 'true'
+    uses: tobiasga/code-factory/.forgejo/workflows/triage.yml@main
+    with:
+      decide_model: ${{ vars.AI_DECIDE_MODEL }}
+      max_open_prs: ${{ vars.AI_MAX_OPEN_PRS }}
+      max_per_day: ${{ vars.AI_MAX_PER_DAY }}
+      trusted_authors: ${{ vars.AI_TRUSTED_AUTHORS }}
+      dry_run: ${{ vars.AI_DRY_RUN }}
+    secrets: inherit
