@@ -10,7 +10,8 @@
     "check": "node lib/check-site.js",
     "check:external": "node lib/check-site.js --external",
     "start": "npx eleventy --serve",
-    "test": "npm run build"
+    "test:unit": "node --test \"test/*.test.js\"",
+    "test": "npm run test:unit && npm run build"
   },
   "keywords": [],
   "author": "Tobias Gatschet",
