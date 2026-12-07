@@ -3,7 +3,17 @@ layout: layouts/base.html
 ---
 
 <header class="post-hero">
-  {% if image %}<img class="post-hero-bg" src="{{ image }}" alt="" />{% endif %}
+  {%- if image %}
+    {%- set heroImageSize = image | imageDimensions(imageWidth, imageHeight) %}
+    {#- Hero-Bild ist das LCP-Element: früh und priorisiert laden sowie Seitenverhältnis reservieren. #}
+    <img
+      class="post-hero-bg"
+      src="{{ image }}"
+      alt=""
+      fetchpriority="high"
+      {% if heroImageSize %}width="{{ heroImageSize.width }}" height="{{ heroImageSize.height }}"{% endif %}
+    />
+  {%- endif %}
   <div class="container">
     <a href="/blogs/" class="post-back">← Alle Beiträge</a>
     <div>{% if kategorie %}<span class="eyebrow">{{ kategorie | displayCategory }}</span>{% endif %}</div>
