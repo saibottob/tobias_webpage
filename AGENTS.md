@@ -312,6 +312,7 @@ Edit `src/_includes/basenavigation.html` – add an `<li>` to the `<ul class="na
 - `copy-link.js` – copy feed link, e-mail address and article link
 - `hero-canvas.js` – loads the Three.js homepage scene when `#hero-canvas` is visible and `saveData` is not set
 - `hero.js` – Three.js energy-flow network; only imported on the homepage
+- `hero/simulation.js` – pure energy-flow simulation (time of day, PV yield, battery, grid import/export, flow levels) without Three.js or DOM access; used by `hero.js` and covered by `test/hero-simulation.test.js`
 - `dom.js` – shared DOM helpers and the `prefers-reduced-motion` check
 
 Each module starts independently; an error is logged centrally without blocking the other modules. If a module fails, the central handler removes the `js` class so reveal content stays visible. With `prefers-reduced-motion: reduce`, animations and the Three.js canvas are skipped.

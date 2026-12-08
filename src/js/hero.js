@@ -1,9 +1,22 @@
 import * as THREE from "three";
+import {
+  CAR_PARK_X,
+  createSimulation,
+  dayPhase,
+  flowLevels,
+  formatTime,
+  gridNet,
+  smoothSimulation,
+  stepSimulation,
+} from "./hero/simulation.js";
 
 /**
  * Hero: a small smart-energy home (PV roof, battery, heat pump, EV, grid pylon)
  * coordinated by an EMS hub. A simulated day drives the power flows, so the
  * coloured particles always show what actually flows where.
+ *
+ * Das Simulationsmodell liegt in `hero/simulation.js`; hier werden nur noch
+ * Szene, Animation und HUD damit angesteuert.
  */
 
 const COLORS = {
@@ -15,8 +28,6 @@ const COLORS = {
   policy: 0xb28dff,
 };
 const fmt = (kw) => `${Math.abs(kw).toFixed(1)} kW`;
-const easeOut = (x) => 1 - (1 - x) ** 3;
-const bump = (h, m, w) => Math.exp(-(((h - m) / w) ** 2));
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function initHero(canvas) {
@@ -143,7 +154,6 @@ export function initHero(canvas) {
   wbLamp.position.set(3.0, -0.92, 2.34);
   root.add(wbLamp);
   // the car drives in, charges, and drives off again (driven by the simulated clock)
-  const PARK_X = 4.5;
   const carG = new THREE.Group();
   carG.position.set(10, 0, 2.2);
   root.add(carG);
@@ -164,7 +174,7 @@ export function initHero(canvas) {
   // charging cable from wallbox to car
   const cableMat = new THREE.LineBasicMaterial({ color: COLORS.load });
   const cable = new THREE.Line(
-    new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(V(3.0, -1.0, 2.3), V(3.25, -1.75, 2.35), V(PARK_X - 1.0, -1.45, 2.2)).getPoints(12)),
+    new THREE.BufferGeometry().setFromPoints(new THREE.QuadraticBezierCurve3(V(3.0, -1.0, 2.3), V(3.25, -1.75, 2.35), V(CAR_PARK_X - 1.0, -1.45, 2.2)).getPoints(12)),
     cableMat
   );
   cable.visible = false;
@@ -376,46 +386,11 @@ export function initHero(canvas) {
   const labelById = Object.fromEntries(labelDefs.map((l) => [l.id, l]));
   const hud = Object.fromEntries(["time", "pv", "load", "soc", "grid", "water", "town"].map((k) => [k, document.getElementById(`hud-${k}`)]));
 
-  /* ---------- Simulation ---------- */
-  const sim = { sunF: 0.8, carX: 10, parked: false, h: 12.8, soc: 45, tank: 40, rain: 0, irr: 0, pv: 0, load: 0, hp: 0, car: 0, charge: 0, dis: 0, exp: 0, imp: 0, direct: 0, base: 0 };
+  /* ---------- Simulation (reine Rechenlogik in hero/simulation.js) ---------- */
+  const sim = createSimulation();
   const smooth = { ...sim };
-  function stepSim(dt, t) {
-    const dh = dt * 0.25; // 1 simulated hour = 4 s, a full day = 96 s
-    sim.h = (sim.h + dh) % 24;
-    const sunF = Math.max(0, Math.sin((Math.PI * (sim.h - 6)) / 13));
-    const cloud = 0.88 + 0.12 * Math.sin(t * 0.9);
-    const rainL = Math.min(1, bump(sim.h, 15, 1.0) * 1.3 + 0.8 * bump(sim.h, 3.5, 0.9));
-    const pv = 7.2 * Math.pow(sunF, 1.2) * cloud * (1 - 0.75 * rainL);
-    const irr = bump(sim.h, 7, 0.8) + bump(sim.h, 19.5, 0.8) > 0.3 && sim.tank > 4 ? 1 : 0;
-    sim.tank = Math.min(100, Math.max(0, sim.tank + rainL * dh * 30 - irr * dh * 22));
-    const base = 0.35 + 0.9 * bump(sim.h, 7.5, 1.2) + 1.1 * bump(sim.h, 19, 1.8);
-    const hp = 0.6 + 0.7 * bump(sim.h, 6, 2.5) + 0.7 * bump(sim.h, 20.5, 2.5);
-    const h = sim.h;
-    const carX = h < 9 ? 10 : h < 9.9 ? 10 - 5.5 * easeOut((h - 9) / 0.9) : h < 15.5 ? PARK_X : h < 16.4 ? PARK_X + 5.5 * easeOut((h - 15.5) / 0.9) : 10;
-    const parked = Math.abs(carX - PARK_X) < 0.05;
-    const car = parked && pv > 3 ? 3.7 : 0;
-    sim.carX = carX;
-    sim.parked = parked;
-    const load = base + hp + car;
-    const direct = Math.min(pv, load);
-    const surplus = pv - direct;
-    const deficit = load - direct;
-    const charge = surplus > 0 && sim.soc < 98 ? Math.min(surplus, 3) : 0;
-    const dis = deficit > 0 && sim.soc > 12 ? Math.min(deficit, 3) : 0;
-    sim.soc = Math.min(100, Math.max(0, sim.soc + ((charge - dis) * dh * 100) / 30));
-    Object.assign(sim, { rain: rainL, irr, sunF, pv, base, hp, car, load, direct, charge, dis, exp: surplus - charge, imp: deficit - dis });
-    const k = Math.min(1, dt * 3);
-    for (const key of ["rain", "irr", "pv", "load", "hp", "car", "charge", "dis", "exp", "imp", "direct", "base", "sunF"]) {
-      smooth[key] += (sim[key] - smooth[key]) * k;
-    }
-    smooth.soc = sim.soc;
-    smooth.tank = sim.tank;
-    smooth.h = sim.h;
-  }
 
   const topics = ["Rahmenbedingungen", "Bewilligungen", "Raumplanung", "Energiepolitik", "Mitsprache", "Versammlung"];
-  const phase = (h) => (h < 5 ? "Nacht" : h < 10 ? "Morgen" : h < 14 ? "Mittag" : h < 18 ? "Nachmittag" : h < 22 ? "Abend" : "Nacht");
-  const levelOf = (kw, max = 4) => (kw < 0.05 ? 0 : Math.min(1, 0.25 + kw / max));
 
   /* ---------- Layout ---------- */
   const proj = new THREE.Vector3();
@@ -483,29 +458,16 @@ export function initHero(canvas) {
     const dt = Math.min(clock.getDelta(), 0.05);
     if (paused) return;
     const t = clock.elapsedTime;
-    stepSim(dt, t);
+    stepSimulation(sim, dt, t);
+    smoothSimulation(smooth, sim, dt);
     const s = smooth;
 
     // camera drift with pointer
     root.rotation.y += (-0.5 + target.x * 0.3 + Math.sin(t * 0.25) * 0.06 - root.rotation.y) * 0.04;
     root.rotation.x += (target.y * 0.1 - root.rotation.x) * 0.04;
 
-    // flow levels
-    const L = {
-      sun: levelOf(s.pv, 7),
-      pv: levelOf(s.pv, 7),
-      charge: levelOf(s.charge),
-      discharge: levelOf(s.dis),
-      export: levelOf(s.exp),
-      import: levelOf(s.imp),
-      house: levelOf(s.base),
-      pump: levelOf(s.hp),
-      car: levelOf(s.car),
-      polHouse: 0.25 + 0.2 * Math.sin(t * 1.3),
-      polGrid: 0.2 + 0.2 * Math.sin(t * 1.3 + 2),
-      gutter: s.rain > 0.08 && s.tank < 99 ? 0.3 + 0.7 * s.rain : 0,
-      irrigate: s.irr > 0.3 ? 0.45 : 0,
-    };
+    // flow levels (aus der Simulation)
+    const L = flowLevels(s, t);
     flowDefs.forEach((f) => {
       f.level += (L[f.id] - f.level) * Math.min(1, dt * 4);
       const count = f.level < 0.02 ? 0 : Math.max(2, Math.round(f.level * N));
@@ -595,11 +557,9 @@ export function initHero(canvas) {
     hudTimer -= dt;
     if (hudTimer <= 0) {
       hudTimer = 0.2;
-      const hh = Math.floor(s.h);
-      const mm = Math.floor((s.h % 1) * 60);
-      const net = s.exp > s.imp ? -s.exp : s.imp;
+      const net = gridNet(s);
       if (hud.time) {
-        hud.time.textContent = `${String(hh).padStart(2, "0")}:${String(mm).padStart(2, "0")} · ${phase(s.h)}`;
+        hud.time.textContent = `${formatTime(s.h)} · ${dayPhase(s.h)}`;
         hud.pv.textContent = fmt(s.pv);
         hud.load.textContent = fmt(s.load);
         hud.soc.textContent = `${Math.round(s.soc)} %${s.charge > 0.1 ? " ↑" : s.dis > 0.1 ? " ↓" : ""}`;
