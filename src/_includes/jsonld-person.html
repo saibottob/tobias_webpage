@@ -1,0 +1,13 @@
+{# Person-JSON-LD für Start- und Über-mich-Seite (Frontmatter `personSchema: true`).
+   `profileUrl` kommt aus lib/social.js und ist über registerFilters in .eleventy.js registriert. #}
+{%- set person = {
+  name: site.author,
+  jobTitle: site.jobTitle,
+  url: site.url + "/",
+  sameAs: social.profiles | profileUrl("LinkedIn")
+} | personSchema -%}
+{%- if person %}
+    <script type="application/ld+json">
+{{ person | jsonld | safe }}
+    </script>
+{%- endif %}

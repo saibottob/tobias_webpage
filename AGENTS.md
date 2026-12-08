@@ -73,6 +73,7 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 │   ├── minify-vendor.js       # Minifies the Three.js builds into dist/vendor
 │   ├── seo.js                 # Dates, feed updated, sitemap filter, JSON-LD
 │   ├── social.js              # LinkedIn embed URL, profile and platform filters
+│   ├── structured-data.js     # JSON-LD parsing and Person-schema checks for check-site
 │   └── warnings.js            # Build warnings for missing metadata / unknown categories
 ├── src/
 │   ├── index.html             # Homepage: hero, pillars, latest posts, LinkedIn embeds, CTA
@@ -350,6 +351,7 @@ The category pills on `/blogs/` are built from `collections.blogCategories`. `sr
 - local `<img>` elements without `width`/`height` (CLS protection); external image URLs are exempt because the Eleventy image transform cannot resolve them
 - duplicate `id` values within the same page
 - missing, non-unique or too short/long (not 120–160 characters) meta descriptions
+- invalid JSON-LD and an incomplete or missing `Person` schema on the start and about page (`name`, `jobTitle`, `url` are hard errors; a missing LinkedIn URL in `sameAs` is only a warning, because the profile URL comes from `src/_data/social.json` and is never invented)
 - internal links and local resources (`href`, `src`, `srcset`, `poster`, …) that do not resolve to a file in `dist/`
 - missing fragment targets such as `/aboutme#werdegang`
 

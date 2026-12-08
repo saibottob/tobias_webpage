@@ -6,6 +6,7 @@ const {
   feedUpdated,
   sitemapEntries,
   jsonld,
+  personSchema,
 } = require("../lib/seo");
 
 const post = (published, updated) => ({ date: new Date(published), data: { updated } });
@@ -42,4 +43,39 @@ test("jsonld kann den umgebenden Script-Block nicht schliessen", () => {
   const output = jsonld({ name: "</script><script>alert(1)</script>" });
   assert.ok(!output.includes("<"));
   assert.equal(JSON.parse(output).name, "</script><script>alert(1)</script>");
+});
+
+test("personSchema enthält nur vorhandene Angaben und LinkedIn als sameAs", () => {
+  assert.deepEqual(
+    personSchema({
+      name: " Tobias Gatschet ",
+      jobTitle: "Smart Energy Specialist",
+      url: "https://tobias-gatschet.ch/",
+      sameAs: "https://www.linkedin.com/in/tobias-gatschet-396441198/",
+    }),
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: "Tobias Gatschet",
+      jobTitle: "Smart Energy Specialist",
+      url: "https://tobias-gatschet.ch/",
+      sameAs: ["https://www.linkedin.com/in/tobias-gatschet-396441198/"],
+    }
+  );
+});
+
+test("personSchema lässt ein fehlendes sameAs weg, statt eine URL zu erfinden", () => {
+  const person = personSchema({
+    name: "Tobias Gatschet",
+    jobTitle: "Smart Energy Specialist",
+    url: "https://tobias-gatschet.ch/",
+    sameAs: "",
+  });
+
+  assert.equal(Object.hasOwn(person, "sameAs"), false);
+});
+
+test("personSchema liefert ohne Pflichtfelder kein Schema", () => {
+  assert.equal(personSchema({ name: "Tobias Gatschet" }), null);
+  assert.equal(personSchema(), null);
 });

@@ -42,6 +42,9 @@
     {% if kategorie %}<meta property="article:section" content="{{ kategorie | displayCategory }}" />{% endif %}
     {% include "jsonld-blogpost.html" %}
     {%- endif %}
+    {%- if personSchema %}
+    {% include "jsonld-person.html" %}
+    {%- endif %}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{{ title }}" />
     <meta name="twitter:description" content="{{ description }}" />

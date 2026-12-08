@@ -19,6 +19,7 @@ const {
   feedUpdated,
   sitemapEntries,
   jsonld,
+  personSchema,
 } = require("./lib/seo");
 const { cacheBust } = require("./lib/cache-bust");
 const { imageFormats } = require("./lib/image-formats");
@@ -88,6 +89,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("imageDimensions", createImageDimensions(path.join(__dirname, "src")));
   eleventyConfig.addFilter("sitemapEntries", sitemapEntries);
   eleventyConfig.addFilter("jsonld", jsonld);
+  eleventyConfig.addFilter("personSchema", personSchema);
 
   eleventyConfig.addWatchTarget("src/css/");
 
