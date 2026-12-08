@@ -1,11 +1,9 @@
 import * as THREE from "three";
+import { createHud, createPauseToggle } from "./hero/hud.js";
 import {
   CAR_PARK_X,
   createSimulation,
-  dayPhase,
   flowLevels,
-  formatTime,
-  gridNet,
   smoothSimulation,
   stepSimulation,
 } from "./hero/simulation.js";
@@ -15,8 +13,8 @@ import {
  * coordinated by an EMS hub. A simulated day drives the power flows, so the
  * coloured particles always show what actually flows where.
  *
- * Das Simulationsmodell liegt in `hero/simulation.js`; hier werden nur noch
- * Szene, Animation und HUD damit angesteuert.
+ * Das Simulationsmodell liegt in `hero/simulation.js`, die HUD-Logik in
+ * `hero/hud.js`; hier werden nur noch Szene und Animation angesteuert.
  */
 
 const COLORS = {
@@ -27,7 +25,6 @@ const COLORS = {
   water: 0x35c6f5,
   policy: 0xb28dff,
 };
-const fmt = (kw) => `${Math.abs(kw).toFixed(1)} kW`;
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 
 export function initHero(canvas) {
@@ -384,13 +381,19 @@ export function initHero(canvas) {
     l.el = el;
   });
   const labelById = Object.fromEntries(labelDefs.map((l) => [l.id, l]));
-  const hud = Object.fromEntries(["time", "pv", "load", "soc", "grid", "water", "town"].map((k) => [k, document.getElementById(`hud-${k}`)]));
+  const hud = createHud({
+    time: document.getElementById("hud-time"),
+    pv: document.getElementById("hud-pv"),
+    load: document.getElementById("hud-load"),
+    soc: document.getElementById("hud-soc"),
+    grid: document.getElementById("hud-grid"),
+    water: document.getElementById("hud-water"),
+    town: document.getElementById("hud-town"),
+  });
 
   /* ---------- Simulation (reine Rechenlogik in hero/simulation.js) ---------- */
   const sim = createSimulation();
   const smooth = { ...sim };
-
-  const topics = ["Rahmenbedingungen", "Bewilligungen", "Raumplanung", "Energiepolitik", "Mitsprache", "Versammlung"];
 
   /* ---------- Layout ---------- */
   const proj = new THREE.Vector3();
@@ -442,21 +445,13 @@ export function initHero(canvas) {
   new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(canvas);
   const clock = new THREE.Clock();
   const tmp = new THREE.Vector3();
-  let hudTimer = 0;
-  let paused = false;
-  const pauseBtn = document.getElementById("hud-pause");
-  pauseBtn?.addEventListener("click", () => {
-    paused = !paused;
-    pauseBtn.setAttribute("aria-pressed", String(paused));
-    pauseBtn.textContent = paused ? "▶" : "❚❚";
-    pauseBtn.setAttribute("aria-label", paused ? "Animation fortsetzen" : "Animation pausieren");
-  });
+  const pause = createPauseToggle(document.getElementById("hud-pause"));
 
   function frame() {
     requestAnimationFrame(frame);
     if (!visible || document.hidden) return;
     const dt = Math.min(clock.getDelta(), 0.05);
-    if (paused) return;
+    if (pause.paused) return;
     const t = clock.elapsedTime;
     stepSimulation(sim, dt, t);
     smoothSimulation(smooth, sim, dt);
@@ -554,23 +549,7 @@ export function initHero(canvas) {
       l.el.style.transform = `translate(${x}px, ${y}px) translate(-50%, -100%)`;
     });
 
-    hudTimer -= dt;
-    if (hudTimer <= 0) {
-      hudTimer = 0.2;
-      const net = gridNet(s);
-      if (hud.time) {
-        hud.time.textContent = `${formatTime(s.h)} · ${dayPhase(s.h)}`;
-        hud.pv.textContent = fmt(s.pv);
-        hud.load.textContent = fmt(s.load);
-        hud.soc.textContent = `${Math.round(s.soc)} %${s.charge > 0.1 ? " ↑" : s.dis > 0.1 ? " ↓" : ""}`;
-        hud.grid.textContent = `${net < -0.05 ? "↑ " + fmt(net) : net > 0.05 ? "↓ " + fmt(net) : "ausgeglichen"}`;
-      }
-      const topic = topics[Math.floor(t / 6) % topics.length];
-      if (hud.water) {
-        hud.water.textContent = `${Math.round(s.tank)} %${s.rain > 0.1 ? " ↑ Regen" : s.irr > 0.3 ? " ↓ Garten" : ""}`;
-        hud.town.textContent = topic;
-      }
-    }
+    hud.update(s, t, dt);
 
     renderer.render(scene, camera);
   }
