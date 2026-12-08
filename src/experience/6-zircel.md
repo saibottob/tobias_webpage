@@ -5,7 +5,7 @@ period: 2017 - 2020
 startDate: 2017-01-01
 year: 2017
 position: Web Framework Development | Conversation Platform
-description: Entwicklung einer Plattform für konversationsorientierte Webseiten, die komplexe Inhalte zugänglicher macht.
+description: "Entwicklung einer Plattform für konversationsorientierte Webseiten, die komplexe Inhalte zugänglicher macht – von Web-Framework bis Frontend und Tree-Editor."
 permalink: /experience/zircel/
 tags: experience
 xpTechnologies:

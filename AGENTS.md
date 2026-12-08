@@ -215,7 +215,7 @@ layout: layouts/blogpost.html
 title: Post Title
 date: 2026-10-25
 updated: 2026-11-02 # optional; otherwise date is used for modified_time, dateModified and sitemap lastmod
-description: "Short description for search, social cards and the feed."
+description: "Unique 120–160 character text for search, social cards and the feed."
 permalink: "/blog/slug/"
 image: /assets/images/blogposts/image.jpg
 tags: blog
@@ -348,6 +348,7 @@ The category pills on `/blogs/` are built from `collections.blogCategories`. `sr
 - `<img>`, `<input type="image">` and `<area>` without an `alt` attribute
 - local `<img>` elements without `width`/`height` (CLS protection); external image URLs are exempt because the Eleventy image transform cannot resolve them
 - duplicate `id` values within the same page
+- missing, non-unique or too short/long (not 120–160 characters) meta descriptions
 - internal links and local resources (`href`, `src`, `srcset`, `poster`, …) that do not resolve to a file in `dist/`
 - missing fragment targets such as `/aboutme#werdegang`
 

@@ -5,7 +5,7 @@ period: Juni 2021 - Juli 2025
 startDate: 2021-06-01
 year: 2021
 position: Development Engineer | Radar, Embedded & Full-Stack
-description: Entwicklung von Sensorsoftware, Radarsignalverarbeitung, cloudbasiertem Flottenmanagement und Produktionsprozessen bei QUMEA.
+description: "Entwicklung von Sensorsoftware, Radarsignalverarbeitung, cloudbasiertem Flottenmanagement und Produktionsprozessen bei QUMEA."
 permalink: /experience/qumea-ag/
 tags: experience
 xpTechnologies:

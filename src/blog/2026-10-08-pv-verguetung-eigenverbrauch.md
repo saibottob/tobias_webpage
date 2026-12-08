@@ -2,7 +2,7 @@
 layout: layouts/blogpost.html
 title: PV-Vergütung im Sinkflug – Warum sich Solarstrom vor allem selbst genutzt lohnt
 date: 2026-10-08
-description: "Die Vergütung für eingespeisten Solarstrom ist 2026 um rund ein Viertel gesunken, und ab 2027 zählt der Börsenpreis. So machst du mit Wärmepumpe, Batterie und E-Auto mehr aus deinem Solarstrom."
+description: "Die Vergütung für eingespeisten Solarstrom sinkt 2026 um rund ein Viertel, ab 2027 zählt der Börsenpreis. So lohnt sich Eigenverbrauch mit Batterie und E-Auto."
 permalink: "/blog/pv-verguetung-eigenverbrauch/"
 image: /assets/images/blogposts/pv-verguetung.webp
 tags: blog

@@ -4,7 +4,7 @@ title: Soleco
 period: Oktober 2025 - Heute
 startDate: 2025-10-01
 position: Smart Energy Specialist | Product Owner & Project Lead
-description: Entwicklung von Energy Management Systemen und Verantwortung für Product Ownership sowie Projektleitung in Smart-Grid-Projekten.
+description: "Entwicklung von Energy Management Systemen und Verantwortung für Product Ownership sowie Projektleitung in Smart-Grid-Projekten."
 permalink: /experience/soleco/
 tags: experience
 xpTechnologies:

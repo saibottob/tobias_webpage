@@ -5,7 +5,7 @@ period: August 2018
 startDate: 2018-08-01
 year: 2018
 position: Elektroingenieur
-description: "Elektroingenieur"
+description: "Bachelorstudium Elektrotechnik an der ETH Zürich: Grundlagen in Elektrotechnik, Mathematik, Physik und Programmierung als Basis für die Ingenieurslaufbahn."
 permalink: /experience/bachelor-eth-zuerich/
 tags: experience
 xpTechnologies:

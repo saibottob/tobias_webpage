@@ -8,7 +8,7 @@ layout: layouts/blogpost.html
 title: Titel des Beitrags
 date: 2026-10-25
 updated: 2026-11-02
-description: "Ein bis zwei Sätze für Suche, Social Cards und den Feed."
+description: "Ein eigener Text mit 120 bis 160 Zeichen für Suche, Social Cards und den Feed."
 permalink: "/blog/slug/"
 image: /assets/images/blogposts/bild.jpg
 # imageWidth: 2000
@@ -21,14 +21,14 @@ kategorie: Technik
 ## Konventionen
 
 - **Dateiname** — `YYYY-MM-DD-slug.md`. Das Datum entspricht `date`; der Slug darf vom Permalink abweichen.
-- **description** — immer in doppelten Anführungszeichen. So bleiben Sätze mit Doppelpunkten, Kommas oder anderen YAML-Sonderzeichen eindeutig.
+- **description** — immer in doppelten Anführungszeichen. So bleiben Sätze mit Doppelpunkten, Kommas oder anderen YAML-Sonderzeichen eindeutig. Jede Seite braucht einen eigenen Text mit 120–160 Zeichen; der Build prüft Länge und Eindeutigkeit der erzeugten Meta-Descriptions.
 - **kategorie** — immer genau eine dieser Schreibweisen verwenden: `Technik`, `Gesellschaft`, `Innovation`, `Nachhaltigkeit`, `Perspektiven`. Das ist die Anzeige-Schreibweise; der Build warnt bei unbekannten oder nicht normiert geschriebenen Kategorien (`warnUnknownBlogCategories` in `lib/warnings.js`). `Politik` wird nur noch aus älteren Beiträgen als `Gesellschaft` angezeigt, für neue Beiträge gilt `Gesellschaft`.
 - **permalink** — fest setzen und beim Umbenennen von Dateien unverändert lassen. Die URL unter `/blog/…` darf sich nicht ändern.
 
 ## Felder
 
 - **title**, **date**, **permalink**, **tags: blog** — nötig, damit der Beitrag im Blog und im Feed erscheint. `date` ist das Veröffentlichungsdatum (`article:published_time`, JSON-LD `datePublished`).
-- **description** — Meta-Description, Open Graph, Twitter, JSON-LD und Feed-Zusammenfassung. Fehlt sie, gibt der Build eine Warnung aus.
+- **description** — Meta-Description, Open Graph, Twitter, JSON-LD und Feed-Zusammenfassung. Sie muss 120–160 Zeichen lang und seitenweit eindeutig sein; fehlt sie oder passt die Länge nicht, schlägt der Build-Check fehl.
 - **image** — Pfad ab der Site-Wurzel, zum Beispiel `/assets/images/blogposts/bild.jpg`. Wird als Hero, `og:image`/`twitter:image` und JSON-LD-Bild verwendet. Fehlt das Feld, warnt der Build; ausgegeben wird dann `/assets/images/hero-image.jpg`.
 - **updated** — optional, letzte inhaltliche Änderung als `YYYY-MM-DD`. Setzt `article:modified_time`, JSON-LD `dateModified` und `lastmod` in der Sitemap. Ohne Feld gilt `date`.
 - **imageWidth** und **imageHeight** — optional. Nur gemeinsam gesetzt überschreiben sie die Bildgrösse, die der Build sonst aus der Datei liest (`og:image:width` / `og:image:height`). Ist die Datei nicht lesbar und keine Masse angegeben, entfallen die beiden Tags; der Build bricht nicht ab.

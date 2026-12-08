@@ -2,7 +2,7 @@
 layout: layouts/blogpost.html
 title: "Schluss mit Dinosaurier-Denken!"
 date: 2025-02-20
-description: "Warum Prozessoptimierung der Erfolgsfaktor für Unternehmen der Zukunft ist – und nicht eine Last."
+description: "Warum Prozessoptimierung der Erfolgsfaktor für Unternehmen der Zukunft ist – und keine lästige Pflicht. Ein Plädoyer gegen Dinosaurier-Denken."
 permalink: "/blog/dinosaurier-denken/"
 image: /assets/images/blogposts/dinosaurier-prozess.jpg
 tags: blog

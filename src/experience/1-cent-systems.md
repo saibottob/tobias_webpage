@@ -5,7 +5,7 @@ period: Juli 2025 - September 2025
 startDate: 2025-07-01
 year: 2025
 position: Consultant / Projektleiter | Digital New Business
-description: Beratung zu digitaler Transformation, Projektleitung und Mitaufbau von Digital New Business bei CENT Systems AG.
+description: "Beratung zu digitaler Transformation, Projektleitung und Mitaufbau von Digital New Business bei CENT Systems AG – Fokus auf Prozesse und digitale Services."
 permalink: /experience/cent-systems-ag/
 tags: experience
 xpTechnologies:
