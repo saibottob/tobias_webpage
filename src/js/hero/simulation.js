@@ -6,7 +6,7 @@
  * 96 Sekunden. Das Modell rechnet ausschliesslich mit einfachen
  * JavaScript-Objekten und Zahlen. Es importiert kein Three.js und greift auf
  * keine Umgebung zu, damit es ohne Browser testbar bleibt. Szene und HUD in
- * `../hero.js` lesen nur die hier berechneten Werte.
+ * `scene.js` und `hud.js` lesen nur die hier berechneten Werte.
  */
 
 /** Simulierte Stunden pro Sekunde Echtzeit (ein Tag = 96 s). */

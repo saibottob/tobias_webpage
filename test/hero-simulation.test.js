@@ -305,9 +305,12 @@ async function runHeroScene(frames = 3) {
       pluginBuild.onResolve({ filter: /^three$/ }, () => ({
         path: path.join(tmpDir, "three-stub.js"),
       }));
-      pluginBuild.onResolve({ filter: /^\.\/hero\/simulation\.js$/ }, () => ({
-        path: path.join(tmpDir, "simulation-stub.js"),
-      }));
+      // hero.js importiert die Simulation direkt, hero/scene.js und
+      // hero/hud.js relativ aus dem hero/-Ordner.
+      pluginBuild.onResolve(
+        { filter: /^(?:\.\/hero\/|\.\/)simulation\.js$/ },
+        () => ({ path: path.join(tmpDir, "simulation-stub.js") })
+      );
     },
   };
 
@@ -400,7 +403,7 @@ test("hero.js verwendet die Simulationswerte für Szene und HUD", async () => {
   assert.equal(calls.create, 1, "die Simulation wird einmal erzeugt");
   assert.ok(calls.step >= 3, "jeder Frame rechnet einen Simulationsschritt");
   assert.equal(calls.smooth, calls.step, "jeder Schritt wird geglättet");
-  assert.ok(calls.flow >= calls.step, "die Flussstärken kommen aus der Simulation");
+  assert.ok(calls.flow >= calls.step, `die Flussstärken kommen aus der Simulation (flow=${calls.flow}, step=${calls.step})`);
   assert.ok(calls.states.length >= 3, "der Zustand pro Schritt liegt vor");
 
   // Die HUD-Zeit stammt direkt aus dem simulierten Zustand.

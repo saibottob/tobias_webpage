@@ -312,8 +312,9 @@ Edit `src/_includes/basenavigation.html` – add an `<li>` to the `<ul class="na
 - `blog-filter.js` – category filter, search and result count
 - `copy-link.js` – copy feed link, e-mail address and article link
 - `hero-canvas.js` – loads the Three.js homepage scene when `#hero-canvas` is visible and `saveData` is not set
-- `hero.js` – Three.js energy-flow network; only imported on the homepage
-- `hero/simulation.js` – pure energy-flow simulation (time of day, PV yield, battery, grid import/export, flow levels) without Three.js or DOM access; used by `hero.js` and covered by `test/hero-simulation.test.js`
+- `hero.js` – composition entry point for the homepage hero; creates scene, simulation and HUD and starts the animation
+- `hero/scene.js` – Three.js scene (renderer, camera, objects, light/dark theme colours, scene updates); covered by `test/hero-scene.test.js`
+- `hero/simulation.js` – pure energy-flow simulation (time of day, PV yield, battery, grid import/export, flow levels) without Three.js or DOM access; used by `hero.js` and `hero/scene.js`, covered by `test/hero-simulation.test.js`
 - `hero/hud.js` – HUD output and pause button; receives the DOM elements and simulation state as parameters, no global selectors; covered by `test/hero-hud.test.js`
 - `dom.js` – shared DOM helpers and the `prefers-reduced-motion` check
 
