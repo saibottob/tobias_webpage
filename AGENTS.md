@@ -316,6 +316,7 @@ Edit `src/_includes/basenavigation.html` – add an `<li>` to the `<ul class="na
 - `hero/scene.js` – Three.js scene (renderer, camera, objects, light/dark theme colours, scene updates); covered by `test/hero-scene.test.js`
 - `hero/simulation.js` – pure energy-flow simulation (time of day, PV yield, battery, grid import/export, flow levels) without Three.js or DOM access; used by `hero.js` and `hero/scene.js`, covered by `test/hero-simulation.test.js`
 - `hero/hud.js` – HUD output and pause button; receives the DOM elements and simulation state as parameters, no global selectors; covered by `test/hero-hud.test.js`
+- `hero/text-lines.js` – DOM helper for the hero title line reveal (`hero-text.js`): wraps each `.line` – including the `.line--role` role line added in issue #82 – in an `inline-block` span so wrapped text stays readable; covered by `test/hero-text-lines.test.js`
 - `dom.js` – shared DOM helpers and the `prefers-reduced-motion` check
 
 Each module starts independently; an error is logged centrally without blocking the other modules. If a module fails, the central handler removes the `js` class so reveal content stays visible. With `prefers-reduced-motion: reduce`, animations and the Three.js canvas are skipped.
@@ -351,6 +352,7 @@ The category pills on `/blogs/` are built from `collections.blogCategories`. `sr
 - `<img>`, `<input type="image">` and `<area>` without an `alt` attribute
 - local `<img>` elements without `width`/`height` (CLS protection); external image URLs are exempt because the Eleventy image transform cannot resolve them
 - duplicate `id` values within the same page
+- missing or multiple `<h1>` headings; the homepage `h1` must contain the role from `src/_data/site.json` (`jobTitle`)
 - missing, non-unique or too short/long (not 120–160 characters) meta descriptions
 - invalid JSON-LD and an incomplete or missing `Person` schema on the start and about page (`name`, `jobTitle`, `url` are hard errors; a missing LinkedIn URL in `sameAs` is only a warning, because the profile URL comes from `src/_data/social.json` and is never invented)
 - internal links and local resources (`href`, `src`, `srcset`, `poster`, …) that do not resolve to a file in `dist/`

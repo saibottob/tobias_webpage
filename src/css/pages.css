@@ -71,6 +71,24 @@
   overflow: hidden;
   padding-bottom: 0.06em;
 }
+/* Innerer Span, den hero-text.js für den Reveal einfügt. */
+.hero h1 .line-inner {
+  display: inline-block;
+}
+.hero h1 .line--role {
+  margin-top: 1.15rem;
+  padding-bottom: 0;
+  font-family: var(--font-m);
+  font-size: clamp(0.8rem, 2vw, 1rem);
+  font-weight: 500;
+  line-height: 1.5;
+  letter-spacing: 0.16em;
+  color: var(--text-mid);
+  /* Lange Rollenbezeichnungen brechen sauber um statt überzulaufen. */
+  white-space: normal;
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
 .hero .lead {
   margin-bottom: 2.2rem;
 }
@@ -1221,6 +1239,12 @@
   .hero h1 {
     margin: 1.1rem 0;
     font-size: clamp(2.9rem, 15vw, 4.2rem);
+  }
+  .hero h1 .line--role {
+    margin-top: 0.85rem;
+    font-size: clamp(0.72rem, 3.4vw, 0.9rem);
+    letter-spacing: 0.12em;
+    line-height: 1.45;
   }
   .hero .lead {
     margin-bottom: 1.5rem;

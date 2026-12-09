@@ -1,4 +1,5 @@
 import { $, $$, reduceMotion } from "./dom.js";
+import { prepareRevealLine } from "./hero/text-lines.js";
 
 /* ---------- Hero text (Anime.js) ---------- */
 export async function initHeroText() {
@@ -16,13 +17,10 @@ export async function initHeroText() {
   }
 
   const { animate, stagger } = anime;
-  const lines = $$(".line", title);
-  lines.forEach((l) => {
-    l.innerHTML = `<span style="display:inline-block">${l.innerHTML}</span>`;
-  });
+  // Jede Zeile – auch die Rollenzeile `.line--role` – bekommt einen inneren
+  // Span, der aus dem beschnittenen Block hereinfährt.
+  const inner = $$(".line", title).map(prepareRevealLine);
 
-  const inner = lines.map((l) => l.firstElementChild);
-  inner.forEach((el) => (el.style.transform = "translateY(110%)"));
   animate(inner, {
     translateY: ["110%", "0%"],
     duration: 1100,
