@@ -117,7 +117,7 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 │   └── assets/
 │       ├── fonts/             # Self-hosted WOFF2 fonts and OFL licences
 │       └── images/            # Portrait, blog images, social icons, favicon
-├── docs/                      # Detailed docs for frontmatter, CI, deploy and social posts
+├── docs/                      # Detailed docs for frontmatter, CI, deploy, social posts and the newsletter decision
 ├── dist/                      # Build output (git-ignored)
 └── webseite_2024 -> .         # Compatibility symlink to the repository root
 ```
@@ -413,4 +413,5 @@ The build output lands in `dist/` (git-ignored). `npm start` is only the local d
 - **Image references**: The portrait is `/assets/images/Portrait.jpg`; blog images live under `/assets/images/blogposts/`.
 - **Mobile menu**: Uses a fixed-position overlay on small screens; test keyboard and Escape behaviour when modifying it.
 - **Build checks**: `lib/check-site.js` validates the generated HTML; keep internal links and fragment targets working, and add an `alt` attribute to every content image.
-- **More docs**: `docs/blog-frontmatter.md`, `docs/social-beitraege.md`, `docs/ci-deployment.md`, `docs/deploy-hostpoint.md`.
+- **Newsletter**: Es gibt bewusst keinen E-Mail-Newsletter; der Blog ist nur per Atom-Feed abonnierbar. Begründung, geprüfte Anbieter und der allfällige Anbieter für eine spätere Umsetzung stehen in `docs/newsletter.md`.
+- **More docs**: `docs/blog-frontmatter.md`, `docs/social-beitraege.md`, `docs/newsletter.md`, `docs/ci-deployment.md`, `docs/deploy-hostpoint.md`.
