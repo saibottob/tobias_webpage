@@ -8,6 +8,10 @@ position: Development Engineer | Radar, Embedded & Full-Stack
 description: "Entwicklung von Sensorsoftware, Radarsignalverarbeitung, cloudbasiertem Flottenmanagement und Produktionsprozessen bei QUMEA."
 permalink: /experience/qumea-ag/
 tags: experience
+stationName: QUMEA
+stationRole: Radar & Full-Stack
+stationYears: 2021 – 2025
+stationIcon: radar
 xpTechnologies:
   - Embedded C/C++
   - Bluetooth
@@ -39,9 +43,9 @@ Bei QUMEA AG war ich als Development Engineer tätig. Die Rolle verband Embedded
 - Betreuung externer Forschungsprojekte sowie Prototypenentwicklung im Umfeld der Radarsignalverarbeitung
 - Technischer 3rd-Level-Support für Field Engineers und Durchführung interner Schulungen zu Radar, Netzwerk und Sensorik
 
-## Leistung und Arbeitsweise
+## Arbeitsweise
 
-Das Arbeitszeugnis beschreibt meine Arbeitsweise als pragmatisch, selbständig und verlässlich. Besonders geschätzt wurden meine hohe Einsatzbereitschaft, mein breites technisches Verständnis und die Fähigkeit, mich flexibel in unterschiedliche Themen einzuarbeiten.
+Von der Firmware über die Cloud bis zur Produktion: Bei QUMEA hatte ich mit dem ganzen Weg eines Sensors zu tun. Ich arbeitete selbständig, suchte pragmatische Lösungen und arbeitete mich laufend in neue Themen ein. So lernte ich, ein Produkt als Ganzes zu sehen und nicht nur den eigenen Teil.
 
 ## Technologie-Stack
 
@@ -52,7 +56,3 @@ Das Arbeitszeugnis beschreibt meine Arbeitsweise als pragmatisch, selbständig u
 - Radar-nahe Datenauswertung
 - Sensorflottenmanagement
 - Test- und Qualitätssicherung in Entwicklungszyklen
-
-## Verbindung zu späteren Rollen
-
-Das tiefe Verständnis für hardware-nahe Systeme, Betrieb und Zusammenarbeit mit unterschiedlichen Rollen war eine zentrale Grundlage für meine spätere Arbeit in Smart-Energy-Integrationen und Produktverantwortung.

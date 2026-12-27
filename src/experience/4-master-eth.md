@@ -8,6 +8,11 @@ position: Elektroingenieur
 description: "Masterstudium Elektrotechnik an der ETH Zürich mit Masterthesis zu Event-triggered Multi-hop Communication for Wireless Sensor Networks."
 permalink: /experience/master-eth-zuerich/
 tags: experience
+station: eth
+stationName: ETH Zürich
+stationRole: Elektroingenieur
+stationYears: "2018 / 2020"
+stationIcon: network
 xpTechnologies:
   - Wireless Sensor Networks
   - Multi-hop Communication

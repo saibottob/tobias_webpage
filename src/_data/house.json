@@ -1,0 +1,151 @@
+{
+  "energy": [
+    {
+      "id": "sonne",
+      "name": "Sonne",
+      "question": "Wann liefert die Sonne am meisten Strom?",
+      "text": "Die Solarmodule auf dem Dach machen aus Licht Strom. Am meisten gibt es über Mittag, gebraucht wird er aber oft am Morgen und am Abend. Darum lohnt es sich, Geräte dann laufen zu lassen, wenn die Sonne scheint.",
+      "post": "/blog/pv-verguetung-eigenverbrauch/"
+    },
+    {
+      "id": "speicher",
+      "name": "Speicher",
+      "question": "Was bringt ein Batteriespeicher?",
+      "text": "Er nimmt den Solarstrom auf, den du am Mittag nicht brauchst und gibt ihn am Abend wieder ab. Wichtig ist die passende Grösse: Ein zu kleiner Speicher ist schnell voll, ein zu grosser wird nie richtig genutzt.",
+      "post": "/blog/batteriespeicher-dimensionierung/"
+    },
+    {
+      "id": "waermepumpe",
+      "name": "Wärmepumpe",
+      "question": "Warum passt die Wärmepumpe zur Solaranlage?",
+      "text": "Sie holt Wärme aus Luft, Boden oder Wasser und braucht dafür Strom. Läuft sie über Mittag, heizt sie mit deinem Solarstrom. Das Warmwasser und das Haus selbst speichern die Wärme bis am Abend.",
+      "post": "/blog/pv-verguetung-eigenverbrauch/"
+    },
+    {
+      "id": "elektroauto",
+      "name": "Elektroauto",
+      "question": "Was bringt das Elektroauto im Haus?",
+      "text": "Das Auto hat einen grossen Akku und steht die meiste Zeit still. Lädst du es mit Solarstrom statt am Abend mit voller Leistung, nutzt du mehr eigenen Strom und entlastest das Netz.",
+      "post": "/blog/recht-auf-laden/"
+    },
+    {
+      "id": "betrieb",
+      "name": "Betrieb",
+      "question": "Was ist bei einem Betrieb anders?",
+      "text": "Viele Betriebe brauchen ihren Strom tagsüber, also dann, wenn die Sonne scheint. So können sie viel Solarstrom direkt selbst nutzen. Eine Steuerung hilft zusätzlich, Lastspitzen zu vermeiden."
+    },
+    {
+      "id": "netz",
+      "name": "Netz",
+      "question": "Wozu braucht es das Stromnetz noch?",
+      "text": "Es liefert Strom, wenn Sonne und Speicher nicht reichen und nimmt deinen Überschuss auf. Für eingespeisten Strom bekommst du meist deutlich weniger, als du für Netzstrom bezahlst.",
+      "post": "/blog/pv-verguetung-eigenverbrauch/"
+    },
+    {
+      "id": "leg",
+      "name": "LEG",
+      "question": "Kann ich Solarstrom mit der Nachbarschaft teilen?",
+      "text": "Ja. Seit 2026 geht das in einer lokalen Elektrizitätsgemeinschaft (LEG) auch über das öffentliche Netz. Wer mitmacht, braucht keine eigene Solaranlage. Für den geteilten Strom ist die Netznutzung 20 oder 40 Prozent günstiger.",
+      "more": "Alle müssen in derselben Gemeinde, beim gleichen Netzbetreiber und auf der gleichen Netzebene angeschlossen sein und einen Smart Meter haben. 40 Prozent Rabatt gibt es, wenn der Strom auf einer Netzebene bleibt, sonst 20 Prozent. Abgaben und Messkosten bleiben. Den Strompreis untereinander legt die Gemeinschaft selbst fest.",
+      "source": {
+        "name": "Kanton Zürich",
+        "url": "https://www.zh.ch/de/news-uebersicht/mitteilungen/2026/umwelt-tiere/klima/lokale-elektrizitaetsgemeinschaften.html"
+      }
+    },
+    {
+      "id": "zev",
+      "name": "ZEV",
+      "faqOnly": true,
+      "question": "Was ist der Unterschied zwischen ZEV, vZEV und LEG?",
+      "text": "Im ZEV, dem Zusammenschluss zum Eigenverbrauch, teilen sich zum Beispiel die Wohnungen eines Hauses den Solarstrom über private Leitungen. Gegen aussen sind sie ein einziger Kunde mit einem gemeinsamen Zähler.",
+      "more": "Der virtuelle ZEV (vZEV) darf auch die Anschlussleitungen des Netzbetreibers nutzen, die Zähler werden rechnerisch zusammengezählt. So können Nachbarhäuser am gleichen Verteilkasten oder an der gleichen Trafostation mitmachen. Die LEG geht noch weiter: Sie nutzt das öffentliche Netz und kann bis zur Gemeindegrenze reichen.",
+      "source": {
+        "name": "Gemeinde Köniz (PDF)",
+        "url": "https://www.koeniz.ch/wohnen/energie/solarenergie/zev-vzev-und-leg-gemeinsam-von-solarstrom-profitieren.page/1695/print/pdf"
+      }
+    },
+    {
+      "id": "tarif",
+      "name": "Dynamische Stromtarife",
+      "question": "Was bringt ein dynamischer Stromtarif?",
+      "text": "Der Preis ändert sich im Tagesverlauf, je nach Modell alle 15 Minuten oder jede Stunde. Lädst du Auto und Speicher in den günstigen Stunden, kannst du Geld sparen und das Netz entlasten. Ohne steuerbare Geräte kann es aber teurer werden.",
+      "more": "In der Regel sind die Preise am Vortag bekannt. Ein Energiemanagement kann Wärmepumpe, Auto und Speicher danach steuern. Noch bieten nicht alle Netzbetreiber einen solchen Tarif an, frag bei deinem nach.",
+      "post": "/blog/geraetekommunikation-energiemanagement/"
+    },
+    {
+      "id": "gebuehren",
+      "name": "Stromrechnung",
+      "faqOnly": true,
+      "question": "Wofür bezahle ich auf der Stromrechnung?",
+      "text": "Nicht nur für den Strom selbst. Dazu kommen die Netznutzung, also der Transport zu dir, die Messung, die Abgaben an das Gemeinwesen und der Netzzuschlag, mit dem erneuerbare Energien gefördert werden.",
+      "more": "Darum ist selbst genutzter Solarstrom so viel wert: Für Strom, der gar nicht aus dem Netz kommt, fallen auch Netznutzung, Abgaben und Netzzuschlag nicht an. Die Tarife deiner Gemeinde kannst du bei der ElCom vergleichen.",
+      "source": {
+        "name": "ElCom-Strompreise",
+        "url": "https://www.strompreis.elcom.admin.ch/"
+      }
+    }
+  ],
+  "security": [
+    {
+      "id": "internet",
+      "name": "Internet",
+      "question": "Warum hängen so viele Geräte am Internet?",
+      "text": "So kommen Updates, Strompreise und Wetterdaten ins Haus und du siehst deine Anlage auf dem Handy. Über denselben Weg können aber auch Fremde hineinkommen. Verbinde darum nur, was die Verbindung wirklich braucht.",
+      "post": "/blog/geraetekommunikation-energiemanagement/"
+    },
+    {
+      "id": "fernzugriff",
+      "name": "Offener Fernzugriff",
+      "question": "Warum ist ein offener Fernzugriff gefährlich?",
+      "text": "Ist ein Gerät direkt aus dem Internet erreichbar, können es auch Fremde finden und Passwörter ausprobieren. Schalte ab, was du nicht brauchst. Für den Rest helfen ein starkes Passwort, eine Anmeldung in zwei Schritten oder ein VPN."
+    },
+    {
+      "id": "waschmaschine",
+      "name": "Waschmaschine",
+      "question": "Was will jemand mit meiner Waschmaschine?",
+      "text": "Deine Wäsche interessiert kaum jemanden. Ein schlecht geschütztes Gerät kann aber der Einstieg ins Heimnetz sein. Ändere Standardpasswörter und verbinde die Maschine nur, wenn du die Funktion auch nutzt."
+    },
+    {
+      "id": "speicher",
+      "name": "Speicher",
+      "question": "Warum braucht der Speicher Updates?",
+      "text": "Im Speicher steckt ein Computer, der viel Leistung steuert. Updates der Firmware schliessen bekannte Sicherheitslücken. Frag deinen Installateur, wer sie einspielt und wie lange der Hersteller sie liefert."
+    },
+    {
+      "id": "waermepumpe",
+      "name": "Wärmepumpe",
+      "question": "Warum gehört die Wärmepumpe in ein eigenes Netz?",
+      "text": "Übernimmt jemand die Steuerung, kann im Winter die Heizung ausfallen. In einem getrennten Netz ist sie von Laptop, Handy und Gästen abgeschirmt. Wird dort ein Gerät befallen, kommt der Angreifer nicht so leicht weiter."
+    },
+    {
+      "id": "ladestation",
+      "name": "Ladestation",
+      "question": "Warum muss die Ladestation geschützt sein?",
+      "text": "Sie steuert viel Leistung und weiss, wann dein Auto zuhause steht. Wer sie übernimmt, kann das Laden stören oder deine Gewohnheiten ablesen. Auch hier helfen Updates, ein eigenes Passwort und ein getrenntes Netz."
+    },
+    {
+      "id": "wlan",
+      "name": "WLAN",
+      "question": "Worauf muss ich beim WLAN achten?",
+      "text": "WLAN reicht oft bis auf die Strasse. Nutze ein langes, eigenes Passwort und WPA3 oder mindestens WPA2. Energiegeräte gehören in ein getrenntes Netz. Wo es zuverlässig laufen muss, ist ein Netzwerkkabel besser.",
+      "more": "Betonwände und der Heizungskeller schwächen das Signal. Fällt es aus, fehlt dem Energiemanagement die Verbindung. Prüfe den Empfang am Standort, bevor du ein Gerät per WLAN einbindest und halte auch den Router aktuell."
+    },
+    {
+      "id": "powerline",
+      "name": "Powerline",
+      "faqOnly": true,
+      "question": "Ist Powerline sicher und zuverlässig?",
+      "text": "Powerline schickt Daten über die Stromleitung. Das Signal kann bis in die Nachbarwohnung reichen. Setze darum einen eigenen Schlüssel, oft per Knopf am Adapter. Andere Geräte können die Verbindung stören.",
+      "more": "Viele Adapter kommen mit einem Standardschlüssel aus dem Werk. Nach einem Zurücksetzen gilt dieser wieder. Wie gut die Verbindung ist, hängt von Leitungen, Phasen und Störungen durch Netzteile ab. Für Speicher oder Wärmepumpe würde ich darum ein Netzwerkkabel vorziehen."
+    },
+    {
+      "id": "funk",
+      "name": "Funkstandards",
+      "faqOnly": true,
+      "question": "Wie sicher sind Zigbee, Thread, Bluetooth und LoRaWAN?",
+      "text": "Alle vier können verschlüsseln. Schwachstellen entstehen meist beim Einrichten: Standardschlüssel, offene Kopplung oder eine Zentrale ohne Updates. Kopple Geräte nur, wenn du gerade eines hinzufügst.",
+      "more": "Vorsicht bei einfachen Funksteckdosen und alten Fernbedienungen: Sie senden oft unverschlüsselt, das Signal lässt sich aufzeichnen und wiederholen. Jeder Funk kann zudem gestört werden. Wichtige Funktionen wie Heizung und Schutzabschaltung müssen darum auch ohne Funk laufen.",
+      "post": "/blog/lora-einfach-erklaert/"
+    }
+  ]
+}

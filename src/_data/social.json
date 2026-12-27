@@ -2,23 +2,19 @@
   "profiles": [
     {
       "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/tobias-gatschet-396441198/",
-      "icon": "linkedin.svg"
+      "url": "https://www.linkedin.com/in/tobias-gatschet-396441198/"
     },
     {
       "platform": "X",
-      "url": "https://x.com/GatschetTobias",
-      "icon": "x.svg"
+      "url": "https://x.com/GatschetTobias"
     },
     {
       "platform": "Instagram",
-      "url": "https://www.instagram.com/tobias_gatschet/",
-      "icon": "instagram.svg"
+      "url": "https://www.instagram.com/tobias_gatschet/"
     },
     {
       "platform": "Facebook",
-      "url": "https://www.facebook.com/tobias.gatschet",
-      "icon": "facebook.svg"
+      "url": "https://www.facebook.com/tobias.gatschet"
     }
   ],
   "posts": [
@@ -26,7 +22,7 @@
       "platform": "LinkedIn",
       "date": "2026-12-01",
       "title": "Trotz Regen: Unseren Flüssen fehlt Wasser",
-      "text": "Der Regen hat die Reserven nicht aufgefüllt. Was das für die Stromproduktion im Winter bedeutet – und warum wir Wasserkraft, Solar und Wind zusammen denken müssen.",
+      "text": "Der Regen hat die Reserven nicht aufgefüllt. Was das für die Stromproduktion im Winter bedeutet und warum wir Wasserkraft, Solar und Wind zusammen denken müssen.",
       "url": "https://www.linkedin.com/posts/tobias-gatschet-396441198_wasserschloss-unter-druck-was-taugt-der-activity-7533425108481273856-6gx7"
     },
     {
@@ -40,7 +36,7 @@
       "platform": "LinkedIn",
       "date": "2026-11-02",
       "title": "Warum wieder eine Dieselfähre?",
-      "text": "In Oslo fahren Elektrofähren seit Jahren im Alltag. Auf dem Zürichsee wird die Fähre Horgen–Meilen dagegen wieder durch ein Dieselschiff ersetzt – für mich ein falsches Zeichen.",
+      "text": "In Oslo fahren Elektrofähren seit Jahren im Alltag. Auf dem Zürichsee wird die Fähre Horgen–Meilen dagegen wieder durch ein Dieselschiff ersetzt. Für mich ist das ein falsches Zeichen.",
       "url": "https://www.linkedin.com/posts/tobias-gatschet-396441198_elektromobilit%C3%A4t-energiewende-schifffahrt-activity-7522916129829273601-SZMm"
     }
   ]

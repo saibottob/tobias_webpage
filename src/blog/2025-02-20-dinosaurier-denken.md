@@ -2,7 +2,7 @@
 layout: layouts/blogpost.html
 title: "Schluss mit Dinosaurier-Denken!"
 date: 2025-02-20
-description: "Warum Prozessoptimierung der Erfolgsfaktor für Unternehmen der Zukunft ist – und keine lästige Pflicht. Ein Plädoyer gegen Dinosaurier-Denken."
+description: "Warum Prozessoptimierung der Erfolgsfaktor für Unternehmen der Zukunft ist und keine lästige Pflicht. Ein Plädoyer gegen Dinosaurier-Denken."
 permalink: "/blog/dinosaurier-denken/"
 image: /assets/images/blogposts/dinosaurier-prozess.jpg
 tags: blog
@@ -23,13 +23,13 @@ Wer heute noch so denkt, wird morgen zum Fossil. Unsere Welt dreht sich schnelle
 
 Eine Studie von BearingPoint und BPM&O (2024) zeigt deutlich, wie zentral Prozessoptimierung heute ist:
 
-📊 **80% der Schweizer Unternehmen sehen Prozessmanagement als klaren Erfolgsfaktor** – dieser Trend ist steigend.
+📊 **80% der Schweizer Unternehmen sehen Prozessmanagement als klaren Erfolgsfaktor**, dieser Trend ist steigend.
 
 Unternehmen, die ihre Abläufe aktiv gestalten, berichten von mehr Qualität, höherer Transparenz und Effizienzsteigerungen von bis zu 20%.
 
-## Das ist keine Kritik – das ist eine Chance
+## Das ist keine Kritik, das ist eine Chance
 
-Hier ist die wichtige Nuance: Das ist kein Vorwurf an bestehende Strukturen – es ist eine Chance!
+Hier ist die wichtige Nuance: Das ist kein Vorwurf an bestehende Strukturen, es ist eine Chance!
 
 - Wer Prozesse gestaltet, gestaltet aktiv die Zukunft.
 - Nicht aus Defizitdenken, sondern mit einer positiven, lösungsorientierten Haltung.
@@ -37,11 +37,11 @@ Hier ist die wichtige Nuance: Das ist kein Vorwurf an bestehende Strukturen – 
 Denn in jedem veralteten Ablauf steckt Potenzial für etwas Besseres:
 
 ✅ **Weniger Reibungsverluste, weniger Ressourcenbindung, weniger Kosten.**
-✅ **Es lohnt sich: Es lohnt sich – sowohl wirtschaftlich als auch ökologisch.**
+✅ **Es lohnt sich: sowohl wirtschaftlich als auch ökologisch.**
 
 ## Schlanke und agile Strukturen sind der Schlüssel
 
-Schlanke und agile Strukturen ermöglichen schnellere Anpassungen und bessere Ergebnisse. Sie stärken Unternehmen, Behörden und Organisationen – gerade in unsicheren Zeiten.
+Schlanke und agile Strukturen ermöglichen schnellere Anpassungen und bessere Ergebnisse. Sie stärken Unternehmen, Behörden und Organisationen, gerade in unsicheren Zeiten.
 
 ## Der Aufruf
 

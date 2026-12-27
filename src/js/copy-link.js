@@ -60,8 +60,8 @@ export function initEmailCopy() {
     const email =
       btn.dataset.copyEmail ||
       btn
-        .closest(".contact-actions")
-        ?.querySelector(".contact-mail")
+        .closest(".mail-panel")
+        ?.querySelector(".mail-address")
         ?.getAttribute("href")
         ?.replace(/^mailto:/i, "");
     if (!email) return;

@@ -1,0 +1,21 @@
+{%- import "graphics/parts.html" as g -%}
+{%- call g.figure("Solarstrom fliesst über das Energiemanagement zuerst in Wärmepumpe, Batterie, Elektroauto und Haushalt. Nur der Überschuss geht ins Netz.", "0 0 700 422") %}
+{{ g.flow("M104 190H190", "#F4C300", "fast") }}
+{{ g.flow("M314 176H350V44H396", "#F4C300", "fast") }}
+{{ g.flow("M314 176H350V44H560", "#F4C300", "fast") }}
+{{ g.flow("M314 190H350V190H396", "#F4C300", "fast") }}
+{{ g.flow("M314 190H560", "#F4C300", "fast") }}
+{{ g.flow("M252 228V356H396", "#7CCBD6", "slow") }}
+<rect x="188" y="146" width="128" height="88" rx="20" fill="#0E5B66" stroke="#7CCBD6" stroke-width="1.6"/>
+<text x="252" y="186" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF">Energie-</text>
+<text x="252" y="207" text-anchor="middle" font-size="16" font-weight="600" fill="#FFFFFF">management</text>
+{{ g.node(72, 190, "solar", "Solaranlage", "", "#F4C300") }}
+{{ g.node(428, 44, "heatpump", "Wärmepumpe", "", "#F4C300") }}
+{{ g.node(592, 44, "battery", "Batterie", "", "#F4C300") }}
+{{ g.node(428, 190, "car", "Elektroauto", "", "#F4C300") }}
+{{ g.node(592, 190, "house", "Haushalt", "", "#F4C300") }}
+{{ g.node(428, 356, "grid", "Netz") }}
+<path d="M364 290H676" stroke="#2A4A50" stroke-width="1.5"/>
+<text x="676" y="276" text-anchor="end" font-size="15" font-weight="500" fill="#F4C300">selbst genutzt</text>
+<text x="676" y="314" text-anchor="end" font-size="15" font-weight="500" fill="#7CCBD6">eingespeist</text>
+{%- endcall -%}

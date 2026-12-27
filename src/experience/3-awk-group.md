@@ -1,13 +1,17 @@
 ---
 layout: layouts/experience.html
 title: AWK Group AG
-period: Juni 2020
+period: Juni 2020 - 2021 (11 Monate)
 startDate: 2020-06-01
 year: 2020
 position: Junior Consultant IT Beratung
 description: "Junior Consultant IT Beratung bei der AWK Group: Mitarbeit an Beratungsprojekten, Prozessmodellierung, Anforderungsdokumentation und IT-Analysen."
 permalink: /experience/awk-group-ag/
 tags: experience
+stationName: AWK Group
+stationRole: IT-Beratung
+stationYears: 2020 – 2021
+stationIcon: process
 xpTechnologies:
   - IT-Beratungswerkzeuge
   - Prozessmodellierung

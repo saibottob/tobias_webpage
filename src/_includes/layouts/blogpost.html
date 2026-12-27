@@ -1,110 +1,81 @@
 ---
 layout: layouts/base.html
+cta: true
 ---
 
-<header class="post-hero">
-  {%- if image %}
-    {#- Hero-Bild ist das LCP-Element: früh und priorisiert laden, moderne Formate
-        und mehrere Breiten. width/height ergänzt der Bild-Transform beim Build. #}
+{%- set heading = title | splitTitle -%}
+{%- set toc = content | tableOfContents -%}
+<header class="page-head">
+  <a href="/blogs/" class="back-link">Alle Beiträge</a>
+  <h1 class="title title--{% if title.length > 70 %}long{% else %}small{% endif %}">{{ heading.main }}{% if heading.accent %} <span class="accent">{{ heading.accent }}</span>{% endif %}</h1>
+  <p class="page-meta">{% if kategorie %}{{ kategorie | displayCategory }}, {% endif %}<time datetime="{{ date.toISOString() }}">{{ date | date("d. MMMM yyyy") }}</time>, {{ content | readingTime }} Min. Lesezeit</p>
+</header>
+
+<div class="article-layout">
+  {% if toc.length > 1 %}
+  <nav class="article-side toc" aria-label="Inhalt dieses Beitrags">
+    <h2 class="h-list">Inhalt</h2>
+    <ol>{% for entry in toc %}<li><a href="#{{ entry.id }}">{{ entry.text }}</a></li>{% endfor %}</ol>
+  </nav>
+  {% endif %}
+
+  <div class="article-main">
+    {%- if graphic %}
+    {% include "graphics/blog/" + graphic + ".html" %}
+    {%- elif image and not (content | startsWithImage) %}
+    {#- LCP-Element: früh und priorisiert laden. width/height ergänzt der Bild-Transform. #}
     <img
-      class="post-hero-bg"
+      class="article-image"
       src="{{ image }}"
       alt=""
       fetchpriority="high"
       decoding="async"
-      sizes="100vw"
-      eleventy:widths="640,960,1280,1600,1920"
+      sizes="(min-width: 780px) 700px, 90vw"
+      eleventy:widths="480,700,960,1400"
     />
-  {%- endif %}
-  <div class="container">
-    <a href="/blogs/" class="post-back">← Alle Beiträge</a>
-    <div>{% if kategorie %}<span class="eyebrow">{{ kategorie | displayCategory }}</span>{% endif %}</div>
-    <h1 class="post-title">{{ title }}</h1>
-    <div class="post-meta">
-      <span>Tobias Gatschet</span>
-      <span>{{ date | date("dd.MM.yyyy") }}</span>
-      <span>{{ content | readingTime }} Min. Lesezeit</span>
-    </div>
-  </div>
-</header>
+    {%- endif %}
+    <article class="prose prose--post">{{ content | safe }}</article>
 
-<div class="post-body">
-  <article class="post-content">{{ content | safe }}</article>
-
-  <div class="post-author">
-    <img
-      src="/assets/images/Portrait.jpg"
-      alt=""
-      loading="lazy"
-      decoding="async"
-      sizes="56px"
-      eleventy:widths="56,112,168"
-    />
-    <div>
-      <strong>Tobias Gatschet</strong>
-      <span>Smart Energy &amp; Produktstrategie</span>
+    <div class="post-author">
+      <img
+        src="/assets/images/Portrait.jpg"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        sizes="56px"
+        eleventy:widths="56,112,168"
+      />
+      <p>
+        <strong>Tobias Gatschet</strong>
+        <span>{{ site.jobTitle }}</span>
+      </p>
     </div>
-  </div>
 
-  {%- set shareUrl = site.url + page.url -%}
-  <div class="post-share">
-    <span class="post-share-label">Beitrag teilen</span>
-    <div class="post-share-actions">
-      {# LinkedIn: share-offsite befuellt den Beitrag nicht mehr zuverlaessig; /feed/ mit Text enthaelt den Link direkt. #}
-      <a
-        class="post-share-link"
-        href="https://www.linkedin.com/feed/?shareActive=true&amp;text={{ (title + ' ' + shareUrl) | urlencode }}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >LinkedIn</a>
-      <a
-        class="post-share-link"
-        href="https://wa.me/?text={{ (title + ' ' + shareUrl) | urlencode }}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >WhatsApp</a>
-      <a
-        class="post-share-link"
-        href="https://twitter.com/intent/tweet?url={{ shareUrl | urlencode }}&amp;text={{ title | urlencode }}"
-        target="_blank"
-        rel="noopener noreferrer"
-      >X</a>
-      <a
-        class="post-share-link"
-        href="mailto:?subject={{ title | urlencode }}&amp;body={{ shareUrl | urlencode }}"
-      >E-Mail</a>
-      <button
-        type="button"
-        class="post-share-link"
-        data-copy-link="{{ shareUrl }}"
-        title="Link in die Zwischenablage kopieren"
-      ><span data-copy-link-label>Link kopieren</span></button>
+    {%- set shareUrl = site.url + page.url %}
+    <div class="post-share">
+      <span class="post-share-label">Beitrag teilen</span>
+      <div class="post-share-actions">
+        {# LinkedIn: share-offsite befüllt den Beitrag nicht mehr zuverlässig; /feed/ mit Text enthält den Link direkt. #}
+        <a href="https://www.linkedin.com/feed/?shareActive=true&amp;text={{ (title + ' ' + shareUrl) | urlencode }}" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://wa.me/?text={{ (title + ' ' + shareUrl) | urlencode }}" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a href="https://twitter.com/intent/tweet?url={{ shareUrl | urlencode }}&amp;text={{ title | urlencode }}" target="_blank" rel="noopener noreferrer">X</a>
+        <a href="mailto:?subject={{ title | urlencode }}&amp;body={{ shareUrl | urlencode }}">E-Mail</a>
+        <button type="button" data-copy-link="{{ shareUrl }}" title="Link in die Zwischenablage kopieren"><span data-copy-link-label>Link kopieren</span></button>
+      </div>
+      <span class="copy-status" data-copy-link-status role="status" aria-live="polite"></span>
     </div>
-    <span
-      class="post-share-status"
-      data-copy-link-status
-      role="status"
-      aria-live="polite"
-    ></span>
   </div>
 </div>
 
 <section class="section">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Weiterlesen</span>
-        <h2 class="h-section">Weitere Beiträge</h2>
-      </div>
-    </div>
-    <div class="post-grid">
-      {% set shown = 0 %}
-      {% for post in collections.blog %}
-        {% if post.url != page.url and shown < 3 %}
-          {% set shown = shown + 1 %}
-          {% include "blogcard.html" %}
-        {% endif %}
-      {% endfor %}
-    </div>
+  <h2 class="h-section">Weitere Beiträge</h2>
+  <div class="post-links">
+    {% set shown = 0 %}
+    {% for post in collections.blog %}
+      {% if post.url != page.url and shown < 3 %}
+        {% set shown = shown + 1 %}
+        {% include "postlink.html" %}
+      {% endif %}
+    {% endfor %}
   </div>
 </section>

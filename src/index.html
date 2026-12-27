@@ -1,158 +1,112 @@
 ---
 layout: layouts/base.html
 title: Tobias Gatschet – Smart Energy, Technik & Gesellschaft
-description: "Wege finden statt Gründe suchen – für Energie, Technik und Gesellschaft. Persönliche Website von Tobias Gatschet, Smart Energy Specialist bei Soleco."
+description: "Wege finden statt Gründe suchen. Für Energie, Technik und Gesellschaft. Persönliche Website von Tobias Gatschet, Smart Energy Specialist bei Soleco."
 personSchema: true
+cta: true
 ---
 
-<section class="hero">
-  <canvas id="hero-canvas" aria-hidden="true"></canvas>
-  <div class="hero-labels" id="hero-labels" aria-hidden="true"></div>
-  <div class="container">
-    <span class="hero-status" data-hero-in><i></i>Smart Energy · Technik · Schweiz</span>
-    <h1 class="h-display" id="hero-title">
-      <span class="line">Energie.</span>
-      <span class="line accent">Lösungen.</span>
-      <span class="line outline">Einblicke.</span>
-      <span class="line line--role">{{ site.jobTitle }}</span>
-    </h1>
-    <p class="lead" data-hero-in>
-      Wege finden statt Gründe suchen – für Energie, Technik und Gesellschaft.
-      Smart Energy Specialist bei Soleco.
+<header class="home-head">
+  <h1 class="title title--home">
+    Energie. Lösungen. <span class="accent">Einblicke.</span>
+    <span class="title-role">{{ site.jobTitle }}</span>
+  </h1>
+  <div class="home-intro">
+    <p class="lead">
+      Wege finden statt Gründe suchen. Für Energie, Technik und Gesellschaft.
     </p>
-    <div class="hero-ctas" data-hero-in>
-      <a href="/blogs" class="btn btn--primary">Blog lesen <span class="arrow">→</span></a>
+    <div class="btn-row">
+      <a href="/blogs" class="btn btn--primary">Blog lesen</a>
       <a href="/aboutme" class="btn">Über mich</a>
     </div>
   </div>
-  <aside class="hero-hud" id="hero-hud" aria-label="Simulierter Energiefluss">
-    <div class="hud-head">
-      <span>Simulation</span>
-      <output id="hud-time">12:00</output>
-      <button type="button" id="hud-pause" class="hud-pause" aria-label="Animation pausieren" aria-pressed="false">❚❚</button>
-    </div>
-    <div aria-hidden="true">
-      <div class="hud-row hud-row--solar"><i></i><span>Solar</span><output id="hud-pv">–</output></div>
-      <div class="hud-row hud-row--load"><i></i><span>Verbrauch</span><output id="hud-load">–</output></div>
-      <div class="hud-row hud-row--storage"><i></i><span>Speicher</span><output id="hud-soc">–</output></div>
-      <div class="hud-row hud-row--grid"><i></i><span>Netz</span><output id="hud-grid">–</output></div>
-      <div class="hud-row hud-row--water"><i></i><span>Regenwasser</span><output id="hud-water">–</output></div>
-      <div class="hud-row hud-row--town"><i></i><span>Gemeinde</span><output id="hud-town">–</output></div>
-    </div>
-  </aside>
-</section>
+</header>
 
+<section class="panel scene" data-scene="energy" aria-label="Ein Haus, zwei Blickwinkel">
+  <div class="scene-text">
+    <div class="segmented segmented--panel js-only" role="group" aria-label="Blickwinkel wählen">
+      <button type="button" data-scene-button="energy" aria-pressed="true">Energie</button>
+      <button type="button" data-scene-button="security" aria-pressed="false">Sicherheit</button>
+    </div>
+    <div aria-live="polite">
+      <div data-scene-text="energy">
+        <h2 class="h-small">Wohin fliesst der Strom?</h2>
+        <p>Vom Dach ins Haus, in den Speicher und ins Auto. Je mehr Solarstrom du selbst nutzt, desto mehr lohnt er sich.</p>
+      </div>
+      <div data-scene-text="security">
+        <h2 class="h-small">Wo ist der Zaun offen?</h2>
+        <p>Von der Wärmepumpe bis zur Waschmaschine: Viele Geräte hängen am Internet. Schon ein offener Fernzugriff kann reichen, damit Fremde eingreifen.</p>
+      </div>
+    </div>
+  </div>
+  <div class="scene-answers">
+    <p class="scene-hint js-only">Wähle ein Gerät und erfahre mehr.</p>
+    <div aria-live="polite">
+      {% for group, items in { energy: house.energy, security: house.security } %}
+      {% for item in items %}{% if not item.faqOnly %}
+      <div class="scene-answer" data-answer="{{ group }}-{{ item.id }}" hidden>
+        <h3>{{ item.question }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+      {% endif %}{% endfor %}
+      {% endfor %}
+    </div>
+    <a href="/faq/" class="text-link">Alle Fragen und Antworten</a>
+  </div>
+  <div class="scene-graphic scroller" tabindex="0" role="group" aria-label="Grafik, seitlich verschiebbar">
+    {% include "graphics/house.html" %}
+  </div>
+</section>
 
 <section class="section">
-  <div class="container">
-    <span class="eyebrow" data-reveal>Worum es geht</span>
-    <h2 class="h-section" data-reveal>Technik trifft <span class="accent">Praxis.</span></h2>
-    <p class="lead lead--spaced" data-reveal>
-      Ich verbinde Smart-Energy-Know-how mit pragmatischer Umsetzung – im
-      Beruf wie in der Gesellschaft.
-    </p>
-    <div class="pillars">
-      <a class="pillar" href="/aboutme" data-reveal>
-        <span class="pillar-num">01</span>
-        <h3>Smart Energy</h3>
-        <p>Smart Energy Specialist bei Soleco: Energiemanagement, Wärmepumpen und Embedded Systems.</p>
-        <span class="link-arrow">Mehr erfahren <span class="arrow">→</span></span>
-      </a>
-      <a class="pillar" href="/aboutme#werdegang" data-reveal>
-        <span class="pillar-num">02</span>
-        <h3>Strategie &amp; Umsetzung</h3>
-        <p>Von der ersten Idee bis zum laufenden Produkt – mit Fokus auf Wirkung und Klarheit.</p>
-        <span class="link-arrow">Werdegang <span class="arrow">→</span></span>
-      </a>
-      <a class="pillar" href="/politics" data-reveal>
-        <span class="pillar-num">03</span>
-        <h3>Politik &amp; Gesellschaft</h3>
-        <p>Liberal und pragmatisch: für Lösungen, die im Alltag wirklich etwas bewirken.</p>
-        <span class="link-arrow">Perspektiven <span class="arrow">→</span></span>
-      </a>
-    </div>
+  <div class="section-head">
+    <h2 class="h-section">Neueste Beiträge</h2>
+    <a href="/blogs" class="text-link">Alle {{ collections.blog.length }} Beiträge</a>
   </div>
-</section>
-
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow" data-reveal>Aktuell</span>
-        <h2 class="h-section" data-reveal>Neueste Beiträge</h2>
-      </div>
-      <a href="/blogs" class="link-arrow" data-reveal>Alle Beiträge <span class="arrow">→</span></a>
-    </div>
-    <div class="post-grid">
-      {% for post in collections.blog | limit(3) %}
-        {% include "blogcard.html" %}
+  <div class="latest">
+    {% for post in collections.blog | limit(1) %}
+    <a href="{{ post.url }}" class="feature-card">
+      <img
+        src="{{ post.data.image }}"
+        alt=""
+        loading="lazy"
+        decoding="async"
+        sizes="(min-width: 960px) 680px, 90vw"
+        eleventy:widths="480,768,1024,1440"
+      />
+      <span class="feature-card-body">
+        <span class="post-link-meta">{% if post.data.kategorie %}{{ post.data.kategorie | displayCategory }}, {% endif %}{{ post.date | date("d. MMMM yyyy") }}</span>
+        <span class="feature-card-title">{{ post.data.title }}</span>
+        <span class="feature-card-text">{{ post.data.description }} Lesezeit {{ post.templateContent | readingTime }} Min.</span>
+      </span>
+    </a>
+    {% endfor %}
+    <div class="post-links">
+      {% for post in collections.blog | limit(6) %}
+        {% if not loop.first %}{% include "postlink.html" %}{% endif %}
       {% endfor %}
     </div>
   </div>
 </section>
 
-{% set linkedinPosts = social.posts | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
-{% if linkedinPosts.length %}
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow" data-reveal>Social Media</span>
-        <h2 class="h-section" data-reveal>Zuletzt geteilt</h2>
-        <p class="lead lead--spaced" data-reveal>
-          Ausgewählte Beiträge von LinkedIn.
-        </p>
-      </div>
-      <a
-        href="{{ social.profiles | profileUrl('LinkedIn') }}"
-        class="link-arrow"
-        target="_blank"
-        rel="noopener noreferrer"
-        data-reveal
-      >Profil besuchen <span class="arrow">→</span></a>
-    </div>
-
-    <div class="social-embed-grid">
-      {% for post in linkedinPosts | limit(3) %}
-        {% set embedUrl = post.url | linkedinEmbed %}
-        {% if embedUrl %}
-        <article class="social-embed" data-reveal>
-          <iframe
-            src="{{ embedUrl }}"
-            title="LinkedIn-Beitrag: {{ post.title }}"
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer"
-          ></iframe>
-          <a
-            class="social-embed-link"
-            href="{{ post.url }}"
-            target="_blank"
-            rel="noopener noreferrer"
-          >Auf LinkedIn lesen <span class="arrow">→</span></a>
-        </article>
-        {% endif %}
-      {% endfor %}
-    </div>
-
-    <p class="social-note" data-reveal>
-      Beim Anzeigen der LinkedIn-Beiträge werden Inhalte von LinkedIn geladen.
-      Dabei können Cookies oder vergleichbare Technologien des Anbieters gesetzt
-      werden. Details in der <a href="/datenschutz">Datenschutzerklärung</a>.
-    </p>
-  </div>
-</section>
-{% endif %}
-
-<section class="section cta-band section--flush-top">
-  <div class="container">
-    <div class="cta-card" data-reveal>
-      <div>
-        <span class="eyebrow">Austausch</span>
-        <h2 class="h-section">Eine Idee oder <span class="accent">Frage?</span></h2>
-        <p class="lead">Ob Smart Energy, Technik oder Gemeinde – ich freue mich auf den Austausch.</p>
-      </div>
-      <a href="/contact" class="btn btn--primary">Kontakt aufnehmen <span class="arrow">→</span></a>
-    </div>
+<section class="section">
+  <h2 class="h-section">Technik trifft Praxis.</h2>
+  <p class="lead">
+    Ich verbinde Smart-Energy-Know-how mit pragmatischer Umsetzung, im
+    Beruf wie in der Gesellschaft.
+  </p>
+  <div class="topic-rows">
+    <a href="/aboutme">
+      <h3 class="h-row">Smart Energy</h3>
+      <p>Smart Energy Specialist bei Soleco: Energiemanagement, Wärmepumpen und Embedded Systems.</p>
+    </a>
+    <a href="/aboutme#werdegang">
+      <h3 class="h-row">Strategie &amp; Umsetzung</h3>
+      <p>Von der ersten Idee bis zum laufenden Produkt, mit Fokus auf Wirkung und Klarheit.</p>
+    </a>
+    <a href="/politics">
+      <h3 class="h-row">Politik &amp; Gesellschaft</h3>
+      <p>Liberal und pragmatisch: für Lösungen, die im Alltag wirklich etwas bewirken.</p>
+    </a>
   </div>
 </section>

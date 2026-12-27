@@ -1,0 +1,14 @@
+{%- import "graphics/parts.html" as g -%}
+{%- macro tank(x, top, height, label, sub, kind) -%}
+<path d="M{{ x - 14 }} {{ top - 8 }}H{{ x + 14 }}" stroke="#8FB9C0" stroke-width="8" stroke-linecap="round"/><rect x="{{ x - 45 }}" y="{{ top }}" width="90" height="{{ height }}" rx="14" fill="#17383E" stroke="#8FB9C0" stroke-width="1.6"/><rect x="{{ x - 37 }}" y="{{ top + 8 }}" width="74" height="{{ height - 16 }}" rx="8" class="charge charge--{{ kind }}"/><text x="{{ x }}" y="372" text-anchor="middle" font-size="17" font-weight="600" fill="#EAF2F2">{{ label }}</text><text x="{{ x }}" y="394" text-anchor="middle" font-size="14" fill="#B4C8CB">{{ sub }}</text>
+{%- endmacro %}
+{%- call g.figure("Drei Batteriespeicher im Vergleich: Der zu kleine ist mittags schnell voll, der passende wird täglich geladen und entladen, der zu grosse wird nie ganz voll.", "0 0 700 410") %}
+<circle cx="350" cy="36" r="18" fill="#F4C300"/>
+<circle cx="350" cy="36" r="26" fill="none" stroke="#F4C300" opacity=".45"/>
+{{ g.flow("M316 36H120V226", "#F4C300") }}
+{{ g.flow("M350 70V146", "#F4C300") }}
+{{ g.flow("M384 36H580V76", "#F4C300") }}
+{{ tank(120, 250, 90, "Zu klein", "mittags schnell voll", "small") }}
+{{ tank(350, 170, 170, "Passend", "täglich voll und wieder leer", "fit") }}
+{{ tank(580, 100, 240, "Zu gross", "wird nie ganz voll", "large") }}
+{%- endcall -%}

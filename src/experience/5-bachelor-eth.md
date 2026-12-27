@@ -8,6 +8,11 @@ position: Elektroingenieur
 description: "Bachelorstudium Elektrotechnik an der ETH Zürich: Grundlagen in Elektrotechnik, Mathematik, Physik und Programmierung als Basis für die Ingenieurslaufbahn."
 permalink: /experience/bachelor-eth-zuerich/
 tags: experience
+station: eth
+stationName: ETH Zürich
+stationRole: Elektroingenieur
+stationYears: "2018 / 2020"
+stationIcon: network
 xpTechnologies:
   - Elektrotechnik Grundlagen
   - Mathematik und Physik
@@ -29,6 +34,6 @@ Der Bachelor an der ETH Zürich war die Basis für mein technisches Profil. Im F
 - Einstieg in systematische Software- und Hardware-nahe Entwicklung
 - Aufbau eines belastbaren methodischen Werkzeugkastens für spätere Spezialisierungen
 
-## Wirkung fuer den weiteren Verlauf
+## Wirkung für den weiteren Verlauf
 
 Diese Phase legte das Fundament für vertiefte Arbeit im Master sowie für spätere Rollen in Embedded Engineering, Smart Energy und Produktentwicklung.

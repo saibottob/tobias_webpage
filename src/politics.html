@@ -1,90 +1,100 @@
 ---
 layout: layouts/base.html
 title: Perspektiven – Tobias Gatschet
-description: "Meine politischen Perspektiven: liberal und pragmatisch zu Energie, Wirtschaft, Altersvorsorge, Mobilität und einer starken Schweiz – aus Sicht der FDP."
+description: "Meine politischen Perspektiven: liberal und pragmatisch zu Energie, Wirtschaft, Altersvorsorge, Mobilität und einer starken Schweiz, aus Sicht der FDP."
+cta: true
 ---
 
-{% set pagehead = {
-  eyebrow: "Politik",
-  title: "Meine",
-  accent: "Perspektiven",
-  lead: "Liberal, pragmatisch, lösungsorientiert – meine Sicht auf Energie, Wirtschaft und Zusammenarbeit im Alltag."
-} %}
-{% include "pagehead.html" %}
+{% set topics = [
+  {
+    id: "energie",
+    title: "Energie & Nachhaltigkeit",
+    excuse: "«Das hat noch Zeit.»",
+    text: "Die Energiewende gelingt nur mit einem raschen Ausbau erneuerbarer Energien. Ein neues Kernkraftwerk ist keine Lösung, die wir jetzt angehen können: Es liefert frühestens in 15 bis 20 Jahren Strom. Ich setze mich für Investitionssicherheit sowie für mehr einheimischen Strom und mehr Winterstrom ein, ohne Natur und Landschaft aus den Augen zu verlieren.",
+    posts: ["/blog/windkraft-mont-crosin/", "/blog/energiewende-stromgesetz/"]
+  },
+  {
+    id: "wirtschaft",
+    title: "Wirtschaft & Altersvorsorge",
+    excuse: "«Die Reform kann noch warten.»",
+    text: "Reformen bei AHV und Altersvorsorge dürfen nicht endlos vor sich hergeschoben werden. Ich stehe für tragfähige, faire Lösungen ein, die auch in zehn oder zwanzig Jahren noch funktionieren, statt für kurzfristige Versprechen oder pauschale Steuererhöhungen.",
+    posts: ["/blog/ahv-mwst-abstimmung-2026/"]
+  },
+  {
+    id: "mobilitaet",
+    title: "Mobilität",
+    excuse: "«Das haben wir immer so gemacht.»",
+    text: "Unser ÖV-System ist stark, aber nicht in Stein gemeisselt. Ich denke Mobilität gerne neu: von smarteren Angeboten bis zu ergänzenden Lösungen wie gezielter E-Bike-Förderung.",
+    posts: ["/blog/ov-neu-denken/"]
+  },
+  {
+    id: "schweiz",
+    title: "Starke Schweiz",
+    excuse: "«Das können andere besser.»",
+    text: "Unser Reichtum steckt nicht im Boden, sondern in unseren Köpfen, unseren Ideen und unserer Art, Dinge anzupacken. Ich setze mich dafür ein, dass wir zu unseren Stärken stehen: Bildung, Innovation und Eigenständigkeit. Wir sollten uns nicht von aussen vorschreiben lassen, wer wir sind.",
+    posts: ["/blog/1-august-schweiz/"]
+  }
+] %}
 
-<section class="section section--flush-top">
-  <div class="container">
-    <p class="lead lead--intro" data-reveal>
-      Politik heisst für mich: anpacken statt aussitzen, Lösungen statt Blockaden. Hier teile ich, wofür ich einstehe – als liberal denkender Mensch und Mitglied der FDP.
-    </p>
-
-    <div class="topics">
-      <div class="topic" data-reveal>
-        <span class="topic-num">01</span>
-        <h2>Energie &amp; Nachhaltigkeit</h2>
-        <p>
-          Die Energiewende gelingt nur mit einem raschen Ausbau erneuerbarer
-          Energien – nicht mit dem Warten auf ein neues Kernkraftwerk, das
-          frühestens in 15 bis 20 Jahren Strom liefert. Ich setze mich für
-          Investitionssicherheit sowie für mehr einheimischen Strom und mehr
-          Winterstrom ein – ohne Natur und Landschaft aus den Augen zu
-          verlieren.
-        </p>
+<div class="barriers" data-barriers>
+  <header class="page-head">
+    <h1 class="title title--politics" aria-live="polite">
+      <span data-barriers-title="open">Wer handeln will, <br />findet <span class="accent">Wege.</span></span>
+      <span data-barriers-title="closed" hidden>Wer nicht handeln will, <br />findet <span class="accent-alert">Gründe.</span></span>
+    </h1>
+    <div class="barriers-intro">
+      <div>
+        <p class="lead">Politik heisst für mich: anpacken statt aussitzen. Hier liest du, wofür ich als liberal denkender Mensch und Mitglied der FDP einstehe.</p>
+        <p class="lead js-only">Jede Schranke steht für eine Ausrede. Öffne sie und lies meine Haltung dazu.</p>
       </div>
-      <div class="topic" data-reveal>
-        <span class="topic-num">02</span>
-        <h2>Wirtschaft &amp; Altersvorsorge</h2>
-        <p>
-          Reformen bei AHV und Altersvorsorge dürfen nicht endlos vor sich
-          hergeschoben werden. Ich stehe für tragfähige, faire Lösungen ein,
-          die auch in zehn oder zwanzig Jahren noch funktionieren – statt für
-          kurzfristige Versprechen oder pauschale Steuererhöhungen.
-        </p>
-      </div>
-      <div class="topic" data-reveal>
-        <span class="topic-num">03</span>
-        <h2>Mobilität</h2>
-        <p>
-          Unser ÖV-System ist stark, aber nicht in Stein gemeisselt. Ich denke
-          Mobilität gerne neu: von smarteren Angeboten bis zu ergänzenden
-          Lösungen wie gezielter E-Bike-Förderung.
-        </p>
-      </div>
-      <div class="topic" data-reveal>
-        <span class="topic-num">04</span>
-        <h2>Starke Schweiz</h2>
-        <p>
-          Unser Reichtum steckt nicht im Boden, sondern in unseren Köpfen,
-          unseren Ideen und unserer Art, Dinge anzupacken. Ich setze mich dafür
-          ein, dass wir zu unseren Stärken stehen – Bildung, Innovation,
-          Eigenständigkeit – und uns nicht von aussen vorschreiben lassen, wer
-          wir sind.
-        </p>
+      <div class="segmented js-only" role="group" aria-label="Alle Schranken">
+        <button type="button" data-barriers-all="close" aria-pressed="false">Alle schliessen</button>
+        <button type="button" data-barriers-all="open" aria-pressed="false">Alle öffnen</button>
       </div>
     </div>
-  </div>
-</section>
+  </header>
 
-<section class="section section--flush-top">
-  <div class="container">
-    <span class="eyebrow" data-reveal>Handeln statt Reden</span>
-    <p class="quote quote--spaced" data-reveal>
-      «Wer handeln will, findet <span class="accent">Wege.</span> Wer nicht
-      handeln will, findet <span class="outline">Gründe.</span>»
-    </p>
-    <p class="lead lead--spaced-lg" data-reveal>
-      Ich habe wenig übrig für endlose Sitzungen ohne Entscheidungen. Ob in der
+  <div class="panel barriers-panel scroller">
+    <div class="barriers-graphic">
+      {% include "graphics/barriers.html" %}
+      {% for topic in topics %}
+      <button type="button" class="barrier-hit js-only" data-barrier-toggle="{{ loop.index0 }}" data-label="{{ topic.title }}" aria-label="Schranke {{ topic.title }}" aria-controls="position-{{ topic.id }}"></button>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="barrier-grid">
+    {% for topic in topics %}
+    <article class="barrier-item" data-barrier-item="{{ loop.index0 }}" data-open="false">
+      <h2 class="h-row">{{ topic.title }}</h2>
+      <div class="barrier-excuse">
+        <p>{{ topic.excuse }}</p>
+        <button type="button" class="btn js-only" data-barrier-toggle="{{ loop.index0 }}" data-label="{{ topic.title }}" aria-controls="position-{{ topic.id }}">Schranke öffnen</button>
+      </div>
+      <div class="barrier-position" id="position-{{ topic.id }}" tabindex="-1">
+        <p>{{ topic.text }}</p>
+        {% set small = true %}
+        {% for url in topic.posts %}{% for post in collections.blog %}{% if post.url == url %}{% include "postlink.html" %}{% endif %}{% endfor %}{% endfor %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</div>
+
+<section class="section">
+  <h2 class="h-section">Handeln statt Reden</h2>
+  <div class="text-columns">
+    <p>
+      Sitzungen ohne Entscheid bringen niemanden weiter. Ob in der
       Wirtschaft oder in der Politik: Ich will weniger Bedenken und mehr Mut,
       weniger «Warum nicht?» und mehr «Wie machen wir es möglich?».
     </p>
-    <p class="lead lead--spaced" data-reveal>
+    <p>
       Mein Fokus: Ideen und Projekte, die Technologie verständlich machen,
-      Zusammenarbeit fördern und nachhaltige Verbesserungen ermöglichen –
+      Zusammenarbeit fördern und nachhaltige Verbesserungen ermöglichen,
       beruflich in der Energietechnik, politisch in der Gemeinde und darüber
       hinaus.
     </p>
-    <div class="btn-row" data-reveal>
-      <a class="btn btn--primary" href="/blogs">Zu den Blogbeiträgen <span class="arrow">→</span></a>
-    </div>
   </div>
+  <a class="btn" href="/blogs">Alle Blogbeiträge lesen</a>
 </section>

@@ -5,16 +5,15 @@ description: "Impressum der Website von Tobias Gatschet mit Angaben zur verantwo
 ---
 
 {% set pagehead = {
-  eyebrow: "Rechtliches",
   title: "Impressum",
   lead: "Angaben zur verantwortlichen Person und Hinweise zu Inhalten, Links und Urheberrecht."
 } %}
 {% include "pagehead.html" %}
 
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="prose legal" data-reveal>
-      <h2>Verantwortlich für den Inhalt</h2>
+<div class="fact-rows">
+  <section class="fact-row">
+    <h2>Verantwortlich für den Inhalt</h2>
+    <div class="fact-body">
       <p>
         Tobias Gatschet<br />
         Muri bei Bern, Schweiz<br />
@@ -24,16 +23,22 @@ description: "Impressum der Website von Tobias Gatschet mit Angaben zur verantwo
         Diese Website ist ein privates, nicht kommerzielles Angebot. Die
         Angaben auf dieser Seite erfolgen freiwillig.
       </p>
-
-      <h2>Haftung für Inhalte</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Haftung für Inhalte</h2>
+    <div class="fact-body">
       <p>
         Die Inhalte dieser Website werden mit grösstmöglicher Sorgfalt erstellt.
         Für die Richtigkeit, Vollständigkeit und Aktualität der Inhalte kann
         jedoch keine Gewähr übernommen werden. Beiträge geben meine persönliche
         Meinung wieder und sind keine Rechts- oder Fachberatung.
       </p>
-
-      <h2>Haftung für Links</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Haftung für Links</h2>
+    <div class="fact-body">
       <p>
         Diese Website enthält Links zu externen Websites Dritter. Auf deren
         Inhalte habe ich keinen Einfluss; dafür ist der jeweilige Anbieter
@@ -41,21 +46,27 @@ description: "Impressum der Website von Tobias Gatschet mit Angaben zur verantwo
         rechtswidrigen Inhalte erkennbar. Bei Bekanntwerden von Rechtsverstössen
         entferne ich entsprechende Links.
       </p>
-
-      <h2>Urheberrecht</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Urheberrecht</h2>
+    <div class="fact-body">
       <p>
         Die auf dieser Website erstellten Inhalte und Werke unterliegen dem
         schweizerischen Urheberrecht. Das Herunterladen oder Kopieren von
         Inhalten ist nur für den privaten Gebrauch gestattet. Eine
-        weitergehende Verwendung – insbesondere die Veröffentlichung oder
-        kommerzielle Nutzung – bedarf meiner schriftlichen Zustimmung.
+        weitergehende Verwendung, insbesondere die Veröffentlichung oder
+        kommerzielle Nutzung, bedarf meiner schriftlichen Zustimmung.
       </p>
-
-      <h2>Datenschutz</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Datenschutz</h2>
+    <div class="fact-body">
       <p>
         Informationen zur Bearbeitung von Personendaten findest du in der
         <a href="/datenschutz/">Datenschutzerklärung</a>.
       </p>
     </div>
-  </div>
-</section>
+  </section>
+</div>

@@ -7,6 +7,10 @@ position: Smart Energy Specialist | Product Owner & Project Lead
 description: "Entwicklung von Energy Management Systemen und Verantwortung für Product Ownership sowie Projektleitung in Smart-Grid-Projekten."
 permalink: /experience/soleco/
 tags: experience
+stationName: Soleco
+stationRole: Smart Energy
+stationYears: seit 2025
+stationIcon: home-energy
 xpTechnologies:
   - Energy Management Systeme (EMS)
   - Smart Grid
@@ -45,11 +49,3 @@ Bei Soleco verantworte ich die Verbindung von technischer Umsetzung und Produkts
 - Energiemanagement und Lastoptimierung
 - Hardware-nahe Integration in Gebäudetechnik
 - Datenbasierte Systemverbesserung
-
-## Verbindung zu früheren Rollen
-
-Diese Rolle vereint Erfahrungen aus mehreren Stationen:
-
-- CENT Systems AG: Beratungs- und Projektleitungskompetenz
-- QUMEA AG: Embedded-System-Denken und Produktnähe
-- AWK Group AG: Methodische Arbeit in komplexen Umfeldern

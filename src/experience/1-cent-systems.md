@@ -5,9 +5,13 @@ period: Juli 2025 - September 2025
 startDate: 2025-07-01
 year: 2025
 position: Consultant / Projektleiter | Digital New Business
-description: "Beratung zu digitaler Transformation, Projektleitung und Mitaufbau von Digital New Business bei CENT Systems AG – Fokus auf Prozesse und digitale Services."
+description: "Beratung zu digitaler Transformation, Projektleitung und Mitaufbau von Digital New Business bei CENT Systems AG, mit Fokus auf Prozesse und digitale Services."
 permalink: /experience/cent-systems-ag/
 tags: experience
+stationName: CENT Systems
+stationRole: Digital New Business
+stationYears: "2025"
+stationIcon: exchange
 xpTechnologies:
   - Digitale Transformation
   - Prozessautomatisierung
@@ -44,7 +48,3 @@ Bei CENT Systems AG arbeite ich im Bereich Digital New Business an der Schnittst
 ## Wirkung
 
 Im Fokus steht eine praxisnahe Umsetzung neuer digitaler Angebote, klare Projektführung und ein sauberer Transfer zwischen Beratung, Technik und internen Standards.
-
-## Verbindung zu früheren Rollen
-
-Die Kombination aus technischer Denke (QUMEA) und Beratungsstruktur (AWK) hilft hier besonders, komplexe Themen strukturiert und wirksam voranzutreiben.

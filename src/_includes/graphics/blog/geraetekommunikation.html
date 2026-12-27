@@ -1,0 +1,20 @@
+{%- import "graphics/parts.html" as g -%}
+{%- call g.figure("Ein Energiemanagement in der Mitte spricht mit jedem Gerät eine andere Sprache: PV-Wechselrichter über Modbus TCP und SunSpec, Batterie über Modbus RTU und RS485, Gebäudeautomation über KNX, Internet über Cloud-API, Smart-Home-Geräte über EEBus und Matter, Wallbox und Elektroauto über OCPP und ISO 15118, Wärmepumpe über SG-Ready und SmartGridready.", "0 0 700 430") %}
+{{ g.flow("M134 44H278V174", "#F4C300") }}
+{{ g.flow("M134 194H262", "#8FE0B0") }}
+{{ g.flow("M134 344H278V262", "#7CCBD6") }}
+{{ g.flow("M350 124V174", "#7CCBD6") }}
+{{ g.flow("M566 44H422V174", "#7CCBD6") }}
+{{ g.flow("M566 194H438", "#FF9A70") }}
+{{ g.flow("M566 344H422V262", "#FF9A70") }}
+<rect x="256" y="170" width="188" height="88" rx="20" fill="#0E5B66" stroke="#7CCBD6" stroke-width="1.6"/>
+<text x="350" y="209" text-anchor="middle" font-size="19" font-weight="600" fill="#FFFFFF">Energie-</text>
+<text x="350" y="233" text-anchor="middle" font-size="19" font-weight="600" fill="#FFFFFF">management</text>
+{{ g.node(102, 44, "solar", "PV-Wechselrichter", "Modbus TCP · SunSpec", "#F4C300") }}
+{{ g.node(102, 194, "battery", "Batterie", "Modbus RTU / RS485", "#8FE0B0") }}
+{{ g.node(102, 344, "building", "Gebäudeautomation", "KNX") }}
+{{ g.node(350, 44, "globe", "Internet", "Cloud-API") }}
+{{ g.node(598, 44, "house", "Smart-Home-Geräte", "EEBus · Matter") }}
+{{ g.node(598, 194, "car", "Wallbox / Elektroauto", "OCPP · ISO 15118", "#FF9A70") }}
+{{ g.node(598, 344, "heatpump", "Wärmepumpe", "SG-Ready · SmartGridready", "#FF9A70") }}
+{%- endcall -%}

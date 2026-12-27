@@ -1,0 +1,19 @@
+{%- import "graphics/parts.html" as g -%}
+{%- macro bay(x, kind, label) -%}
+<g transform="translate({{ x }} 262)"><rect x="-22" y="-30" width="44" height="60" rx="10" fill="#17383E" stroke="#8FB9C0" stroke-width="1.6"/><path d="M3 -16L-8 2H0L-3 16L8 -2H0Z" fill="none" stroke="#F4C300" stroke-width="2" stroke-linejoin="round"/></g><g transform="translate({{ x }} 350) scale(2)" fill="none" stroke="#8FB9C0" stroke-width="1" stroke-linejoin="round">{{ g.icon("car") }}</g><rect x="{{ x - 50 }}" y="388" width="100" height="10" rx="5" fill="#1C3B41"/><rect x="{{ x - 50 }}" y="388" width="100" height="10" rx="5" class="load load--{{ kind }}"/><text x="{{ x }}" y="424" text-anchor="middle" font-size="15" font-weight="500" fill="#EAF2F2">{{ label }}</text>
+{%- endmacro %}
+{%- call g.figure("Netz und Solaranlage speisen ein Lastmanagement. Es verteilt die Leistung auf drei Ladestationen, damit nicht alle Autos gleichzeitig mit voller Leistung laden.", "0 0 700 440") %}
+{{ g.flow("M130 50H248", "#7CCBD6") }}
+{{ g.flow("M570 50H452", "#F4C300") }}
+{{ g.flow("M350 92V156", "#F4C300", "fast") }}
+{{ g.flow("M344 160H120V230", "#F4C300", "fast") }}
+{{ g.flow("M350 166V230", "#F4C300") }}
+{{ g.flow("M356 160H580V230", "#F4C300", "slow") }}
+<rect x="250" y="12" width="200" height="76" rx="20" fill="#0E5B66" stroke="#7CCBD6" stroke-width="1.6"/>
+<text x="350" y="56" text-anchor="middle" font-size="19" font-weight="600" fill="#FFFFFF">Lastmanagement</text>
+{{ g.node(98, 50, "grid", "Netz") }}
+{{ g.node(602, 50, "solar", "Solarstrom", "", "#F4C300") }}
+{{ bay(120, "high", "lädt schnell") }}
+{{ bay(350, "mid", "lädt langsamer") }}
+{{ bay(580, "low", "lädt später") }}
+{%- endcall -%}

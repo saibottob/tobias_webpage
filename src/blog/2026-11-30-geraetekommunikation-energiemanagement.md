@@ -5,6 +5,7 @@ date: 2026-11-30
 description: "Solaranlage, Batterie, Wärmepumpe und Auto sollen zusammenarbeiten. Es gibt viele Kommunikationsstandards, durchgesetzt hat sich im Haus keiner."
 permalink: "/blog/geraetekommunikation-energiemanagement/"
 image: /assets/images/blogposts/geraetekommunikation-energiemanagement.png
+graphic: geraetekommunikation
 tags: blog
 kategorie: Technik
 ---

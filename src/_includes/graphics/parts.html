@@ -1,0 +1,38 @@
+{#- Bausteine der Grafiken. Keine Leerzeilen ausgeben: Markdown würde den HTML-Block dort beenden. -#}
+{#- Anklickbares Gerät: Link ins FAQ, src/js/scene.js zeigt die Antwort direkt neben der Grafik. area = Pfad der Klickfläche auf dem Gerät, x = linker Rand und cy = Mitte des Schilds, textWidth = gemessene Textbreite (Geist 500, 14px). -#}
+{% macro spot(group, id, area, x, cy, textWidth, label, color, square) -%}
+<a class="spot" href="/faq/#{{ 'energie' if group == 'energy' else 'sicherheit' }}-{{ id }}" data-spot="{{ group }}-{{ id }}"><path class="spot-area" d="{{ area }}"/><rect class="spot-area" x="{{ x }}" y="{{ cy - 28 }}" width="{{ textWidth + 66 }}" height="56"/><rect class="spot-pill" x="{{ x }}" y="{{ cy - 15 }}" width="{{ textWidth + 66 }}" height="30" rx="15"/>{% if square %}<rect class="spot-mark" x="{{ x + 14 }}" y="{{ cy - 5 }}" width="10" height="10" rx="2.5" fill="{{ color }}"/>{% else %}<circle class="spot-mark" cx="{{ x + 19 }}" cy="{{ cy }}" r="5" fill="{{ color }}"/>{% endif %}<text x="{{ x + 32 }}" y="{{ cy + 5 }}" font-size="14" font-weight="500">{{ label }}</text><path class="spot-plus" d="M{{ x + textWidth + 42 }} {{ cy }}h10m-5 -5v10"/></a>
+{%- endmacro %}
+{#- Symbole, um den Nullpunkt gezeichnet, rund 30px gross. -#}
+{% macro icon(name) -%}
+{%- if name == "solar" %}<path d="M-16 10L-10 -9H10L16 10ZM-13 0H13M0 -9V10"/>
+{%- elif name == "battery" %}<rect x="-8" y="-11" width="16" height="25" rx="2.5"/><path d="M-3 -14H3M-3.500 9H3.500M-3.500 4H3.500M-3.500 -1H3.500"/>
+{%- elif name == "heatpump" %}<rect x="-16" y="-12" width="32" height="24" rx="3"/><circle cx="-4" r="7.500"/><path d="M-9.300 -5.300L1.300 5.300M-9.300 5.300L1.300 -5.300M9 -5H11M9 0H11M9 5H11"/>
+{%- elif name == "car" %}<path d="M-17 7V0L-12 -2L-8 -10H6L12 -2L17 0V7ZM-11 -2H11"/><circle cx="-9" cy="8" r="3.500" fill="#17383E"/><circle cx="9" cy="8" r="3.500" fill="#17383E"/>
+{%- elif name == "house" %}<path d="M-15 1L0 -13L15 1M-11 -2V13H11V-2M-3 13V4H3V13"/>
+{%- elif name == "globe" %}<circle r="14"/><path d="M-14 0H14M0 -14Q-12 0 0 14M0 -14Q12 0 0 14"/>
+{%- elif name == "grid" %}<path d="M-9 15L0 -16L9 15M-11 -7H11M-6 1H6M-7 9L6 1M7 9L-6 1"/>
+{%- elif name == "building" %}<rect x="-11" y="-14" width="22" height="28" rx="2"/><path d="M-5 -7H-4M4 -7H5M-5 0H-4M4 0H5M-5 7H-4M4 7H5" stroke-width="4"/>
+{%- elif name == "power" %}<rect x="-13" y="-14" width="26" height="28" rx="3"/><path d="M2 -9L-5 2H0L-2 9L5 -2H0Z"/>
+{%- elif name == "meter" %}<path d="M0 3L8 -5M-13 6A14 14 0 1 1 13 6"/>
+{%- elif name == "drop" %}<path d="M0 -15Q-11 -1 -11 5A11 11 0 0 0 11 5Q11 -1 0 -15Z"/>
+{%- elif name == "temperature" %}<path d="M-4 4V-11A4 4 0 0 1 4 -11V4A8 8 0 1 1 -4 4ZM0 -6V8"/>
+{%- elif name == "screen" %}<rect x="-16" y="-13" width="32" height="21" rx="3"/><path d="M0 8V14M-7 14H7M-8 3V-1M-2 3V-6M4 3V-3M10 3V-8"/>
+{%- elif name == "server" %}<rect x="-14" y="-14" width="28" height="8" rx="2"/><rect x="-14" y="-4" width="28" height="8" rx="2"/><rect x="-14" y="6" width="28" height="8" rx="2"/><path d="M-9 -10H-8.900M-9 0H-8.900M-9 10H-8.900"/>
+{%- elif name == "gateway" %}<path d="M0 15V-3M-9 15H9"/><circle cy="-3" r="2.500" fill="currentColor"/><path d="M-7 -8Q0 -15 7 -8" class="pulse"/><path d="M-12 -12Q0 -24 12 -12" class="pulse pulse--late"/>
+{%- endif %}
+{%- endmacro %}
+{#- Gerät im Kreis mit Beschriftung darunter. -#}
+{% macro node(x, y, name, label, sub, color) -%}
+<g transform="translate({{ x }} {{ y }})"><circle r="28" fill="#17383E" stroke="#8FB9C0" stroke-width="1.6"/><g fill="none" stroke="{{ color or '#7CCBD6' }}" color="{{ color or '#7CCBD6' }}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">{{ icon(name) }}</g><text y="49" text-anchor="middle" font-size="15" font-weight="500" fill="#EAF2F2">{{ label }}</text>{% if sub %}<text y="67" text-anchor="middle" font-size="13" fill="#B4C8CB">{{ sub }}</text>{% endif %}</g>
+{%- endmacro %}
+{#- Fliessende Verbindung. -#}
+{% macro flow(d, color, speed) -%}
+<path d="{{ d }}" class="flow{% if speed %} flow--{{ speed }}{% endif %}" fill="none" stroke="{{ color }}" stroke-width="3.2" stroke-linejoin="round"/>
+{%- endmacro %}
+{#- Rahmen einer Bloggrafik. `still` ist das Standbild für den Feed, dort sind SVG und CSS nicht verlässlich. -#}
+{% macro figure(alt, viewBox, still, caption) -%}
+<figure class="graphic"{% if still %} data-still="{{ still }}" data-alt="{{ alt }}"{% endif %}><div class="panel scroller" tabindex="0" role="group" aria-label="Grafik, seitlich verschiebbar"><svg viewBox="{{ viewBox }}" role="img" aria-label="{{ alt }}">
+{{ caller() | trim }}
+</svg></div>{% if caption %}<figcaption>{{ caption }}</figcaption>{% endif %}</figure>
+{%- endmacro %}

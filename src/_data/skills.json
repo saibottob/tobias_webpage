@@ -1,53 +1,40 @@
 [
   {
-    "name": "Embedded Systems"
+    "title": "Energie",
+    "skills": [
+      "Energiemanagement (EMS)",
+      "Smart Grid und IoT",
+      "Wärmepumpen, Speicher und Ladestationen"
+    ]
   },
   {
-    "name": "C / C++"
+    "title": "Technik",
+    "skills": [
+      "Embedded Systems mit C/C++",
+      "Python",
+      "Künstliche Intelligenz",
+      "Web und Cloud mit Java und Angular",
+      "Funk und Sensorik: Bluetooth, WLAN, Radar"
+    ]
   },
   {
-    "name": "Python"
+    "title": "Projekte und Beratung",
+    "skills": [
+      "Projektleitung",
+      "Product Owner",
+      "Agiles Arbeiten",
+      "IT-Beratung"
+    ]
   },
   {
-    "name": "KI / AI"
-  },
-  {
-    "name": "Energy Management System (EMS)"
-  },
-  {
-    "name": "Smart Grid & IoT"
-  },
-  {
-    "name": "Wärmepumpen Integration"
-  },
-  {
-    "name": "Batteriespeicher Management"
-  },
-  {
-    "name": "Ladestationen Integration"
-  },
-  {
-    "name": "Bluetooth & WiFi"
-  },
-  {
-    "name": "Radar"
-  },
-  {
-    "name": "Wireless Sensor Networks"
-  },
-  {
-    "name": "Agile Methodologies"
-  },
-  {
-    "name": "Projektleitung"
-  },
-  {
-    "name": "Project Lead (PL)"
-  },
-  {
-    "name": "Product Owner (PO)"
-  },
-  {
-    "name": "IT-Beratung"
+    "title": "Wie ich arbeite",
+    "skills": [
+      "Technische Leidenschaft",
+      "Analytisches Ingenieurdenken",
+      "Lösungsorientiert, mit Blick über den Tellerrand",
+      "Wirkung erzielen",
+      "Detailbewusst",
+      "Hilfsbereit"
+    ]
   }
 ]

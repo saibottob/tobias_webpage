@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="{{ description }}" />
-    <meta name="theme-color" content="#040a1c" />
+    <meta name="theme-color" id="theme-color" content="#F1F5F5" />
     <title>{{ title }}</title>
     <link rel="icon" href="/assets/images/favicon.svg" type="image/svg+xml" />
 
@@ -52,7 +52,7 @@
 
     <link
       rel="preload"
-      href="/assets/fonts/dm-sans-300-600.woff2"
+      href="/assets/fonts/geist-400-600.woff2"
       as="font"
       type="font/woff2"
       crossorigin
@@ -70,33 +70,30 @@
     <link rel="stylesheet" href="/css/components.css" />
     <link rel="stylesheet" href="/css/pages.css" />
     <script>
-      document.documentElement.classList.add("js");
-      try {
-        var t = localStorage.getItem("theme");
-        if (t !== "light" && t !== "dark") t = "dark";
-        document.documentElement.setAttribute("data-theme", t);
-      } catch (e) {
-        document.documentElement.setAttribute("data-theme", "dark");
-      }
-    </script>
-    <script type="importmap">
-      {
-        "imports": {
-          "three": "/vendor/three/three.module.min.js",
-          "animejs": "/vendor/anime.esm.min.js"
+      // Vor dem ersten Zeichnen: gespeicherte Wahl, sonst Einstellung des Geräts.
+      (function (root) {
+        var theme = null;
+        try {
+          theme = localStorage.getItem("theme");
+        } catch (e) {}
+        if (theme !== "light" && theme !== "dark") {
+          theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
         }
-      }
+        root.classList.add("js");
+        root.setAttribute("data-theme", theme);
+        if (theme === "dark") document.getElementById("theme-color").content = "#091517";
+      })(document.documentElement);
     </script>
   </head>
   <body>
-    <div id="scroll-progress" aria-hidden="true"></div>
     <a class="skip-link" href="#main-content">Zum Inhalt springen</a>
-    <header>{% include "basenavigation.html" %}</header>
-    <main id="main-content" tabindex="-1">{{ content | safe }}</main>
+    <div class="page">
+      <header>{% include "basenavigation.html" %}</header>
+      <main id="main-content" tabindex="-1">{{ content | safe }}</main>
+      {% if cta %}{% include "cta.html" %}{% endif %}
+      {% include "footer.html" %}
+    </div>
 
-    {% include "footer.html" %}
-
-    <script src="/vendor/motion.js"></script>
     <script type="module" src="/js/site.js"></script>
     {% if site.goatcounter %}
     <script

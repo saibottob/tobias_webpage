@@ -11,14 +11,14 @@ kategorie: Nachhaltigkeit
 
 ## Gratis-ÖV: Ein spannendes Modell mit Schattenseiten
 
-Genf hat mit dem Gratis-ÖV für junge Menschen ab 2025 ein spannendes Modell geschaffen. Doch die Diskussion verläuft oft nur auf der oberflächlichen Ebene: „gratis oder nicht" – das ist aber viel zu kurz gedacht.
+Genf hat mit dem Gratis-ÖV für junge Menschen ab 2025 ein spannendes Modell geschaffen. Doch die Diskussion verläuft oft nur auf der oberflächlichen Ebene: „gratis oder nicht". Das ist aber viel zu kurz gedacht.
 
 ## Die Vorteile des Gratis-ÖV
 
 Das Modell hat tatsächlich einige Stärken:
 
 - **Einfachheit**: Weniger Verwirrung zwischen Verkehrsverbindungen, weniger Ticketing-Aufwand
-- **Attraktivität**: ÖV als echte Alternative zum Auto – bequeuer, klar und verständlich
+- **Attraktivität**: ÖV als echte Alternative zum Auto: bequem, klar und verständlich
 - **Entlastung**: Weniger Stau und Druck auf die Strasseninfrastruktur
 
 Diese Punkte sind nicht zu unterschätzen.
@@ -40,7 +40,7 @@ Meine These: Wir sollten nicht nur über „gratis oder nicht" diskutieren, sond
 
 Neu denken bedeutet auch, sich mit neuen Angeboten und Technologien auseinanderzusetzen:
 
-- **Sharing-Modelle**: Geteilte Fahrzeuge, on-demand Angebote
+- **Sharing-Modelle**: Geteilte Fahrzeuge, On-Demand-Angebote
 - **Selbstfahrende Busse und Autos**: Reduzieren Personalkosten, erhöhen Effizienz
 - **Urbane Seilbahnen**: Unkonventionelle Lösungen für Mobilität im Raum
 
@@ -48,7 +48,7 @@ All diese Ideen bringen Potenzial mit sich, bergen aber auch Risiken und sind ni
 
 ## Mein Appell
 
-Genau deshalb finde ich: Wir sollten das Thema ernsthaft diskutieren. Nicht nur über „gratis oder nicht", sondern darüber, wie wir den Verkehr und die Mobilität insgesamt neu gestalten können – nachhaltig, zukunftsfähig und für alle attraktiv.
+Genau deshalb finde ich: Wir sollten das Thema ernsthaft diskutieren. Nicht nur über „gratis oder nicht", sondern darüber, wie wir den Verkehr und die Mobilität insgesamt neu gestalten können: nachhaltig, zukunftsfähig und für alle attraktiv.
 
 **Was denkst du: Wie soll die Mobilität und der ÖV der Zukunft aussehen?**
 
