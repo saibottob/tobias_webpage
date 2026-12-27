@@ -1,40 +1,25 @@
 ---
 layout: layouts/base.html
+cta: true
 ---
 
-<section class="xp-hero">
-  <div class="container">
-    <a class="post-back" href="/aboutme#werdegang">← Zurück zum Werdegang</a>
-    <div><span class="eyebrow">{{ period }}</span></div>
-    <h1 class="h-display">{{ title }}</h1>
-    <p class="xp-position">{{ position }}</p>
-    {% if description %}<p class="lead">{{ description }}</p>{% endif %}
-  </div>
-</section>
+<header class="page-head">
+  <a class="back-link" href="/aboutme#werdegang">Zurück zum Werdegang</a>
+  <h1 class="title title--small">{{ title }}</h1>
+  <p class="page-meta">{{ position }}, {{ period }}</p>
+  {% if description %}<p class="lead">{{ description }}</p>{% endif %}
+</header>
 
-<div class="container xp-layout">
-  <article class="xp-content">{{ content | safe }}</article>
-
-  <aside class="xp-side">
-    <div class="xp-side-card">
-      <h2>Rolle</h2>
-      <p>{{ position }}</p>
-    </div>
-    <div class="xp-side-card">
-      <h2>Zeitraum</h2>
-      <p>{{ period }}</p>
-    </div>
+<div class="article-layout">
+  <aside class="article-side">
     {% if xpTechnologies and xpTechnologies.length %}
-    <div class="xp-side-card">
-      <h2>Technologie-Stack</h2>
-      <div class="chips">{% for t in xpTechnologies %}<span class="chip">{{ t }}</span>{% endfor %}</div>
-    </div>
+    <h2 class="h-list">Technologie-Stack</h2>
+    <ul class="side-list">{% for t in xpTechnologies %}<li>{{ t }}</li>{% endfor %}</ul>
     {% endif %}
     {% if xpSkills and xpSkills.length %}
-    <div class="xp-side-card">
-      <h2>Fähigkeiten</h2>
-      <div class="chips">{% for s in xpSkills %}<span class="chip">{{ s }}</span>{% endfor %}</div>
-    </div>
+    <h2 class="h-list">Fähigkeiten</h2>
+    <ul class="side-list">{% for s in xpSkills %}<li>{{ s }}</li>{% endfor %}</ul>
     {% endif %}
   </aside>
+  <article class="prose">{{ content | safe }}</article>
 </div>

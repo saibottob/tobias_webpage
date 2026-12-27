@@ -5,6 +5,7 @@ date: 2026-04-22
 description: "Ein falsch dimensionierter Batteriespeicher kostet viel Geld. So dimensionierst du den Speicher für Solaranlage und Haus korrekt – und vermeidest Fehler."
 permalink: "/blog/batteriespeicher-dimensionierung/"
 image: /assets/images/blogposts/batterie.jpg
+graphic: speichergroesse
 tags: blog
 kategorie: Technik
 ---

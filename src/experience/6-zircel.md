@@ -8,6 +8,10 @@ position: Web Framework Development | Conversation Platform
 description: "Entwicklung einer Plattform für konversationsorientierte Webseiten, die komplexe Inhalte zugänglicher macht – von Web-Framework bis Frontend und Tree-Editor."
 permalink: /experience/zircel/
 tags: experience
+stationName: Zircel
+stationRole: Web Framework
+stationYears: 2017 – 2020
+stationIcon: chat
 xpTechnologies:
   - Web Framework Architektur
   - Frontend Entwicklung

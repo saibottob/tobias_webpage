@@ -8,6 +8,10 @@ position: Consultant / Projektleiter | Digital New Business
 description: "Beratung zu digitaler Transformation, Projektleitung und Mitaufbau von Digital New Business bei CENT Systems AG – Fokus auf Prozesse und digitale Services."
 permalink: /experience/cent-systems-ag/
 tags: experience
+stationName: CENT Systems
+stationRole: Digital New Business
+stationYears: "2025"
+stationIcon: exchange
 xpTechnologies:
   - Digitale Transformation
   - Prozessautomatisierung

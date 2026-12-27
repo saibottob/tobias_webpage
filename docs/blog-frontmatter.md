@@ -11,6 +11,7 @@ updated: 2026-11-02
 description: "Ein eigener Text mit 120 bis 160 Zeichen für Suche, Social Cards und den Feed."
 permalink: "/blog/slug/"
 image: /assets/images/blogposts/bild.jpg
+# graphic: lora-funk
 # imageWidth: 2000
 # imageHeight: 1333
 tags: blog
@@ -29,7 +30,8 @@ kategorie: Technik
 
 - **title**, **date**, **permalink**, **tags: blog** — nötig, damit der Beitrag im Blog und im Feed erscheint. `date` ist das Veröffentlichungsdatum (`article:published_time`, JSON-LD `datePublished`).
 - **description** — Meta-Description, Open Graph, Twitter, JSON-LD und Feed-Zusammenfassung. Sie muss 120–160 Zeichen lang und seitenweit eindeutig sein; fehlt sie oder passt die Länge nicht, schlägt der Build-Check fehl.
-- **image** — Pfad ab der Site-Wurzel, zum Beispiel `/assets/images/blogposts/bild.jpg`. Wird als Hero, `og:image`/`twitter:image` und JSON-LD-Bild verwendet. Fehlt das Feld, warnt der Build; ausgegeben wird dann `/assets/images/hero-image.jpg`.
+- **image** — Pfad ab der Site-Wurzel, zum Beispiel `/assets/images/blogposts/bild.jpg`. Wird als Titelbild (entfällt, wenn der Text selbst mit einem Bild beginnt), `og:image`/`twitter:image` und JSON-LD-Bild verwendet. Fehlt das Feld, warnt der Build; ausgegeben wird dann `/assets/images/hero-image.jpg`.
+- **graphic** — optional. Name einer animierten Grafik aus `src/_includes/graphics/blog/` ohne Endung, zum Beispiel `lora-funk`. Sie ersetzt im Beitrag das Titelbild; `image` bleibt das Bild für Listen und Social Media.
 - **updated** — optional, letzte inhaltliche Änderung als `YYYY-MM-DD`. Setzt `article:modified_time`, JSON-LD `dateModified` und `lastmod` in der Sitemap. Ohne Feld gilt `date`.
 - **imageWidth** und **imageHeight** — optional. Nur gemeinsam gesetzt überschreiben sie die Bildgrösse, die der Build sonst aus der Datei liest (`og:image:width` / `og:image:height`). Ist die Datei nicht lesbar und keine Masse angegeben, entfallen die beiden Tags; der Build bricht nicht ab.
 - **kategorie** — optional. Der Wert wird normalisiert und als `article:section` ausgegeben. Gültige Werte und Anzeigenamen: siehe [Kategorien](#kategorien).

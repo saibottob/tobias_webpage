@@ -2,23 +2,19 @@
   "profiles": [
     {
       "platform": "LinkedIn",
-      "url": "https://www.linkedin.com/in/tobias-gatschet-396441198/",
-      "icon": "linkedin.svg"
+      "url": "https://www.linkedin.com/in/tobias-gatschet-396441198/"
     },
     {
       "platform": "X",
-      "url": "https://x.com/GatschetTobias",
-      "icon": "x.svg"
+      "url": "https://x.com/GatschetTobias"
     },
     {
       "platform": "Instagram",
-      "url": "https://www.instagram.com/tobias_gatschet/",
-      "icon": "instagram.svg"
+      "url": "https://www.instagram.com/tobias_gatschet/"
     },
     {
       "platform": "Facebook",
-      "url": "https://www.facebook.com/tobias.gatschet",
-      "icon": "facebook.svg"
+      "url": "https://www.facebook.com/tobias.gatschet"
     }
   ],
   "posts": [

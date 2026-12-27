@@ -5,30 +5,39 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
 ---
 
 {% set pagehead = {
-  eyebrow: "Rechtliches",
   title: "Datenschutz",
   lead: "Transparent und sparsam: Hier erfährst du, welche Daten beim Besuch dieser Website bearbeitet werden – und welche nicht."
 } %}
 {% include "pagehead.html" %}
 
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="prose legal" data-reveal>
-      <p>
-        Der Schutz deiner Personendaten ist mir wichtig. Diese Website kommt
-        ohne Cookies, ohne Kontaktformular und ohne Newsletter aus. Nachfolgend
-        informiere ich dich darüber, welche Daten beim Besuch der Website
-        bearbeitet werden.
-      </p>
+<section class="panel privacy-panel" aria-label="Kurz zusammengefasst">
+  <ul>
+    <li>Ohne Cookies</li>
+    <li>Ohne Kontaktformular</li>
+    <li>Ohne Newsletter</li>
+  </ul>
+  <p>
+    Der Schutz deiner Personendaten ist mir wichtig. Diese Website kommt
+    ohne Cookies, ohne Kontaktformular und ohne Newsletter aus. Nachfolgend
+    informiere ich dich darüber, welche Daten beim Besuch der Website
+    bearbeitet werden.
+  </p>
+</section>
 
-      <h2>Verantwortliche Person</h2>
+<div class="fact-rows">
+  <section class="fact-row">
+    <h2>Verantwortliche Person</h2>
+    <div class="fact-body">
       <p>
         Tobias Gatschet<br />
         Muri bei Bern, Schweiz<br />
         E-Mail: <a href="mailto:info@tobias-gatschet.ch">info@tobias-gatschet.ch</a>
       </p>
-
-      <h2>Hosting und Server-Logs</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Hosting und Server-Logs</h2>
+    <div class="fact-body">
       <p>
         Diese Website wird bei der Hostpoint AG, Neue Jonastrasse 60, 8640
         Rapperswil-Jona, Schweiz, gehostet. Beim Aufruf der Website erfasst der
@@ -51,8 +60,11 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
         AG kann als Hosting-Dienstleister im Rahmen der Auftragsbearbeitung auf
         diese Daten zugreifen.
       </p>
-
-      <h2>Statistik mit GoatCounter</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Statistik mit GoatCounter</h2>
+    <div class="fact-body">
       <p>
         Für eine anonyme Besucherstatistik nutze ich GoatCounter. GoatCounter
         setzt keine Cookies und speichert keine IP-Adressen, keine vollständigen
@@ -68,22 +80,25 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
         findest du in der
         <a href="https://www.goatcounter.com/help/privacy" target="_blank" rel="noopener noreferrer">Datenschutzerklärung von GoatCounter</a>.
       </p>
-
-      <h2>Cookies und lokale Speicherung</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Cookies und lokale Speicherung</h2>
+    <div class="fact-body">
       <p>
-        Diese Website setzt selbst keine Cookies. Für die Auswahl des hellen
-        oder dunklen Designs wird der gewählte Wert im
+        Diese Website setzt selbst keine Cookies. Ohne eigene Auswahl
+        folgt das helle oder dunkle Design der Einstellung deines Geräts.
+        Wechselst du es im Menü, wird der gewählte Wert im
         <code>localStorage</code> deines Browsers gespeichert (Schlüssel
         <code>theme</code>). Diese Information bleibt auf deinem Gerät und wird
         nicht an mich übertragen. Du kannst sie jederzeit über die Einstellungen
         deines Browsers löschen.
       </p>
-      <p>
-        Eingebettete Beiträge von LinkedIn können Cookies oder vergleichbare
-        Technologien des Anbieters setzen. Mehr dazu im nächsten Abschnitt.
-      </p>
-
-      <h2>Kontakt per E-Mail</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Kontakt per E-Mail</h2>
+    <div class="fact-body">
       <p>
         Wenn du mir per E-Mail schreibst, bearbeite ich deine E-Mail-Adresse,
         deinen Namen und den Inhalt der Nachricht, um dir antworten zu können.
@@ -93,8 +108,11 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
         erfolgt in der Regel unverschlüsselt; bitte sende keine vertraulichen
         Daten.
       </p>
-
-      <h2>Newsletter und E-Mail-Abonnement</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Newsletter und E-Mail-Abonnement</h2>
+    <div class="fact-body">
       <p>
         Diese Website betreibt keinen E-Mail-Newsletter und kein
         E-Mail-Abonnement. Es werden keine E-Mail-Adressen für einen Versand
@@ -102,35 +120,39 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
         sich über den <a href="/feed.xml">Atom-Feed</a> in einem Feed-Reader
         abonnieren; dabei werden keine Personendaten an mich übermittelt.
       </p>
-
-      <h2>Soziale Netzwerke und eingebettete Beiträge</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Soziale Netzwerke</h2>
+    <div class="fact-body">
       <p>
-        Die Website enthält Links zu LinkedIn, X, Instagram und Facebook. Auf
-        der Startseite werden ausgewählte LinkedIn-Beiträge direkt eingebettet.
-        Sie werden geladen, sobald der Abschnitt auf der Startseite sichtbar
-        wird. Dabei werden Inhalte von LinkedIn geladen und es können Cookies
-        oder vergleichbare Technologien des Anbieters gesetzt werden. Beiträge
-        von X werden nicht eingebettet; X ist nur über die entsprechenden Links
-        erreichbar. Auf diese Datenbearbeitung habe ich keinen Einfluss; es
-        gelten die Datenschutzbestimmungen von
+        Die Website enthält Links zu LinkedIn, X, Instagram und Facebook.
+        Ausgewählte LinkedIn-Beiträge erscheinen auf der Blogseite als eigene
+        Karten mit Datum, Titel, Text und Link. Es werden keine Inhalte dieser
+        Netzwerke eingebettet; beim Besuch der Website wird deshalb keine
+        Verbindung zu ihnen hergestellt.
+      </p>
+      <p>
+        Beim Anklicken eines Links gelten die Datenschutzbestimmungen des
+        jeweiligen Anbieters, zum Beispiel von
         <a href="https://www.linkedin.com/legal/privacy-policy" target="_blank" rel="noopener noreferrer">LinkedIn</a>
         und
         <a href="https://x.com/privacy" target="_blank" rel="noopener noreferrer">X</a>.
       </p>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Selbst gehostete Schriften</h2>
+    <div class="fact-body">
       <p>
-        Beim Anklicken eines Links gelten die Datenschutzbestimmungen des
-        jeweiligen Anbieters.
+        Die verwendeten Schriften Barlow Condensed und Geist werden von dieser Website selbst ausgeliefert. Beim Laden der Seite wird
+        keine Verbindung zu Google Fonts hergestellt.
       </p>
-
-      <h2>Selbst gehostete Schriften und Bibliotheken</h2>
-      <p>
-        Die verwendeten Schriften Barlow Condensed, DM Sans und JetBrains Mono
-        werden von dieser Website selbst ausgeliefert. Beim Laden der Seite wird
-        keine Verbindung zu Google Fonts hergestellt. Auch die
-        Animationsbibliotheken werden selbst gehostet.
-      </p>
-
-      <h2>Deine Rechte</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Deine Rechte</h2>
+    <div class="fact-body">
       <p>
         Du hast im Rahmen des anwendbaren Datenschutzrechts das Recht auf
         Auskunft, Berichtigung, Löschung, Einschränkung der Bearbeitung und
@@ -140,14 +162,17 @@ description: "Wie diese Website mit Personendaten umgeht: Hosting bei Hostpoint,
         der Schweiz ist das der Eidgenössische Datenschutz- und
         Öffentlichkeitsbeauftragte (EDÖB).
       </p>
-
-      <h2>Änderungen dieser Erklärung</h2>
+    </div>
+  </section>
+  <section class="fact-row">
+    <h2>Änderungen dieser Erklärung</h2>
+    <div class="fact-body">
       <p>
         Diese Datenschutzerklärung kann angepasst werden, wenn sich die Website
         oder die rechtlichen Rahmenbedingungen ändern. Es gilt die jeweils auf
         dieser Seite veröffentlichte Fassung.
       </p>
-      <p class="legal-updated">Stand: 9. Dezember 2026</p>
     </div>
-  </div>
-</section>
+  </section>
+</div>
+<p class="legal-updated">Stand: 27. Dezember 2026</p>

@@ -1,53 +1,34 @@
 [
   {
-    "name": "Embedded Systems"
+    "title": "Energie",
+    "skills": [
+      "Energy Management System (EMS)",
+      "Smart Grid & IoT",
+      "Wärmepumpen Integration",
+      "Batteriespeicher Management",
+      "Ladestationen Integration"
+    ]
   },
   {
-    "name": "C / C++"
+    "title": "Technik",
+    "skills": [
+      "Embedded Systems",
+      "C / C++",
+      "Python",
+      "KI / AI",
+      "Bluetooth & WiFi",
+      "Radar",
+      "Wireless Sensor Networks"
+    ]
   },
   {
-    "name": "Python"
-  },
-  {
-    "name": "KI / AI"
-  },
-  {
-    "name": "Energy Management System (EMS)"
-  },
-  {
-    "name": "Smart Grid & IoT"
-  },
-  {
-    "name": "Wärmepumpen Integration"
-  },
-  {
-    "name": "Batteriespeicher Management"
-  },
-  {
-    "name": "Ladestationen Integration"
-  },
-  {
-    "name": "Bluetooth & WiFi"
-  },
-  {
-    "name": "Radar"
-  },
-  {
-    "name": "Wireless Sensor Networks"
-  },
-  {
-    "name": "Agile Methodologies"
-  },
-  {
-    "name": "Projektleitung"
-  },
-  {
-    "name": "Project Lead (PL)"
-  },
-  {
-    "name": "Product Owner (PO)"
-  },
-  {
-    "name": "IT-Beratung"
+    "title": "Führung",
+    "skills": [
+      "Agile Methodologies",
+      "Projektleitung",
+      "Project Lead (PL)",
+      "Product Owner (PO)",
+      "IT-Beratung"
+    ]
   }
 ]

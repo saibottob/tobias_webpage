@@ -23,7 +23,14 @@ const {
 } = require("./lib/seo");
 const { cacheBust } = require("./lib/cache-bust");
 const { imageFormats } = require("./lib/image-formats");
-const { minifyThree } = require("./lib/minify-vendor");
+const {
+  graphicsToImages,
+  startsWithImage,
+  headingIds,
+  tableOfContents,
+  contentSection,
+} = require("./lib/content-outline");
+const { buildStations } = require("./lib/stations");
 
 function registerFilters(eleventyConfig, filterSet) {
   for (const [name, filter] of Object.entries(filterSet)) {
@@ -55,15 +62,16 @@ module.exports = function (eleventyConfig) {
 
   // Markdown-Bilder erhalten ebenfalls Lazy-Loading und eine Grössenangabe,
   // damit der Bild-Transform sinnvolle srcset-Kandidaten wählen kann. Die
-  // Angabe entspricht der Textbreite von Blog- und Erfahrungsseiten (max. 760px).
+  // Angabe entspricht der Textbreite von Blog- und Erfahrungsseiten (max. 700px).
   eleventyConfig.amendLibrary("md", function (md) {
+    headingIds(md);
     const defaultImage = md.renderer.rules.image;
     md.renderer.rules.image = function (tokens, index, options, env, self) {
       const token = tokens[index];
       token.attrSet("loading", "lazy");
       token.attrSet("decoding", "async");
       if (!token.attrGet("sizes")) {
-        token.attrSet("sizes", "(min-width: 820px) 760px, 92vw");
+        token.attrSet("sizes", "(min-width: 780px) 700px, 90vw");
       }
       return defaultImage(tokens, index, options, env, self);
     };
@@ -74,13 +82,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy("src/js/");
   eleventyConfig.addPassthroughCopy("src/robots.txt");
 
-  // Self-hosted animation libs. Three.js wird nicht direkt kopiert, sondern
-  // nach dem Build minifiziert (siehe lib/minify-vendor.js).
-  eleventyConfig.addPassthroughCopy({
-    "node_modules/animejs/dist/bundles/anime.esm.min.js": "vendor/anime.esm.min.js",
-    "node_modules/motion/dist/motion.js": "vendor/motion.js",
-  });
-
   registerFilters(eleventyConfig, filters);
   registerFilters(eleventyConfig, socialFilters);
   eleventyConfig.addFilter("isoDate", isoDate);
@@ -90,13 +91,16 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("sitemapEntries", sitemapEntries);
   eleventyConfig.addFilter("jsonld", jsonld);
   eleventyConfig.addFilter("personSchema", personSchema);
+  eleventyConfig.addFilter("tableOfContents", tableOfContents);
+  eleventyConfig.addFilter("contentSection", contentSection);
+  eleventyConfig.addFilter("graphicsToImages", graphicsToImages);
+  eleventyConfig.addFilter("startsWithImage", startsWithImage);
 
   eleventyConfig.addWatchTarget("src/css/");
 
   // CSS/JS nach dem Build mit einem Inhalts-Hash versionieren, damit nach
   // einem Deploy keine veralteten Dateien aus dem Browser-Cache geladen werden.
   eleventyConfig.on("eleventy.after", function () {
-    minifyThree(path.join(__dirname, "dist"));
     cacheBust(path.join(__dirname, "dist"));
   });
 
@@ -141,6 +145,11 @@ module.exports = function (eleventyConfig) {
     return collectionApi.getFilteredByTag("experience").sort((a, b) => {
       return new Date(b.data.startDate) - new Date(a.data.startDate); // Neueste zuerst
     });
+  });
+
+  // «Mein Weg» auf der Über-mich-Seite, siehe lib/stations.js.
+  eleventyConfig.addCollection("stations", function (collectionApi) {
+    return buildStations(collectionApi.getFilteredByTag("experience"));
   });
 
   return {

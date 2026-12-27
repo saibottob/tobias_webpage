@@ -8,6 +8,10 @@ position: Development Engineer | Radar, Embedded & Full-Stack
 description: "Entwicklung von Sensorsoftware, Radarsignalverarbeitung, cloudbasiertem Flottenmanagement und Produktionsprozessen bei QUMEA."
 permalink: /experience/qumea-ag/
 tags: experience
+stationName: QUMEA
+stationRole: Radar & Full-Stack
+stationYears: 2021 – 2025
+stationIcon: radar
 xpTechnologies:
   - Embedded C/C++
   - Bluetooth

@@ -1,52 +1,36 @@
-import { $, $$, reduceMotion } from "./dom.js";
+import { $, $$ } from "./dom.js";
+
+export function matchesPost(post, { category, query }) {
+  const okCategory = category === "all" || (post.category || "").toLowerCase() === category;
+  const q = (query || "").trim().toLowerCase();
+  return okCategory && (!q || (post.search || "").toLowerCase().includes(q));
+}
 
 /* ---------- Blog filter + search ---------- */
 export function initBlogFilter() {
-  const grid = $("#blog-post-grid");
-  if (!grid) return;
+  const list = $("#blog-post-list");
+  if (!list) return;
 
   const pills = $$(".blog-pill");
-  const cards = $$(".blog-card", grid);
+  const years = $$("[data-year]", list);
   const empty = $("#blog-empty-state");
   const search = $("#blog-search");
   const resultCount = $("[data-result-count]");
   const knownCategories = new Set(pills.map((pill) => pill.dataset.category));
   let category = "all";
 
-  // Animation ist optional: Filter und Suche funktionieren auch, wenn
-  // Anime.js nicht geladen werden kann.
-  let animateCards = null;
-  if (!reduceMotion) {
-    import("animejs")
-      .then(({ animate }) => {
-        animateCards = animate;
-      })
-      .catch((err) => console.error("[site] Anime.js konnte nicht geladen werden.", err));
-  }
-
   const apply = () => {
-    const q = (search?.value || "").trim().toLowerCase();
     let visible = 0;
-
-    cards.forEach((card) => {
-      const cardCategory = (card.dataset.category || "").toLowerCase();
-      const okCat = category === "all" || cardCategory === category.toLowerCase();
-      const okQ = !q || (card.dataset.search || "").toLowerCase().includes(q);
-      const show = okCat && okQ;
-      card.hidden = !show;
-      card.style.display = show ? "" : "none";
-      if (show) {
-        visible++;
-        card.classList.toggle("blog-card--featured", visible === 1 && category === "all" && !q);
-        if (animateCards) {
-          animateCards(card, {
-            opacity: [0, 1],
-            translateY: [16, 0],
-            duration: 500,
-            ease: "outQuart",
-          });
-        }
-      }
+    years.forEach((year) => {
+      let inYear = 0;
+      $$(".blog-row", year).forEach((row) => {
+        const show = matchesPost(row.dataset, { category, query: search?.value });
+        row.hidden = !show;
+        if (show) inYear++;
+      });
+      // Jahre ohne Treffer ganz ausblenden, sonst bleibt eine leere Überschrift.
+      year.hidden = inYear === 0;
+      visible += inYear;
     });
 
     if (empty) empty.hidden = visible !== 0;
@@ -59,12 +43,9 @@ export function initBlogFilter() {
   const setCategory = (next, updateUrl = false) => {
     const requested = (next || "all").toLowerCase();
     category = knownCategories.has(requested) ? requested : "all";
-
-    pills.forEach((pill) => {
-      const active = pill.dataset.category === category;
-      pill.classList.toggle("active", active);
-      pill.setAttribute("aria-pressed", String(active));
-    });
+    pills.forEach((pill) =>
+      pill.setAttribute("aria-pressed", String(pill.dataset.category === category))
+    );
 
     if (updateUrl) {
       const url = new URL(window.location.href);
@@ -85,6 +66,5 @@ export function initBlogFilter() {
   search?.addEventListener("input", apply);
 
   // Deep-Link: /blogs/?kategorie=technik
-  const initialCategory = new URLSearchParams(window.location.search).get("kategorie");
-  setCategory(initialCategory || "all");
+  setCategory(new URLSearchParams(window.location.search).get("kategorie"));
 }

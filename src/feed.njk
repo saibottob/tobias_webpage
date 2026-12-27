@@ -32,7 +32,7 @@ eleventyImport:
     {%- if post.data.description %}
     <summary type="text">{{ post.data.description }}</summary>
     {%- endif %}
-    <content type="html">{{ post.content | renderTransforms(post.data.page, site.url + "/") }}</content>
+    <content type="html">{{ post.content | graphicsToImages | renderTransforms(post.data.page, site.url + "/") }}</content>
   </entry>
   {%- endfor %}
 </feed>

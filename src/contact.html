@@ -5,30 +5,39 @@ description: "Kontakt zu Tobias Gatschet: Schreib mir per E-Mail an info@tobias-
 ---
 
 {% set pagehead = {
-  eyebrow: "Kontakt",
   title: "Lass uns",
   accent: "reden.",
-  lead: "Ich freue mich über deine Nachricht! Schreib mir per E-Mail oder über die sozialen Kanäle.",
-  tall: true
+  size: "xl",
+  split: true,
+  lead: "Ich freue mich über deine Nachricht! Schreib mir per E-Mail oder über die sozialen Kanäle."
 } %}
-{% set pageheadExtra %}
-  <div class="contact-actions">
-    <a class="contact-mail" href="mailto:info@tobias-gatschet.ch">info@tobias-gatschet.ch</a>
+{% include "pagehead.html" %}
+
+<section class="panel mail-panel" aria-label="E-Mail">
+  <a class="mail-address" href="mailto:info@tobias-gatschet.ch">info@tobias-gatschet.ch</a>
+  <div class="mail-actions">
     <button
       type="button"
-      class="btn contact-copy"
+      class="btn btn--primary"
       data-copy-email="info@tobias-gatschet.ch"
       title="E-Mail-Adresse in die Zwischenablage kopieren"
     >
       <span data-copy-email-label>E-Mail-Adresse kopieren</span>
     </button>
-    <span
-      class="contact-copy-status"
-      data-copy-email-status
-      role="status"
-      aria-live="polite"
-    ></span>
+    <span class="copy-status" data-copy-email-status role="status" aria-live="polite"></span>
   </div>
-  {% include "social-links.html" %}
-{% endset %}
-{% include "pagehead.html" %}
+</section>
+
+<section class="section section--last">
+  <h2 class="h-section">Oder hier</h2>
+  <ul class="profile-rows">
+    {% for profile in social.profiles %}
+    <li>
+      <a href="{{ profile.url }}" target="_blank" rel="noopener noreferrer">
+        {{ profile.platform }}
+        <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9" /></svg>
+      </a>
+    </li>
+    {% endfor %}
+  </ul>
+</section>

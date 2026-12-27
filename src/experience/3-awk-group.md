@@ -8,6 +8,10 @@ position: Junior Consultant IT Beratung
 description: "Junior Consultant IT Beratung bei der AWK Group: Mitarbeit an Beratungsprojekten, Prozessmodellierung, Anforderungsdokumentation und IT-Analysen."
 permalink: /experience/awk-group-ag/
 tags: experience
+stationName: AWK Group
+stationRole: IT-Beratung
+stationYears: "2020"
+stationIcon: process
 xpTechnologies:
   - IT-Beratungswerkzeuge
   - Prozessmodellierung

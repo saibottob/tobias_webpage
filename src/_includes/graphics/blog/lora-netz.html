@@ -1,0 +1,19 @@
+{%- import "graphics/parts.html" as g -%}
+{%- call g.figure("Zähler und Sensoren funken per LoRa an zwei Gateways. Diese leiten die Daten über das Internet an den Netzwerkserver weiter, dann an die Anwendung. Der Wasserzähler erreicht beide Gateways.", "0 0 700 360", "/assets/images/blogposts/lora-netz.png", "Der Wasserzähler erreicht zwei Gateways. Der Netzwerkserver sortiert die doppelte Nachricht aus.") %}
+{{ g.flow("M100 66L262 96", "#F4C300") }}
+{{ g.flow("M100 74L264 232", "#F4C300") }}
+{{ g.flow("M100 178L262 112", "#F4C300") }}
+{{ g.flow("M100 290L262 254", "#F4C300") }}
+{{ g.flow("M326 104H396V166H450", "#7CCBD6") }}
+{{ g.flow("M326 246H396V184H450", "#7CCBD6") }}
+{{ g.flow("M516 175H596", "#7CCBD6") }}
+{{ g.node(68, 66, "meter", "Wasserzähler", "", "#F4C300") }}
+{{ g.node(68, 180, "drop", "Lecksensor", "", "#F4C300") }}
+{{ g.node(68, 294, "temperature", "Temperatur", "", "#F4C300") }}
+{{ g.node(294, 104, "gateway", "Gateway") }}
+{{ g.node(294, 246, "gateway", "Gateway") }}
+{{ g.node(483, 175, "server", "Netzwerkserver") }}
+{{ g.node(628, 175, "screen", "Anwendung") }}
+<text x="180" y="30" text-anchor="middle" font-size="15" font-weight="500" fill="#F4C300">Funk mit LoRa</text>
+<text x="396" y="30" text-anchor="middle" font-size="15" font-weight="500" fill="#7CCBD6">Internet</text>
+{%- endcall -%}

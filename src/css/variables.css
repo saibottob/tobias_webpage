@@ -1,75 +1,54 @@
+/* Farben gemäss Design-Übergabe (Dezember 2026). Hell ist der Standard,
+   [data-theme="dark"] überschreibt dieselben Namen. */
 :root {
-  /* FDP Switzerland palette */
-  --blue: #003da5;
-  --blue-dark: #002d7d;
-  --blue-bright: #2f6bff;
-  --amber: #f4c300;
-  --amber-light: #f8d960;
+  color-scheme: light;
 
-  /* Dark surfaces derived from FDP blue */
-  --bg: #040a1c;
-  --bg-raised: #081230;
-  --surface: rgba(255, 255, 255, 0.04);
-  --surface-hover: rgba(255, 255, 255, 0.07);
-  --border: rgba(255, 255, 255, 0.1);
-  --border-strong: rgba(255, 255, 255, 0.2);
+  --ground: #f1f5f5; /* Seitenhintergrund */
+  --surf: #ffffff; /* Karten */
+  --surf2: #e6eded; /* abgesetzte Flächen */
+  --line: #d3ddde; /* Trennlinien */
+  --ink: #0c2226; /* Text */
+  --mut: #4f6468; /* Nebentext */
+  --brand: #0e5b66; /* Petrol, Hauptfarbe */
+  --al: #b5370f; /* Warnfarbe, zum Beispiel «Gründe.» */
+  --wire: #c79f00; /* gepunktete Energielinie */
 
-  --accent: #f4c300;
-  --bg-rgb: 4, 10, 28;
-  --glow-1: rgba(0, 61, 165, 0.45);
-  --glow-2: rgba(47, 107, 255, 0.12);
-  --stroke: rgba(255, 255, 255, 0.5);
-  --footer-bg: rgba(0, 0, 0, 0.25);
-  --text-soft: #d3daee;
-  color-scheme: dark;
+  /* Gelb ist Knöpfen und Energie vorbehalten */
+  --y: #f4c300;
+  --ony: #1b1600;
 
-  --text: #eef2ff;
-  --text-mid: #bcc6e0;
-  --text-muted: #94a1c4;
+  /* Dunkle Tafeln, in beiden Themen dunkel */
+  --win: #0c2226;
+  --winline: #2a4a50;
+  --win-ink: #eaf2f2;
+  --win-mut: #b4c8cb;
+  --win-surf: #1c3b41;
 
-  /* Fonts */
-  --font-d: "Barlow Condensed", sans-serif;
-  --font-b: "DM Sans", sans-serif;
-  --font-m: "JetBrains Mono", monospace;
+  /* Schriften */
+  --font-d: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --font-b: "Geist", "Inter", system-ui, sans-serif;
 
-  /* Spacing */
-  --spacing-xs: 0.5rem;
-  --spacing-sm: 1rem;
-  --spacing-md: 1.5rem;
-  --spacing-lg: 2rem;
-  --spacing-xl: 3rem;
-  --spacing-2xl: 4rem;
-  --section-y: clamp(4rem, 9vw, 8rem);
-  --gutter: clamp(1.25rem, 4vw, 3rem);
-  --maxw: 1200px;
-
-  /* Radius */
-  --radius-sm: 0.5rem;
-  --radius-md: 0.875rem;
-  --radius-lg: 1.25rem;
-  --radius-pill: 999px;
-
-  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Masse */
+  --gutter: clamp(20px, 5vw, 72px);
+  --maxw: 1296px;
+  --section-y: 96px;
+  --radius-panel: 28px;
+  --radius-card: 24px;
+  --radius-image: 14px;
+  --radius-pill: 99px;
 }
 
-/* Light theme */
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #f6f8fd;
-  --bg-raised: #ffffff;
-  --bg-rgb: 246, 248, 253;
-  --surface: rgba(0, 45, 125, 0.04);
-  --surface-hover: rgba(0, 45, 125, 0.08);
-  --border: rgba(0, 45, 125, 0.12);
-  --border-strong: rgba(0, 45, 125, 0.25);
-  --text: #0a1538;
-  --text-mid: #46527a;
-  /* WCAG AA: >= 4.5:1 auf --bg, --bg-raised und --surface */
-  --text-muted: #5a6485;
-  --text-soft: #2a3558;
-  --accent: #003da5;
-  --stroke: rgba(0, 45, 125, 0.55);
-  --glow-1: rgba(244, 195, 0, 0.14);
-  --glow-2: rgba(47, 107, 255, 0.1);
-  --footer-bg: rgba(0, 45, 125, 0.04);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --ground: #091517;
+  --surf: #102225;
+  --surf2: #1a3034;
+  --line: #2a4348;
+  --ink: #eaf2f2;
+  --mut: #9fb4b7;
+  --brand: #7ccbd6;
+  --al: #ff8f6b;
+  --wire: #f4c300;
+  --win: #0f2327;
 }

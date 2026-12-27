@@ -5,6 +5,7 @@ date: 2026-10-17
 description: "Mietende und Stockwerkeigentümer sollen eine Lade-Grundinstallation verlangen können. Warum es ohne intelligentes Lastmanagement und Solarstrom nicht geht."
 permalink: "/blog/recht-auf-laden/"
 image: /assets/images/blogposts/recht-auf-laden.webp
+graphic: lastmanagement
 tags: blog
 kategorie: Technik
 ---

@@ -5,6 +5,7 @@ date: 2026-12-14
 description: "LoRa schickt kleine Datenmengen mit wenig Strom über weite Strecken. Einfach erklärt: Was LoRa und LoRaWAN sind und wie Daten vom Sensor zur Anwendung kommen."
 permalink: "/blog/lora-einfach-erklaert/"
 image: /assets/images/blogposts/lora-einfach-erklaert.png
+graphic: lora-funk
 tags: blog
 kategorie: Technik
 ---
@@ -29,7 +30,7 @@ LoRaWAN sind die Regeln und das Netz über der Funktechnik. Die LoRa Alliance fa
 
 LoRaWAN legt fest, wie Sensoren, Empfangsstationen und Server zusammenarbeiten und wie die Daten gesichert werden. Das Netz ist für Geräte mit Batterie gedacht ([LoRa Alliance, LoRa and LoRaWAN](https://resources.lora-alliance.org/home/lora-and-lorawan)).
 
-![Zwei Ebenen: Unten LoRa als Funktechnik für grosse Reichweite mit wenig Energie, darüber LoRaWAN als Netzprotokoll mit Gateways, Netzwerkserver, Adressierung und Verschlüsselung](/assets/images/blogposts/lora-einfach-erklaert-ebenen.png)
+{% include "graphics/blog/lora-ebenen.html" %}
 
 Wie die Teile dieses Netzes zusammenspielen, zeigt der nächste Abschnitt.
 
@@ -37,7 +38,7 @@ Wie die Teile dieses Netzes zusammenspielen, zeigt der nächste Abschnitt.
 
 Der Weg einer Nachricht ist einfach. Ein Sensor oder Zähler funkt seine Daten. Ein Gateway, also eine Empfangsstation, nimmt das Funksignal auf. Das Gateway leitet die Daten übers Internet an den Netzwerkserver weiter. Der Netzwerkserver prüft die Daten und gibt sie an die Anwendung weiter. Die Anwendung kann zum Beispiel ein Dashboard sein, auf dem du die Messwerte siehst ([The Things Network, Architecture](https://www.thethingsnetwork.org/docs/lorawan/architecture/)).
 
-![Aufbau eines LoRaWAN-Netzes: Zähler und Sensoren funken per LoRa an mehrere Gateways, ein Sensor wird von zwei Gateways empfangen. Die Gateways leiten über Internet oder Mobilfunk an den Netzwerkserver weiter, dieser an die Anwendung. Die Daten fliessen vom Sensor zur Anwendung, Antworten gehen den umgekehrten Weg](/assets/images/blogposts/lora-einfach-erklaert-architektur.png)
+{% include "graphics/blog/lora-netz.html" %}
 
 Ein Sensor ist nicht fest mit einem bestimmten Gateway verbunden. Seine Nachricht kann deshalb von mehreren Gateways gleichzeitig empfangen werden. Im Bild siehst du das beim Wasserzähler: Seine Nachricht erreicht zwei Gateways. Der Netzwerkserver sortiert die doppelten Nachrichten aus und gibt die Daten nur einmal an die Anwendung weiter ([The Things Network, Architecture](https://www.thethingsnetwork.org/docs/lorawan/architecture/)).
 

@@ -2,110 +2,122 @@
 layout: layouts/base.html
 title: Blog – Tobias Gatschet
 description: "Blog von Tobias Gatschet: Beiträge zu Energie, Technik, Innovation, Nachhaltigkeit und Gesellschaft – pragmatisch, lösungsorientiert und auf den Punkt."
+cta: true
 ---
 
 {% set pagehead = {
-  eyebrow: "Alle Beiträge",
   title: "Blog",
+  size: "xl",
+  split: true,
   lead: "Gedanken zu Energie, Technik und Gesellschaft – pragmatisch und auf den Punkt."
 } %}
 {% include "pagehead.html" %}
 
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="blog-tools">
-      <div class="blog-filter-pills" role="group" aria-label="Nach Kategorie filtern">
-        <button type="button" class="blog-pill active" data-category="all" aria-pressed="true">Alle</button>
-        {% for category in collections.blogCategories %}
-          <button
-            type="button"
-            class="blog-pill"
-            data-category="{{ category.slug }}"
-            aria-pressed="false"
-          >{{ category.name }}</button>
-        {% endfor %}
-      </div>
-      <div class="blog-tools-right">
-        <input class="blog-search" id="blog-search" type="search" placeholder="Beiträge durchsuchen…" aria-label="Beiträge durchsuchen" />
-        <a class="subscribe-link" href="#abonnieren" aria-label="Blog abonnieren – Feed-Reader und Feed-Adresse">
-          {% include "icons/rss.html" %}
-          Abonnieren
+{% set linkedinPosts = social.posts | byPlatform("LinkedIn") | sort(attribute="date", reverse=true) %}
+
+<div class="blog-tools">
+  <div class="blog-pills js-only" role="group" aria-label="Nach Kategorie filtern">
+    <button type="button" class="blog-pill" data-category="all" aria-pressed="true">Alle <span>{{ collections.blog.length }}</span></button>
+    {% for category in collections.blogCategories %}
+    <button type="button" class="blog-pill" data-category="{{ category.slug }}" aria-pressed="false">{{ category.name }} <span>{{ category.count }}</span></button>
+    {% endfor %}
+  </div>
+  <div class="blog-tools-links">
+    <input class="blog-search js-only" id="blog-search" type="search" placeholder="Beiträge durchsuchen…" aria-label="Beiträge durchsuchen" />
+    {% if linkedinPosts.length %}<a class="text-link" href="#linkedin">Beiträge auf LinkedIn</a>{% endif %}
+    <a class="text-link" href="#abonnieren">Abonnieren</a>
+  </div>
+</div>
+
+<p class="sr-only" id="blog-result-count" data-result-count role="status" aria-live="polite">{{ collections.blog.length }} Beiträge</p>
+
+<div id="blog-post-list">
+  {% for year in collections.blog | groupByYear %}
+  <section class="year" data-year>
+    <h2 class="h-section">{{ year.year }}</h2>
+    <div class="year-posts">
+      {% for post in year.items %}
+      <article
+        class="blog-row"
+        data-category="{{ post.data.kategorie | categorySlug }}"
+        data-search="{{ post.data.title }} {{ post.data.description }}"
+      >
+        <a href="{{ post.url }}">
+          {% if post.data.image %}
+          <img
+            src="{{ post.data.image }}"
+            alt=""
+            loading="lazy"
+            decoding="async"
+            sizes="(min-width: 640px) 240px, 90vw"
+            eleventy:widths="240,480,720"
+          />
+          {% endif %}
+          <div>
+            <p class="post-link-meta">{{ post.date | date("d. MMMM") }}{% if post.data.kategorie %}, {{ post.data.kategorie | displayCategory }}{% endif %}, {{ post.templateContent | readingTime }} Min.</p>
+            <h3 class="blog-row-title">{{ post.data.title }}</h3>
+            <p class="blog-row-text">{{ post.data.description }}</p>
+          </div>
         </a>
-      </div>
-    </div>
-
-    <p
-      class="sr-only"
-      id="blog-result-count"
-      data-result-count
-      role="status"
-      aria-live="polite"
-    >
-      {{ collections.blog.length }} Beiträge
-    </p>
-
-    <div class="post-grid" id="blog-post-grid">
-      {% for post in collections.blog %}
-        {% if loop.first %}{% set featured = true %}{% else %}{% set featured = false %}{% endif %}
-        {% include "blogcard.html" %}
+      </article>
       {% endfor %}
     </div>
+  </section>
+  {% endfor %}
+</div>
 
-    <div class="blog-empty-state" id="blog-empty-state" hidden>
-      <p>Keine Beiträge gefunden.</p>
-    </div>
+<p class="blog-empty" id="blog-empty-state" hidden>Keine Beiträge gefunden.</p>
+
+{% if linkedinPosts.length %}
+<section class="section" id="linkedin">
+  <div class="section-head">
+    <h2 class="h-section">Zuletzt geteilt</h2>
+    <a href="{{ social.profiles | profileUrl('LinkedIn') }}" class="text-link" target="_blank" rel="noopener noreferrer">Profil besuchen</a>
+  </div>
+  <p class="lead section-lead">Ausgewählte Beiträge von LinkedIn.</p>
+  <div class="card-grid">
+    {% for post in linkedinPosts | limit(3) %}
+    <article class="card linkedin-card">
+      <p class="post-link-meta">{{ post.date | date("d. MMMM yyyy") }}</p>
+      <h3 class="blog-row-title">{{ post.title }}</h3>
+      <p>{{ post.text }}</p>
+      {% if post.url %}<a class="text-link" href="{{ post.url }}" target="_blank" rel="noopener noreferrer" aria-label="Auf LinkedIn lesen: {{ post.title }}">Auf LinkedIn lesen</a>{% endif %}
+    </article>
+    {% endfor %}
   </div>
 </section>
+{% endif %}
 
-<section class="section section--flush-top">
-  <div class="container">
-    <div class="subscribe-card" id="abonnieren" data-reveal>
-      <div class="subscribe-icon">
-        {% include "icons/rss.html" %}
-      </div>
-      <div class="subscribe-body">
-        <span class="eyebrow">Blog abonnieren</span>
-        <h2 class="subscribe-title">Neue Beiträge direkt im Feed-Reader</h2>
-        <p class="subscribe-text">
-          Der Blog erscheint auch als Atom-Feed – ohne Newsletter, ohne Tracking, ohne
-          E-Mail-Adresse. So bleibst du auf dem Laufenden:
-        </p>
-        <ol class="subscribe-steps">
-          <li>
-            <strong>Feed-Reader öffnen</strong> – zum Beispiel Feedly, Inoreader,
-            NetNewsWire oder Thunderbird.
-          </li>
-          <li>
-            <strong>Feed-Adresse einfügen</strong> –
-            <code>{{ site.url }}/feed.xml</code> (oder mit «Feed-Link kopieren»
-            in die Zwischenablage legen).
-          </li>
-          <li>
-            <strong>Fertig.</strong> Neue Beiträge erscheinen ab dann automatisch im
-            Reader.
-          </li>
-        </ol>
-      </div>
-      <div class="subscribe-actions">
-        <button
-          type="button"
-          class="btn btn--primary"
-          data-copy-feed
-          data-feed-url="{{ site.url }}/feed.xml"
-        >
-          <span data-copy-label>Feed-Link kopieren</span>
-        </button>
-        <a
-          class="subscribe-raw-link"
-          href="/feed.xml"
-          target="_blank"
-          rel="noopener"
-          title="Zeigt den reinen XML-Code des Feeds"
-        >
-          XML-Code direkt öffnen <span class="arrow">→</span>
-        </a>
-        <span class="subscribe-copy-status" data-copy-status role="status" aria-live="polite"></span>
-      </div>
+<section class="section" id="abonnieren">
+  <div class="card subscribe">
+    <div class="subscribe-body">
+      <h2 class="h-small">Neue Beiträge direkt im Feed-Reader</h2>
+      <p>
+        Der Blog erscheint auch als Atom-Feed – ohne Newsletter, ohne Tracking, ohne
+        E-Mail-Adresse. So bleibst du auf dem Laufenden:
+      </p>
+      <ol>
+        <li>
+          <strong>Feed-Reader öffnen</strong> – zum Beispiel Feedly, Inoreader,
+          NetNewsWire oder Thunderbird.
+        </li>
+        <li>
+          <strong>Feed-Adresse einfügen</strong> –
+          <code>{{ site.url }}/feed.xml</code> (oder mit «Feed-Link kopieren»
+          in die Zwischenablage legen).
+        </li>
+        <li>
+          <strong>Fertig.</strong> Neue Beiträge erscheinen ab dann automatisch im
+          Reader.
+        </li>
+      </ol>
+    </div>
+    <div class="subscribe-actions">
+      <button type="button" class="btn btn--primary" data-copy-feed data-feed-url="{{ site.url }}/feed.xml">
+        <span data-copy-label>Feed-Link kopieren</span>
+      </button>
+      <a class="text-link" href="/feed.xml" target="_blank" rel="noopener" title="Zeigt den reinen XML-Code des Feeds">XML-Code direkt öffnen</a>
+      <span class="copy-status" data-copy-status role="status" aria-live="polite"></span>
     </div>
   </div>
 </section>

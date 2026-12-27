@@ -1,0 +1,17 @@
+{#- Kompakter Beitragslink mit Vorschaubild. Erwartet `post`, optional `small` (nur Bild und Titel). -#}
+<a href="{{ post.url }}" class="post-link{% if small %} post-link--small{% endif %}">
+  {% if post.data.image %}
+  <img
+    src="{{ post.data.image }}"
+    alt=""
+    loading="lazy"
+    decoding="async"
+    sizes="136px"
+    eleventy:widths="136,272,408"
+  />
+  {% endif %}
+  <span>
+    {% if not small %}<span class="post-link-meta">{% if post.data.kategorie %}{{ post.data.kategorie | displayCategory }}, {% endif %}{{ post.date | date("d. MMMM yyyy") }}</span>{% endif %}
+    <span class="post-link-title">{{ post.data.title }}</span>
+  </span>
+</a>

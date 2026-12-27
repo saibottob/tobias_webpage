@@ -1,0 +1,18 @@
+{%- import "graphics/parts.html" as g -%}
+{%- call g.figure("Vier Sensoren funken per LoRa an ein Gateway. Von dort gehen die Daten über den Netzwerkserver an die Anwendung.", "0 0 700 424") %}
+{{ g.flow("M100 44L318 192", "#F4C300") }}
+{{ g.flow("M100 148L318 204", "#F4C300") }}
+{{ g.flow("M100 252L318 216", "#F4C300") }}
+{{ g.flow("M100 356L318 228", "#F4C300") }}
+{{ g.flow("M382 210H464", "#7CCBD6") }}
+{{ g.flow("M526 210H602", "#7CCBD6") }}
+{{ g.node(68, 44, "power", "Stromzähler", "", "#F4C300") }}
+{{ g.node(68, 148, "meter", "Wasserzähler", "", "#F4C300") }}
+{{ g.node(68, 252, "temperature", "Temperatursensor", "", "#F4C300") }}
+{{ g.node(68, 356, "drop", "Feuchtesensor", "", "#F4C300") }}
+{{ g.node(350, 210, "gateway", "Gateway") }}
+{{ g.node(495, 210, "server", "Netzwerkserver") }}
+{{ g.node(634, 210, "screen", "Anwendung") }}
+<text x="262" y="100" font-size="15" font-weight="500" fill="#F4C300">LoRa-Funk</text>
+<text x="634" y="410" text-anchor="end" font-size="15" fill="#B4C8CB">weit · wenig Energie · kleine Datenmengen</text>
+{%- endcall -%}
