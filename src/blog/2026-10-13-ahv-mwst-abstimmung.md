@@ -17,7 +17,7 @@ Eines vorweg: **Die 13. AHV-Rente steht nicht zur Abstimmung.** Das Stimmvolk ha
 
 ## 🤝 Worum es den Befürwortern geht
 
-Bundesrat und Parlamentsmehrheit sagen Ja. Ihr Argument: Es braucht eine starke AHV, um die Renten zu zahlen. Über die Mehrwertsteuer leisten alle einen Beitrag, weil alle einkaufen und daher die sozialste Finanzierung sei. Für Güter des täglichen Bedarfs wie Nahrungsmittel und Medikamente bleibt der reduzierte Satz bei 2.6 Prozent.
+Bundesrat und Parlamentsmehrheit sagen Ja. Ihr Argument: Es braucht eine starke AHV, um die Renten zu zahlen. Über die Mehrwertsteuer leisten alle einen Beitrag, weil alle einkaufen. Das sei daher die sozialste Finanzierung. Für Güter des täglichen Bedarfs wie Nahrungsmittel und Medikamente bleibt der reduzierte Satz bei 2.6 Prozent.
 
 Zudem hat das Parlament auf höhere Lohnbeiträge verzichtet und der Bundesrat hatte ursprünglich sogar 0.7 Prozentpunkte beantragt.
 
@@ -48,7 +48,7 @@ Was es braucht:
 - **Eine grundlegende AHV-Reform**, die strukturell ansetzt und auch für kommende Generationen trägt, statt alle paar Jahre neue Einnahmen zu suchen.
 - **Klare Prioritäten im Bundeshaushalt:** Bevor neue Einnahmen verlangt werden, gehören die bestehenden Ausgaben kritisch auf den Prüfstand. Das ist anspruchsvoller als eine Steuererhöhung, aber langfristig der nachhaltigere Weg.
 - **Eine faire Lösung**, die die Generationengerechtigkeit wahrt.
-- **Erhöhung des Pensionsalters** oder zumindest eine Form, dass die Personen welche länger arbeiten wollen, das auch können.
+- **Erhöhung des Pensionsalters** oder zumindest eine Form, bei der Personen, die länger arbeiten wollen, das auch können.
 
 Die FDP fordert genau das: echte Reformen und Einsparungen beim Bund statt immer neuer Steuern. Mehr Argumente findest du bei der Kampagne [Keine neuen Steuern](https://keine-neuen-steuern.ch/).
 
@@ -56,7 +56,7 @@ Ehrlicherweise muss man auch sagen: Ein Nein löst das Problem nicht von allein.
 
 ## 🎯 Fazit
 
-Die 13. AHV-Rente wird ausbezahlt, das ist entschieden. Die Frage ist, ob wir sie mit einer Steuer teilfinanzieren, die das Problem nicht löst oder ob wir die AHV endlich grundlegend reformieren.
+Die 13. AHV-Rente wird ausbezahlt, das ist entschieden. Die Frage ist, ob wir sie mit einer Steuer teilfinanzieren, die das Problem nicht löst, oder ob wir die AHV endlich grundlegend reformieren.
 
 **Ich stimme am 29. November Nein, für echte Lösungen statt Symptombekämpfung.**
 

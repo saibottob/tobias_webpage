@@ -13,7 +13,7 @@ Seit Wochen herrschen in weiten Teilen der Schweiz Temperaturen über 35 Grad, u
 
 ## Mehr als nur trockene Gärten
 
-Das trifft längst nicht nur unsere Gärten. Die Landwirtschaft spürt die Folgen bereits seit Monaten: junge Pflanzen wie Mais, Zuckerrüben oder frisch angesätes Gras keimen schlechter, die Bodenfeuchte sinkt, Erträge sind gefährdet. In fast der ganzen Schweiz gilt Waldbrandgefahr der Stufe 4 von 5, im Wallis sogar die höchste Stufe 5 mit absolutem Feuerverbot. Wildtiere finden kaum noch Wasser, Jungvögel leiden unter Hitzestress, und in den Flüssen kämpfen Fische ums Überleben: tiefe Pegel, hohe Wassertemperaturen und wenig Sauerstoff. Allein im Kanton Bern mussten seit Jahresbeginn auf 26 Kilometern Gewässern rund 15'000 Fische notabgefischt und umgesiedelt werden.
+Das trifft längst nicht nur unsere Gärten. Die Landwirtschaft spürt die Folgen bereits seit Monaten: junge Pflanzen wie Mais, Zuckerrüben oder frisch angesätes Gras keimen schlechter, die Bodenfeuchte sinkt, Erträge sind gefährdet. In fast der ganzen Schweiz gilt Waldbrandgefahr der Stufe 4 von 5, im Wallis sogar die höchste Stufe 5 mit absolutem Feuerverbot. Wildtiere finden kaum noch Wasser, Jungvögel leiden unter Hitzestress, und in den Flüssen kämpfen Fische ums Überleben: tiefe Pegel, hohe Wassertemperaturen und wenig Sauerstoff. Allein im Kanton Bern mussten seit Jahresbeginn auf 26 Kilometern Gewässer rund 15'000 Fische notabgefischt und umgesiedelt werden.
 
 Wasser ist also nicht einfach nur unser Trink-, Koch- und Duschwasser. Es ist die Grundlage für unsere Nahrungsmittel, für die Tiere um uns herum und für den Wald, der selbst dringend darauf angewiesen ist. Genau deshalb lohnt es sich, auch im eigenen Haushalt bewusst mit Wasser umzugehen, auch wenn der einzelne Beitrag klein erscheint. Die gute Nachricht: Das heisst nicht Verzicht. Mit ein paar cleveren Massnahmen sparst du Wasser, Energie und Geld, ohne dass du auf Komfort verzichten musst.
 
@@ -25,7 +25,7 @@ Genau da wird's smart: Eine Sparduschbrause drosselt den Durchfluss von rund 13 
 
 ## 🌧️ Regenwasser für den Garten sammeln
 
-Ein grosser Teil des aktuellen Rekordverbrauchs entsteht durch die Bewässerung von Gärten und Poolanlagen mit Trinkwasser, genau das, worum verschiedene Gemeinden bei Trockenheit als Erstes bitten, zu reduzieren, so meldeten etwa die Gemeindebetriebe Muri bei Bern Ende Juni 2026 einen Rekord-Wasserverbrauch von rund 6'000 m³ pro Tag. Dabei braucht es für die Gartenbewässerung gar kein Trinkwasser.
+Ein grosser Teil des aktuellen Rekordverbrauchs entsteht durch die Bewässerung von Gärten und Poolanlagen mit Trinkwasser. Verschiedene Gemeinden bitten bei Trockenheit als Erstes darum, genau das zu reduzieren. So meldeten etwa die Gemeindebetriebe Muri bei Bern Ende Juni 2026 einen Rekord-Wasserverbrauch von rund 6'000 m³ pro Tag. Dabei braucht es für die Gartenbewässerung gar kein Trinkwasser.
 
 Eine einfache Regentonne mit Fallrohrfilter ist die günstigste Einstiegslösung und amortisiert sich häufig schon innerhalb einer einzigen Gartensaison. Als Nebeneffekt: Pflanzen bevorzugen das weiche, kalkfreie Regenwasser gegenüber hartem Leitungswasser, das freut auch die Blumen und das Gemüsebeet.
 
@@ -41,7 +41,7 @@ Die Schweiz gilt zu Recht als wasserreiches Land. Im Jahresmittel stimmt das auc
 
 ## Fazit
 
-Die Umstellung kostet fast nichts, hat aber eine grosse Wirkung. Eine Sparduschbrause oder eine Regentonne sind in wenigen Minuten eingerichtet und rechnen sich schnell. Wer neu baut oder saniert, kann mit einer Regenwassernutzungsanlage noch einen Schritt weitergehen. Und dabei geht es nicht nur um diese eine Trockenperiode: Wassersparen lohnt sich grundsätzlich, ob es gerade heiss und trocken ist oder nicht.
+Die Umstellung kostet fast nichts, hat aber eine grosse Wirkung. Eine Sparduschbrause oder eine Regentonne ist in wenigen Minuten eingerichtet und rechnet sich schnell. Wer neu baut oder saniert, kann mit einer Regenwassernutzungsanlage noch einen Schritt weitergehen. Und dabei geht es nicht nur um diese eine Trockenperiode: Wassersparen lohnt sich grundsätzlich, ob es gerade heiss und trocken ist oder nicht.
 
 Was ist dein Trick, um Wasser zu sparen? Schreib mir gerne per Mail an [info@tobias-gatschet.ch](mailto:info@tobias-gatschet.ch), ich freue mich über jeden Vorschlag.
 

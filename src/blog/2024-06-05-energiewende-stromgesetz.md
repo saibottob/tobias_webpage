@@ -15,7 +15,7 @@ Wir brauchen Strom, wenn wir die Energiewende schaffen wollen. Und wir brauchen 
 
 Deshalb brauchen wir einen weiteren raschen Ausbau aller erneuerbaren Energien, um die Abhängigkeit vom Ausland zu minimieren, indem wir weniger Strom und fossile Energieträger importieren müssen.
 
-## Stromgesetz statt lange Wartezeiten
+## Stromgesetz statt langer Wartezeiten
 
 Und auf ein neues Kernkraftwerk, das ohnehin nicht die erhoffte Stabilisierung bringt, können wir nicht 15 bis 20 Jahre warten. Deshalb müssen wir jetzt handeln und am 9. Juni das Stromgesetz verabschieden. Es schafft Investitionssicherheit für alle durch stabilere Preise, es verlangt keine neuen Abgaben, es wird mit vorhandenen Mitteln finanziert.
 

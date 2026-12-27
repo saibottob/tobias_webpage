@@ -28,7 +28,7 @@ Doch sobald es ernst wird und ein Projekt wirklich starten soll, passiert oft ge
 
 Das sehen wir in der Wirtschaft genauso wie in der Politik. Wir wissen, dass wir handeln müssen und trotzdem schieben wir Entscheidungen vor uns her.
 
-Und wenn dann doch einmal gehandelt wird, passiert es allzu oft nicht aus einer lösungsorientierten Perspektive, sondern geprägt von Egointeressen und dem Einfluss von Lobbies. Ein Paradebeispiel: Die Energiefrage. Anstelle mit vereinten Kräften pragmatische und zukunftsfähige Lösungen zu entwickeln, wird viel zu oft von Kurzinteressen entschieden. Das blockiert nicht nur die Wirtschaft, es schadet uns allen.
+Und wenn dann doch einmal gehandelt wird, passiert es allzu oft nicht aus einer lösungsorientierten Perspektive, sondern geprägt von Egointeressen und dem Einfluss von Lobbys. Ein Paradebeispiel: Die Energiefrage. Anstatt mit vereinten Kräften pragmatische und zukunftsfähige Lösungen zu entwickeln, wird viel zu oft von Kurzinteressen entschieden. Das blockiert nicht nur die Wirtschaft, es schadet uns allen.
 
 ## Was wir brauchen
 

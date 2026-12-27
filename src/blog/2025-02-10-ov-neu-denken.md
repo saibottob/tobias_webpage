@@ -18,7 +18,7 @@ Genf hat mit dem Gratis-ÖV für junge Menschen ab 2025 ein spannendes Modell ge
 Das Modell hat tatsächlich einige Stärken:
 
 - **Einfachheit**: Weniger Verwirrung zwischen Verkehrsverbindungen, weniger Ticketing-Aufwand
-- **Attraktivität**: ÖV als echte Alternative zum Auto: bequeuer, klar und verständlich
+- **Attraktivität**: ÖV als echte Alternative zum Auto: bequem, klar und verständlich
 - **Entlastung**: Weniger Stau und Druck auf die Strasseninfrastruktur
 
 Diese Punkte sind nicht zu unterschätzen.
@@ -40,7 +40,7 @@ Meine These: Wir sollten nicht nur über „gratis oder nicht" diskutieren, sond
 
 Neu denken bedeutet auch, sich mit neuen Angeboten und Technologien auseinanderzusetzen:
 
-- **Sharing-Modelle**: Geteilte Fahrzeuge, on-demand Angebote
+- **Sharing-Modelle**: Geteilte Fahrzeuge, On-Demand-Angebote
 - **Selbstfahrende Busse und Autos**: Reduzieren Personalkosten, erhöhen Effizienz
 - **Urbane Seilbahnen**: Unkonventionelle Lösungen für Mobilität im Raum
 

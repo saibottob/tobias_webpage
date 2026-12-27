@@ -11,7 +11,7 @@ kategorie: Gesellschaft
 
 ## Das Problem mit der 13. AHV-Rente
 
-Ab 2025 soll die 13. AHV-Rente auszahl werden. Doch die Finanzierung ist nach wie vor unklärt. Neu im Raum steht eine **temporäre Mehrwertsteuer-Erhöhung um 0,7 Prozentpunkte bis 2030**, vorgeschlagen von "bürgerlicher-mitte" Seite.
+Ab 2026 soll die 13. AHV-Rente ausbezahlt werden. Doch die Finanzierung ist nach wie vor ungeklärt. Neu im Raum steht eine **temporäre Mehrwertsteuer-Erhöhung um 0,7 Prozentpunkte bis 2030**, vorgeschlagen von bürgerlich-mittiger Seite.
 
 Und genau hier liegt das Problem:
 
@@ -23,11 +23,11 @@ Eine AHV-Rente, die mehr auszahlt, aber gleichzeitig durch höhere Preise wieder
 
 ## Die echte Lösung: AHV-Reform
 
-Dazu kommt: AHV-Reformen sind politisch extrem schwer durchzubringen. Dass bis 2030 eine echte Übergangslösung ohne Plan B darf deshalb nicht der Weg sein.
+Dazu kommt: AHV-Reformen sind politisch extrem schwer durchzubringen. Eine Übergangslösung bis 2030 ohne Plan B darf deshalb nicht der Weg sein.
 
 ## Meine Forderung
 
-Bevor wir zusätzliche Gelder verteilt werden, braucht es eine **grundlegende Reform der AHV**. Nur so stellen wir sicher, dass:
+Bevor zusätzliche Gelder verteilt werden, braucht es eine **grundlegende Reform der AHV**. Nur so stellen wir sicher, dass:
 
 - Nicht nur heutige Rentnerinnen profitieren, sondern auch wir Jüngeren im Alter noch eine sichere Rente erhalten
 - Wir nicht länger durch versteckte Inflations-Tricks zur Kasse gebeten werden

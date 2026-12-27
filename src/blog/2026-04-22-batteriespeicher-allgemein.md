@@ -33,7 +33,7 @@ Ein pragmatischer Ansatz arbeitet auch mit dem Tagesverbrauch:
 
 **Beispiel:** Ein Haushalt mit 20 kWh täglichem Verbrauch und abendlicher Lastspitze würde also rund 10 kWh benötigen, ein Wert, der realistisch ist, wenn der Speicher täglich vollgeladen wird. Die Faustformeln liefern also verschiedene Werte: Die 10 kWh gelten für hohen Verbrauch am Abend. Verteilt sich der Verbrauch gleichmässig über den Tag, reichen rund 7 kWh.
 
-Warum nicht mehr? Weil der Speicher täglich durchlaufen sollte. Ein permanenter Teillast-Betrieb ist wirtschaftlich sinnlos und modern Lithium-Systeme erreichen heute 85 bis 95 % Wirkungsgrad mit unter 5 % Selbstentladung pro Jahr.
+Warum nicht mehr? Weil der Speicher täglich durchlaufen sollte. Ein permanenter Teillast-Betrieb ist wirtschaftlich sinnlos und moderne Lithium-Systeme erreichen heute 85 bis 95 % Wirkungsgrad mit unter 5 % Selbstentladung pro Jahr.
 
 ## 🏠 Die Rolle des Nutzungsprofils
 
@@ -43,15 +43,15 @@ Ohne diese Analyse rätst du im Blindflug.
 
 ## 💰 Die versteckten Kosten falscher Dimensionierung
 
-Zu kleine Speicher bedeuten hohe Netzstromkosten trotz Solaranlage, eine geringe Unabhängigkeitsquote statt der angestrebten 60 bis 80 % und eine hartnäckig hohe Stromrechnung. Der Speicher rentiert sich einfach nicht. Zu grosse Speicher kosten höher pro kWh Kapazität, verlängern die Amortisationsdauer erheblich, lassen ungenutzten Batteriematerial altern und reduzieren die Rendite auf das eingesetzte Kapital deutlich.
+Zu kleine Speicher bedeuten hohe Netzstromkosten trotz Solaranlage, eine geringe Unabhängigkeitsquote statt der angestrebten 60 bis 80 % und eine hartnäckig hohe Stromrechnung. Der Speicher rentiert sich einfach nicht. Zu grosse Speicher kosten mehr pro kWh Kapazität, verlängern die Amortisationsdauer erheblich, lassen ungenutztes Batteriematerial altern und reduzieren die Rendite auf das eingesetzte Kapital deutlich.
 
 Beide Extreme kosten dich Geld.
 
 ## ✅ Worauf du bei der Planung achten solltest
 
-Lass einen Fachmann deinen Verbrauch über mindestens ein Jahr analysieren, nicht schätzen, sondern messen. Die Solaranlage und der Speicher müssen harmonieren, eine 10-kW-Anlage mit nur 3-kWh-Speicher ist reine Verschwendung. Plane bereits jetzt Veränderungen ein, die kommen könnten: Elektroauto, Wärmepumpe, wachsende Familie.
+Lass einen Fachmann deinen Verbrauch über mindestens ein Jahr analysieren, nicht schätzen, sondern messen. Die Solaranlage und der Speicher müssen harmonieren, eine 10-kW-Anlage mit nur einem 3-kWh-Speicher ist reine Verschwendung. Plane bereits jetzt Veränderungen ein, die kommen könnten: Elektroauto, Wärmepumpe, wachsende Familie.
 
-Achte auch auf Lade- und Entladeleistung: 3 kWh Speicher mit nur 2 kW Leistung kann deine 7-kW-Solaranlage nicht schnell genug laden. Alt und neu müssen zusammenpassen, ein Speicher ohne passendes Management-System ist ein teurer Fehlkauf.
+Achte auch auf Lade- und Entladeleistung: Ein 3-kWh-Speicher mit nur 2 kW Leistung kann deine 7-kW-Solaranlage nicht schnell genug laden. Alt und neu müssen zusammenpassen, ein Speicher ohne passendes Management-System ist ein teurer Fehlkauf.
 
 Die paar hundert Franken für eine professionelle Energieberatung sparst du schnell wieder ein, durch eine Anlage, die tatsächlich funktioniert.
 

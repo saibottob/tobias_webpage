@@ -29,7 +29,7 @@ Anstelle von Dynamik und dem Gefühl, etwas bewirken zu können, herrscht Stills
 
 ## Aber hier steckt eine Lektion
 
-Genau darin steckt eine Lektion. Nicht jeder neue Weg führt dorthin, wo wir es erhofft haben. Doch jede Erfahrung macht uns klüger, ökologisch klüger und zeigt uns, wo unser Einsatz wirklich Sinn ergibt.
+Genau darin steckt eine Lektion. Nicht jeder neue Weg führt dorthin, wo wir es erhofft haben. Doch jede Erfahrung macht uns klüger und zeigt uns, wo unser Einsatz wirklich Sinn ergibt.
 
 Das Leben besteht nicht nur aus Erfolgen, sondern auch aus Umwegen. Oft ist es gerade die Enttäuschung, die uns den Weg weist und neue Perspektiven öffnet.
 
