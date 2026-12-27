@@ -30,13 +30,11 @@
   margin-top: 24px;
 }
 .scene {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 16px 24px;
-  padding: 36px 36px 24px;
-}
-.scene-text {
-  flex: 1 1 280px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 20px 24px;
+  padding: 36px 36px 28px;
 }
 .scene-text .segmented {
   margin-bottom: 24px;
@@ -45,14 +43,116 @@
   margin-top: 12px;
   color: var(--win-mut);
 }
+.scene-answers {
+  grid-row: 2;
+}
+.scene-hint {
+  color: var(--y);
+  font-weight: 500;
+}
+.scene-answer {
+  padding: 16px 18px 18px;
+  border-radius: 16px;
+  background: var(--win-surf);
+}
+.scene-answer h3 {
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.scene-answer p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.scene-answers .text-link {
+  margin-top: 8px;
+}
 .scene-graphic {
-  flex: 999 1 560px;
+  grid-column: 2;
+  grid-row: 1 / span 2;
   min-width: 0;
 }
 .scene-svg {
   width: 100%;
-  min-width: 560px;
+  min-width: 640px;
   max-height: 540px;
+}
+/* Anklickbare Geräte (Makro `spot`) */
+.scene-svg path,
+.scene-svg circle,
+.scene-svg rect {
+  pointer-events: none;
+}
+.spot {
+  cursor: pointer;
+  outline: none;
+}
+.scene-svg .spot-area {
+  fill: transparent;
+  pointer-events: all;
+}
+.spot-pill {
+  fill: var(--win);
+  stroke: #5f8a92;
+}
+.spot text {
+  fill: var(--win-ink);
+}
+.spot-plus {
+  fill: none;
+  stroke: var(--win-mut);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.spot:hover .spot-pill,
+.spot:focus-visible .spot-pill {
+  stroke: var(--y);
+}
+.spot:focus-visible .spot-pill {
+  stroke-width: 4;
+}
+.spot[aria-pressed="true"] .spot-pill {
+  fill: var(--y);
+  stroke: var(--y);
+}
+.spot[aria-pressed="true"]:focus-visible .spot-pill {
+  stroke: #fff;
+}
+.spot[aria-pressed="true"] :is(text, .spot-mark) {
+  fill: var(--ony);
+}
+.spot[aria-pressed="true"] .spot-plus {
+  stroke: var(--ony);
+  transform: rotate(45deg);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.faq-rows {
+  margin-top: 28px;
+  border-bottom: 1px solid var(--line);
+}
+.faq-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 40px;
+  padding: 24px 0;
+  border-top: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+.faq-row:target h3 {
+  color: var(--brand);
+}
+.faq-row h3 {
+  flex: 1 1 300px;
+}
+.faq-row p + p {
+  margin-top: 12px;
+}
+.faq-row > div {
+  flex: 1.6 1 400px;
+  font-size: 18px;
+  line-height: 1.6;
 }
 .js [data-scene="energy"] :is(.scene-security, [data-scene-text="security"]),
 .js [data-scene="security"] :is(.scene-energy, [data-scene-text="energy"]),
@@ -904,6 +1004,18 @@ html:not(.js) [data-scene-text] + [data-scene-text] {
   grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
   gap: 40px 56px;
 }
+/* Vier Gruppen: nebeneinander oder zwei mal zwei, nie drei plus eine. */
+@media (min-width: 720px) {
+  .list-columns {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1100px) {
+  .list-columns {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 40px 36px;
+  }
+}
 .list-columns li {
   padding: 12px 0;
   border-top: 1px solid var(--line);
@@ -1018,6 +1130,13 @@ html:not(.js) .barrier-scene {
   min-height: 48px;
   padding: 8px 20px;
   font-size: 16px;
+}
+/* Alle Schranken starten geschlossen: bis das Skript läuft, schon «Gründe» zeigen. */
+.js .barriers:not(.is-ready) [data-barriers-title="open"] {
+  display: none;
+}
+.js .barriers:not(.is-ready) [data-barriers-title="closed"] {
+  display: inline !important;
 }
 .js [data-open="true"] .barrier-excuse,
 .js [data-open="false"] .barrier-position {
@@ -1157,6 +1276,31 @@ html:not(.js) .barrier-scene {
   margin: 24px 0 28px;
 }
 
+/* Neben der Grafik ersetzt die Antwort den Einleitungstext, damit die Tafel
+   beim Öffnen nicht höher wird. */
+@media (min-width: 1001px) {
+  .scene.has-answer .scene-text p {
+    display: none;
+  }
+}
+
+/* ============ Tablet ============ */
+@media (max-width: 1000px) {
+  .scene {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+  .scene-graphic,
+  .scene-answers {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  /* Antwort unter der Grafik, damit diese beim Antippen nicht springt. */
+  .scene-answers {
+    order: 1;
+  }
+}
+
 /* ============ Handy ============ */
 @media (max-width: 640px) {
   .scene {
@@ -1189,6 +1333,8 @@ html:not(.js) .barrier-scene {
   .station-side,
   .topic-rows p,
   .topic-rows h3,
+  .faq-row h3,
+  .faq-row > div,
   .cred-period,
   .cred-rows li > div,
   .fact-row h2,

@@ -1,0 +1,36 @@
+---
+layout: layouts/base.html
+title: Energie und Sicherheit im Haus – Tobias Gatschet
+description: "Was bringen Speicher, LEG und dynamische Stromtarife? Worauf kommt es bei WLAN und Powerline an? Kurze Antworten zu Energie und Sicherheit im Haus."
+permalink: /faq/
+cta: true
+---
+
+{% set pagehead = {
+  title: "Energie und Sicherheit",
+  accent: "im Haus.",
+  lead: "Kurze Antworten zu Geräten, Stromnetz und Funk: was sie bringen und wie du sie schützt."
+} %}
+{% include "pagehead.html" %}
+
+{% for group in [
+  { id: "energie", title: "Energie", items: house.energy },
+  { id: "sicherheit", title: "Sicherheit", items: house.security }
+] %}
+<section class="section faq-group" id="{{ group.id }}">
+  <h2 class="h-section">{{ group.title }}</h2>
+  <div class="faq-rows">
+    {% for item in group.items %}
+    <article class="faq-row" id="{{ group.id }}-{{ item.id }}">
+      <h3 class="h-list">{{ item.question }}</h3>
+      <div>
+        <p>{{ item.text }}</p>
+        {% if item.more %}<p>{{ item.more }}</p>{% endif %}
+        {% if item.post %}<a href="{{ item.post }}" class="text-link" aria-label="Mehr dazu im Blog: {{ item.name }}">Mehr dazu im Blog</a>{% endif %}
+        {% if item.source %}<a href="{{ item.source.url }}" class="text-link" target="_blank" rel="noopener noreferrer">Quelle: {{ item.source.name }}</a>{% endif %}
+      </div>
+    </article>
+    {% endfor %}
+  </div>
+</section>
+{% endfor %}

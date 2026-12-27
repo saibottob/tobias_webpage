@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.html
 title: Perspektiven – Tobias Gatschet
-description: "Meine politischen Perspektiven: liberal und pragmatisch zu Energie, Wirtschaft, Altersvorsorge, Mobilität und einer starken Schweiz – aus Sicht der FDP."
+description: "Meine politischen Perspektiven: liberal und pragmatisch zu Energie, Wirtschaft, Altersvorsorge, Mobilität und einer starken Schweiz, aus Sicht der FDP."
 cta: true
 ---
 
@@ -9,15 +9,15 @@ cta: true
   {
     id: "energie",
     title: "Energie & Nachhaltigkeit",
-    excuse: "«Warten wir auf ein neues Kernkraftwerk.»",
-    text: "Die Energiewende gelingt nur mit einem raschen Ausbau erneuerbarer Energien – nicht mit dem Warten auf ein neues Kernkraftwerk, das frühestens in 15 bis 20 Jahren Strom liefert. Ich setze mich für Investitionssicherheit sowie für mehr einheimischen Strom und mehr Winterstrom ein – ohne Natur und Landschaft aus den Augen zu verlieren.",
+    excuse: "«Das hat noch Zeit.»",
+    text: "Die Energiewende gelingt nur mit einem raschen Ausbau erneuerbarer Energien. Ein neues Kernkraftwerk ist keine Lösung, die wir jetzt angehen können: Es liefert frühestens in 15 bis 20 Jahren Strom. Ich setze mich für Investitionssicherheit sowie für mehr einheimischen Strom und mehr Winterstrom ein, ohne Natur und Landschaft aus den Augen zu verlieren.",
     posts: ["/blog/windkraft-mont-crosin/", "/blog/energiewende-stromgesetz/"]
   },
   {
     id: "wirtschaft",
     title: "Wirtschaft & Altersvorsorge",
     excuse: "«Die Reform kann noch warten.»",
-    text: "Reformen bei AHV und Altersvorsorge dürfen nicht endlos vor sich hergeschoben werden. Ich stehe für tragfähige, faire Lösungen ein, die auch in zehn oder zwanzig Jahren noch funktionieren – statt für kurzfristige Versprechen oder pauschale Steuererhöhungen.",
+    text: "Reformen bei AHV und Altersvorsorge dürfen nicht endlos vor sich hergeschoben werden. Ich stehe für tragfähige, faire Lösungen ein, die auch in zehn oder zwanzig Jahren noch funktionieren, statt für kurzfristige Versprechen oder pauschale Steuererhöhungen.",
     posts: ["/blog/ahv-mwst-abstimmung-2026/"]
   },
   {
@@ -30,8 +30,8 @@ cta: true
   {
     id: "schweiz",
     title: "Starke Schweiz",
-    excuse: "«Andere sollen uns sagen, wer wir sind.»",
-    text: "Unser Reichtum steckt nicht im Boden, sondern in unseren Köpfen, unseren Ideen und unserer Art, Dinge anzupacken. Ich setze mich dafür ein, dass wir zu unseren Stärken stehen – Bildung, Innovation, Eigenständigkeit – und uns nicht von aussen vorschreiben lassen, wer wir sind.",
+    excuse: "«Das können andere besser.»",
+    text: "Unser Reichtum steckt nicht im Boden, sondern in unseren Köpfen, unseren Ideen und unserer Art, Dinge anzupacken. Ich setze mich dafür ein, dass wir zu unseren Stärken stehen: Bildung, Innovation und Eigenständigkeit. Wir sollten uns nicht von aussen vorschreiben lassen, wer wir sind.",
     posts: ["/blog/1-august-schweiz/"]
   }
 ] %}
@@ -44,12 +44,12 @@ cta: true
     </h1>
     <div class="barriers-intro">
       <div>
-        <p class="lead">Liberal, pragmatisch, lösungsorientiert – meine Sicht auf Energie, Wirtschaft und Zusammenarbeit im Alltag.</p>
-        <p class="lead">Politik heisst für mich: anpacken statt aussitzen, Lösungen statt Blockaden. Hier teile ich, wofür ich einstehe – als liberal denkender Mensch und Mitglied der FDP.</p>
+        <p class="lead">Politik heisst für mich: anpacken statt aussitzen. Hier liest du, wofür ich als liberal denkender Mensch und Mitglied der FDP einstehe.</p>
+        <p class="lead js-only">Jede Schranke steht für eine Ausrede. Öffne sie und lies meine Haltung dazu.</p>
       </div>
       <div class="segmented js-only" role="group" aria-label="Alle Schranken">
-        <button type="button" data-barriers-all="close" aria-pressed="false">Alle zu</button>
-        <button type="button" data-barriers-all="open" aria-pressed="false">Alle auf</button>
+        <button type="button" data-barriers-all="close" aria-pressed="false">Alle schliessen</button>
+        <button type="button" data-barriers-all="open" aria-pressed="false">Alle öffnen</button>
       </div>
     </div>
   </header>
@@ -65,7 +65,7 @@ cta: true
 
   <div class="barrier-grid">
     {% for topic in topics %}
-    <article class="barrier-item" data-barrier-item="{{ loop.index0 }}" data-open="{{ 'true' if loop.first else 'false' }}">
+    <article class="barrier-item" data-barrier-item="{{ loop.index0 }}" data-open="false">
       <h2 class="h-row">{{ topic.title }}</h2>
       <div class="barrier-excuse">
         <p>{{ topic.excuse }}</p>
@@ -85,16 +85,16 @@ cta: true
   <h2 class="h-section">Handeln statt Reden</h2>
   <div class="text-columns">
     <p>
-      Ich habe wenig übrig für endlose Sitzungen ohne Entscheidungen. Ob in der
+      Sitzungen ohne Entscheid bringen niemanden weiter. Ob in der
       Wirtschaft oder in der Politik: Ich will weniger Bedenken und mehr Mut,
       weniger «Warum nicht?» und mehr «Wie machen wir es möglich?».
     </p>
     <p>
       Mein Fokus: Ideen und Projekte, die Technologie verständlich machen,
-      Zusammenarbeit fördern und nachhaltige Verbesserungen ermöglichen –
+      Zusammenarbeit fördern und nachhaltige Verbesserungen ermöglichen,
       beruflich in der Energietechnik, politisch in der Gemeinde und darüber
       hinaus.
     </p>
   </div>
-  <a class="btn" href="/blogs">Zu den Blogbeiträgen</a>
+  <a class="btn" href="/blogs">Alle Blogbeiträge lesen</a>
 </section>

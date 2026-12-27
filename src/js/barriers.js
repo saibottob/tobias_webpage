@@ -60,4 +60,5 @@ export function initBarriers() {
     })
   );
   render();
+  root.classList.add("is-ready");
 }

@@ -85,12 +85,14 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 │   ├── datenschutz.html       # Privacy policy
 │   ├── impressum.html         # Imprint
 │   ├── 404.html               # Not-found page
+│   ├── faq.html               # Answers on energy and security (from house.json)
 │   ├── feed.njk               # Atom feed at /feed.xml
 │   ├── sitemap.xml.njk        # Sitemap at /sitemap.xml
 │   ├── robots.txt
 │   ├── _data/
 │   │   ├── build.js           # build.year and build.date, evaluated on every build
 │   │   ├── education.json     # Certificates and events for the about page
+│   │   ├── house.json         # Questions and answers for the house graphic and /faq/
 │   │   ├── site.json          # URL, author, language, feed metadata, GoatCounter ID
 │   │   ├── skills.json        # Skill groups on the about page
 │   │   └── social.json        # Social profiles and curated LinkedIn posts
@@ -142,6 +144,7 @@ The GitHub workflow uses Node.js 22. Eleventy 3 itself requires Node.js 18 or ne
 - `src/_data/site.json` – site metadata: URL, author, language, feed title/subtitle and GoatCounter ID. Social links are **not** here; they live in `src/_data/social.json`.
 - `src/_data/build.js` – `build.year` for the footer copyright and `build.date` as ISO timestamp, recalculated on every build.
 - `src/_data/education.json` – certificates and events on the about page.
+- `src/_data/house.json` – questions and answers per device of the house graphic (`energy`, `security`); used next to the graphic on the homepage and on `/faq/`. `more` and `source` only appear on `/faq/`; entries with `faqOnly: true` have no device in the graphic.
 - `src/_data/skills.json` – skill groups (`title`, `skills`) rendered as columns on the about page.
 - Markdown frontmatter – every Markdown file's YAML front matter becomes `post.data.*` / `page.data.*`.
 
@@ -307,9 +310,9 @@ Edit `src/_includes/basenavigation.html` – add an `<li>` to the `<ul class="na
 There are no runtime dependencies. `src/js/site.js` imports and starts the feature modules:
 
 - `theme.js` – light/dark toggle, follows the device while nothing is stored
-- `scene.js` – energy/security switch of the house graphic (sets `data-scene`, CSS does the rest)
+- `scene.js` – energy/security switch of the house graphic (sets `data-scene`, CSS does the rest) and the clickable devices: links to `/faq/#…` that show the answer next to the graphic
 - `stations.js` – career stations on the about page
-- `barriers.js` – barriers on the politics page: single toggles, all open/closed, switching title
+- `barriers.js` – barriers on the politics page: all closed at the start, single toggles, all open/closed, switching title
 - `blog-filter.js` – category filter, search, result count, `?kategorie=`
 - `copy-link.js` – copy feed link, e-mail address and article link
 - `dom.js` – shared DOM helpers
@@ -324,7 +327,7 @@ The category pills on `/blogs/` are built from `collections.blogCategories` (wit
 
 `lib/content-outline.js` gives every Markdown `h2` an ID; the contents list appears from two headings on. Images are at most 700px wide. If the text itself starts with an image, the title image above it is left out.
 
-Animated article graphics live in `src/_includes/graphics/blog/` and are built from the macros in `graphics/parts.html` (`node`, `flow`, `icon`, `pill`, `figure`). `graphic: name` in the frontmatter replaces the title image in the article; `image` stays the picture for lists and social cards. Inside the text use `{% include "graphics/blog/name.html" %}` on its own line; the output must not contain blank lines, otherwise Markdown breaks it. Graphics inside the text need a still image (`still`), because the feed shows that instead of the SVG (`graphicsToImages`). Pill widths depend on the measured text width, so measure again when a label changes.
+Animated article graphics live in `src/_includes/graphics/blog/` and are built from the macros in `graphics/parts.html` (`node`, `flow`, `icon`, `figure`; `spot` is the clickable device of the house graphic). `graphic: name` in the frontmatter replaces the title image in the article; `image` stays the picture for lists and social cards. Inside the text use `{% include "graphics/blog/name.html" %}` on its own line; the output must not contain blank lines, otherwise Markdown breaks it. Graphics inside the text need a still image (`still`), because the feed shows that instead of the SVG (`graphicsToImages`). Label widths of `spot` depend on the measured text width, so measure again when a label changes.
 
 ### SEO, Feed and Sitemap
 
@@ -338,7 +341,7 @@ Animated article graphics live in `src/_includes/graphics/blog/` and are built f
 ### Accessibility and Navigation
 
 - A skip link, visible focus styles, ARIA live status messages and reduced-motion support are built in.
-- There is no burger menu: on small screens the links wrap to a second row.
+- There is no burger menu: on small screens the links move to a second row and the theme button sits next to the name.
 
 ### Build Checks
 

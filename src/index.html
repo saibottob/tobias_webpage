@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.html
 title: Tobias Gatschet – Smart Energy, Technik & Gesellschaft
-description: "Wege finden statt Gründe suchen – für Energie, Technik und Gesellschaft. Persönliche Website von Tobias Gatschet, Smart Energy Specialist bei Soleco."
+description: "Wege finden statt Gründe suchen. Für Energie, Technik und Gesellschaft. Persönliche Website von Tobias Gatschet, Smart Energy Specialist bei Soleco."
 personSchema: true
 cta: true
 ---
@@ -13,8 +13,7 @@ cta: true
   </h1>
   <div class="home-intro">
     <p class="lead">
-      Wege finden statt Gründe suchen – für Energie, Technik und Gesellschaft.
-      Smart Energy Specialist bei Soleco.
+      Wege finden statt Gründe suchen. Für Energie, Technik und Gesellschaft.
     </p>
     <div class="btn-row">
       <a href="/blogs" class="btn btn--primary">Blog lesen</a>
@@ -32,13 +31,27 @@ cta: true
     <div aria-live="polite">
       <div data-scene-text="energy">
         <h2 class="h-small">Wohin fliesst der Strom?</h2>
-        <p>Vom Dach ins Haus, in den Speicher und ins Auto. Entscheidend ist, wie viel Solarstrom direkt vor Ort genutzt wird.</p>
+        <p>Vom Dach ins Haus, in den Speicher und ins Auto. Je mehr Solarstrom du selbst nutzt, desto mehr lohnt er sich.</p>
       </div>
       <div data-scene-text="security">
         <h2 class="h-small">Wo ist der Zaun offen?</h2>
-        <p>Von der Wärmepumpe bis zur Waschmaschine: Viele Geräte hängen am Internet. Ein einziger offener Fernzugriff genügt und Fremde können eingreifen.</p>
+        <p>Von der Wärmepumpe bis zur Waschmaschine: Viele Geräte hängen am Internet. Schon ein offener Fernzugriff kann reichen, damit Fremde eingreifen.</p>
       </div>
     </div>
+  </div>
+  <div class="scene-answers">
+    <p class="scene-hint js-only">Wähle ein Gerät und erfahre mehr.</p>
+    <div aria-live="polite">
+      {% for group, items in { energy: house.energy, security: house.security } %}
+      {% for item in items %}{% if not item.faqOnly %}
+      <div class="scene-answer" data-answer="{{ group }}-{{ item.id }}" hidden>
+        <h3>{{ item.question }}</h3>
+        <p>{{ item.text }}</p>
+      </div>
+      {% endif %}{% endfor %}
+      {% endfor %}
+    </div>
+    <a href="/faq/" class="text-link">Alle Fragen und Antworten</a>
   </div>
   <div class="scene-graphic scroller" tabindex="0" role="group" aria-label="Grafik, seitlich verschiebbar">
     {% include "graphics/house.html" %}
@@ -79,7 +92,7 @@ cta: true
 <section class="section">
   <h2 class="h-section">Technik trifft Praxis.</h2>
   <p class="lead">
-    Ich verbinde Smart-Energy-Know-how mit pragmatischer Umsetzung – im
+    Ich verbinde Smart-Energy-Know-how mit pragmatischer Umsetzung, im
     Beruf wie in der Gesellschaft.
   </p>
   <div class="topic-rows">
@@ -89,7 +102,7 @@ cta: true
     </a>
     <a href="/aboutme#werdegang">
       <h3 class="h-row">Strategie &amp; Umsetzung</h3>
-      <p>Von der ersten Idee bis zum laufenden Produkt – mit Fokus auf Wirkung und Klarheit.</p>
+      <p>Von der ersten Idee bis zum laufenden Produkt, mit Fokus auf Wirkung und Klarheit.</p>
     </a>
     <a href="/politics">
       <h3 class="h-row">Politik &amp; Gesellschaft</h3>

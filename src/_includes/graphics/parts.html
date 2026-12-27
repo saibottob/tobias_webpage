@@ -1,7 +1,7 @@
 {#- Bausteine der Grafiken. Keine Leerzeilen ausgeben: Markdown würde den HTML-Block dort beenden. -#}
-{#- Schild mit gleichmässigem Innenabstand. x = linker Rand, cy = Mitte, textWidth = gemessene Breite des Texts (Geist 500, 14px). -#}
-{% macro pill(x, cy, textWidth, label, color, square) -%}
-<g><rect x="{{ x }}" y="{{ cy - 15 }}" width="{{ textWidth + 46 }}" height="30" rx="15" fill="var(--win)" stroke="#3A5E65"/>{% if square %}<rect x="{{ x + 14 }}" y="{{ cy - 5 }}" width="10" height="10" rx="2.5" fill="{{ color }}"/>{% else %}<circle cx="{{ x + 19 }}" cy="{{ cy }}" r="5" fill="{{ color }}"/>{% endif %}<text x="{{ x + 32 }}" y="{{ cy + 5 }}" font-size="14" font-weight="500" fill="#EAF2F2">{{ label }}</text></g>
+{#- Anklickbares Gerät: Link ins FAQ, src/js/scene.js zeigt die Antwort direkt neben der Grafik. area = Pfad der Klickfläche auf dem Gerät, x = linker Rand und cy = Mitte des Schilds, textWidth = gemessene Textbreite (Geist 500, 14px). -#}
+{% macro spot(group, id, area, x, cy, textWidth, label, color, square) -%}
+<a class="spot" href="/faq/#{{ 'energie' if group == 'energy' else 'sicherheit' }}-{{ id }}" data-spot="{{ group }}-{{ id }}"><path class="spot-area" d="{{ area }}"/><rect class="spot-area" x="{{ x }}" y="{{ cy - 28 }}" width="{{ textWidth + 66 }}" height="56"/><rect class="spot-pill" x="{{ x }}" y="{{ cy - 15 }}" width="{{ textWidth + 66 }}" height="30" rx="15"/>{% if square %}<rect class="spot-mark" x="{{ x + 14 }}" y="{{ cy - 5 }}" width="10" height="10" rx="2.5" fill="{{ color }}"/>{% else %}<circle class="spot-mark" cx="{{ x + 19 }}" cy="{{ cy }}" r="5" fill="{{ color }}"/>{% endif %}<text x="{{ x + 32 }}" y="{{ cy + 5 }}" font-size="14" font-weight="500">{{ label }}</text><path class="spot-plus" d="M{{ x + textWidth + 42 }} {{ cy }}h10m-5 -5v10"/></a>
 {%- endmacro %}
 {#- Symbole, um den Nullpunkt gezeichnet, rund 30px gross. -#}
 {% macro icon(name) -%}

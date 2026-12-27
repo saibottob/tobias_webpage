@@ -11,13 +11,13 @@ kategorie: Gesellschaft
 
 ## Das Problem mit der 13. AHV-Rente
 
-Ab 2025 soll die 13. AHV-Rente auszahl werden. Doch die Finanzierung ist nach wie vor unklärt. Neu im Raum steht eine **temporäre Mehrwertsteuer-Erhöhung um 0,7 Prozentpunkte bis 2030** – vorgeschlagen von "bürgerlicher-mitte" Seite.
+Ab 2025 soll die 13. AHV-Rente auszahl werden. Doch die Finanzierung ist nach wie vor unklärt. Neu im Raum steht eine **temporäre Mehrwertsteuer-Erhöhung um 0,7 Prozentpunkte bis 2030**, vorgeschlagen von "bürgerlicher-mitte" Seite.
 
 Und genau hier liegt das Problem:
 
 ## Das Nullsummenspiel
 
-Eine Mehrwertsteuer-Erhöhung kommt nicht in Frage. Denn sie bedeutet, dass alles noch teurer wird. Vom täglichen Einkauf bis hin zu Dienstleistungen – wir alle spüren bereits jetzt, dass das Leben immer kostspieliger wird.
+Eine Mehrwertsteuer-Erhöhung kommt nicht in Frage. Denn sie bedeutet, dass alles noch teurer wird. Vom täglichen Einkauf bis hin zu Dienstleistungen: Wir alle spüren bereits jetzt, dass das Leben immer kostspieliger wird.
 
 Eine AHV-Rente, die mehr auszahlt, aber gleichzeitig durch höhere Preise wieder aufgefressen wird, ist nichts anderes als ein **Nullsummenspiel**. Am Ende bezahlen wir mehr, ohne dass jemand wirklich profitiert.
 
@@ -33,4 +33,4 @@ Bevor wir zusätzliche Gelder verteilt werden, braucht es eine **grundlegende Re
 - Wir nicht länger durch versteckte Inflations-Tricks zur Kasse gebeten werden
 - Eine faire Lösung entsteht, die Generationengerechtigkeit wahrt
 
-**#AHV #Rente #FDP** – Für echte Lösungen statt Symptombekämpfung.
+**#AHV #Rente #FDP** Für echte Lösungen statt Symptombekämpfung.

@@ -2,33 +2,39 @@
   {
     "title": "Energie",
     "skills": [
-      "Energy Management System (EMS)",
-      "Smart Grid & IoT",
-      "Wärmepumpen Integration",
-      "Batteriespeicher Management",
-      "Ladestationen Integration"
+      "Energiemanagement (EMS)",
+      "Smart Grid und IoT",
+      "Wärmepumpen, Speicher und Ladestationen"
     ]
   },
   {
     "title": "Technik",
     "skills": [
-      "Embedded Systems",
-      "C / C++",
+      "Embedded Systems mit C/C++",
       "Python",
-      "KI / AI",
-      "Bluetooth & WiFi",
-      "Radar",
-      "Wireless Sensor Networks"
+      "Künstliche Intelligenz",
+      "Web und Cloud mit Java und Angular",
+      "Funk und Sensorik: Bluetooth, WLAN, Radar"
     ]
   },
   {
-    "title": "Führung",
+    "title": "Projekte und Beratung",
     "skills": [
-      "Agile Methodologies",
       "Projektleitung",
-      "Project Lead (PL)",
-      "Product Owner (PO)",
+      "Product Owner",
+      "Agiles Arbeiten",
       "IT-Beratung"
+    ]
+  },
+  {
+    "title": "Wie ich arbeite",
+    "skills": [
+      "Technische Leidenschaft",
+      "Analytisches Ingenieurdenken",
+      "Lösungsorientiert, mit Blick über den Tellerrand",
+      "Wirkung erzielen",
+      "Detailbewusst",
+      "Hilfsbereit"
     ]
   }
 ]

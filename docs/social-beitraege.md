@@ -32,7 +32,7 @@ Die Idee war, die letzten Beiträge von LinkedIn und X direkt auf der Website zu
 
 ## Umsetzung
 
-- `src/blogs.html` enthält den Abschnitt «Zuletzt geteilt» mit den drei neuesten LinkedIn-Einträgen aus dem Feld `posts` von `src/_data/social.json`.
+- `src/blogs.html` enthält den Abschnitt «Auf LinkedIn» mit den drei neuesten LinkedIn-Einträgen aus dem Feld `posts` von `src/_data/social.json`.
 - Die Profil-Links (LinkedIn, X, Instagram, Facebook) liegen im Feld `profiles` derselben Datei und erscheinen auf der Kontaktseite; ein neues Netzwerk braucht nur einen Eintrag.
 - Die Gestaltung liegt in `src/css/pages.css` (`.linkedin-card`).
 - Die Datenschutzerklärung hält fest, dass keine Inhalte sozialer Netzwerke eingebettet werden.

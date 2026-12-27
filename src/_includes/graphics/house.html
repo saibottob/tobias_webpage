@@ -1,5 +1,5 @@
 {%- import "graphics/parts.html" as g -%}
-<svg viewBox="0 0 800 476" role="img" aria-label="Haus und Betrieb mit Energieflüssen und Netzzugängen" class="scene-svg" stroke-linejoin="round" stroke-linecap="round">
+<svg viewBox="0 0 800 476" role="group" aria-label="Haus und Betrieb mit Energieflüssen und Netzzugängen" class="scene-svg" stroke-linejoin="round" stroke-linecap="round">
 <path d="M300 32L-63.7 242" fill="none" stroke="#1C3B41" stroke-width="1"/>
 <path d="M352 62L-11.8 272" fill="none" stroke="#1C3B41" stroke-width="1"/>
 <path d="M403.9 92L40.2 302" fill="none" stroke="#1C3B41" stroke-width="1"/>
@@ -124,12 +124,18 @@
 <path d="M213.4 262L160.6 231.5" fill="none" stroke="#8FE0B0" stroke-width="3.4" class="flow"/>
 <path d="M248 302L200.4 329.5L141.5 295.5" fill="none" stroke="#FF9A70" stroke-width="3.4" class="flow"/>
 <path d="M358.9 348L381.4 361" fill="none" stroke="#FF9A70" stroke-width="3.4" class="flow"/>
-{{ g.pill(288, 44, 41.6, "Sonne", "#F4C300") }}
-{{ g.pill(114, 100, 58.2, "Speicher", "#8FE0B0") }}
-{{ g.pill(12, 328, 91, "Wärmepumpe", "#FF9A70") }}
-{{ g.pill(444, 426, 76.5, "Elektroauto", "#FF9A70") }}
-{{ g.pill(558, 150, 48, "Betrieb", "#7CCBD6") }}
-{{ g.pill(703, 122, 31.4, "Netz", "#7CCBD6") }}
+{{ g.spot("energy", "sonne", "M210 8H290V80H210Z", 290, 44, 41.6, "Sonne", "#F4C300") }}
+{{ g.spot("energy", "speicher", "M134 116H198V230H134Z", 98, 100, 58.2, "Speicher", "#8FE0B0") }}
+{{ g.spot("energy", "waermepumpe", "M72 208H157V304H72Z", 1, 328, 91, "Wärmepumpe", "#FF9A70") }}
+{{ g.spot("energy", "elektroauto", "M366 322H490V420H366Z", 444, 446, 76.5, "Elektroauto", "#FF9A70") }}
+{{ g.spot("energy", "betrieb", "M510 178H700V354H510Z", 550, 150, 48, "Betrieb", "#7CCBD6") }}
+{{ g.spot("energy", "netz", "M702 145H784V326H702Z", 694, 122, 31.4, "Netz", "#7CCBD6") }}
+<path d="M521 280V374" fill="none" stroke="#7CCBD6" stroke-width="1.6"/>
+<rect x="515" y="274" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
+{{ g.spot("energy", "leg", "M507 266H535V294H507Z", 500, 389, 80.4, "Strom teilen", "#7CCBD6", true) }}
+<path d="M722 291V374" fill="none" stroke="#7CCBD6" stroke-width="1.6"/>
+<rect x="716" y="285" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
+{{ g.spot("energy", "tarif", "M708 277H736V305H708Z", 661, 389, 66.9, "Stromtarif", "#7CCBD6", true) }}
 </g>
 </g>
 <g class="scene-security">
@@ -149,24 +155,28 @@
 <path d="M513.9 380.5L513.9 352.5" fill="none" stroke="#7CCBD6" stroke-width="2.4"/>
 <path d="M464.5 409L464.5 381" fill="none" stroke="#7CCBD6" stroke-width="2.4"/>
 <path d="M416 437L416 409" fill="none" stroke="#7CCBD6" stroke-width="2.4"/>
-<circle cx="640" cy="52" r="24" fill="var(--win)" stroke="#8FB9C0" stroke-width="1.600"/>
-<path d="M616 52h48M640 28q-20 24 0 48M640 28q20 24 0 48" fill="none" stroke="#8FB9C0" stroke-width="1.400"/>
-<path d="M624 74L504 330L395 282" fill="none" stroke="#FF9A70" stroke-width="3.400" class="flow"/>
+<circle cx="480" cy="52" r="24" fill="var(--win)" stroke="#8FB9C0" stroke-width="1.600"/>
+<path d="M456 52h48M480 28q-20 24 0 48M480 28q20 24 0 48" fill="none" stroke="#8FB9C0" stroke-width="1.400"/>
+<path d="M480 84V233L395 282" fill="none" stroke="#FF9A70" stroke-width="3.400" class="flow"/>
 <circle cx="395" cy="282" r="7" fill="#FF9A70"/>
 <path d="M358.9 348L381.4 361" fill="none" stroke="#7CCBD6" stroke-width="3.4" class="flow"/>
 <path d="M248 302L200.4 329.5L141.5 295.5" fill="none" stroke="#7CCBD6" stroke-width="3.4" class="flow"/>
 <path d="M213.4 262L160.6 231.5" fill="none" stroke="#7CCBD6" stroke-width="3.4" class="flow"/>
-{{ g.pill(504, 52, 51.7, "Internet", "#8FB9C0") }}
-{{ g.pill(540, 380, 123.8, "Offener Fernzugriff", "#FF9A70") }}
+{{ g.spot("security", "ladestation", "M366 322H490V420H366Z", 470, 434, 77.6, "Ladestation", "#7CCBD6", true) }}
+{{ g.spot("security", "internet", "M452 24H508V80H452Z", 514, 52, 51.7, "Internet", "#8FB9C0") }}
+{{ g.spot("security", "fernzugriff", "M372 250H500V312H372Z", 496, 132, 123.8, "Offener Fernzugriff", "#FF9A70") }}
 <path d="M236 251V419" fill="none" stroke="#7CCBD6" stroke-width="1.600"/>
 <rect x="230" y="245" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
-{{ g.pill(97, 434, 107, "Waschmaschine", "#7CCBD6", true) }}
+{{ g.spot("security", "waschmaschine", "M214 222H258V280H214Z", 78, 434, 107, "Waschmaschine", "#7CCBD6", true) }}
 <path d="M116 292V363" fill="none" stroke="#7CCBD6" stroke-width="1.6"/>
 <rect x="110" y="286" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
-{{ g.pill(10, 378, 108, "Getrenntes Netz", "#7CCBD6", true) }}
+{{ g.spot("security", "waermepumpe", "M72 208H157V304H72Z", 2, 378, 108, "Getrenntes Netz", "#7CCBD6", true) }}
 <path d="M166 93V134" fill="none" stroke="#7CCBD6" stroke-width="1.6"/>
 <rect x="160" y="133" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
-{{ g.pill(58, 78, 118.8, "Aktuelle Firmware", "#7CCBD6", true) }}
+{{ g.spot("security", "speicher", "M134 116H198V230H134Z", 42, 78, 118.8, "Aktuelle Firmware", "#7CCBD6", true) }}
+<path d="M311 126a16 16 0 0 1 22 0M303 117a28 28 0 0 1 38 0" fill="none" stroke="#7CCBD6" stroke-width="2"/>
+<rect x="316" y="132" width="12" height="12" rx="3" fill="var(--win)" stroke="#7CCBD6" stroke-width="2"/>
+{{ g.spot("security", "wlan", "M300 104H344V150H300Z", 346, 112, 41, "WLAN", "#7CCBD6", true) }}
 </g>
 </g>
 </svg>

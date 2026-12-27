@@ -11,7 +11,7 @@ kategorie: Perspektiven
 
 ## Enttäuschung ist das Ende der Illusion und der Anfang von Klarheit
 
-> Die Realität ist anders als erhofft. Das ist nicht das Ende – das ist der Anfang.
+> Die Realität ist anders als erhofft. Das ist nicht das Ende, das ist der Anfang.
 
 ---
 
@@ -43,8 +43,8 @@ Es werden sich neue Chancen ergeben, wenn man danach sucht!
 
 Enttäuschungen sind kein Ende. Sie sind ein Kompass, der uns näher zu den Wegen führt, die wirklich zu uns passen.
 
-Wenn wir nach vorne schauen, wieder aufstehen und offen bleiben – werden sich neue Chancen ergeben.
+Wenn wir nach vorne schauen, wieder aufstehen und offen bleiben, werden sich neue Chancen ergeben.
 
-Es ist die Zeit, die alten Erfolge loszulassen und die Zukunft aktiv zu gestalten – mit Klarheit statt Illusion.
+Es ist die Zeit, die alten Erfolge loszulassen und die Zukunft aktiv zu gestalten, mit Klarheit statt Illusion.
 
 **#Chancen #Klarheit #Perspektive #Wachstum #Zukunft**

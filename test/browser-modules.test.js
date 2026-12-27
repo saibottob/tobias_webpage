@@ -41,3 +41,10 @@ test("stationState unterscheidet vergangene, aktive und spätere Stationen", asy
   const { stationState } = await load("stations.js");
   assert.deepEqual([0, 1, 2].map((i) => stationState(i, 1)), ["past", "active", "future"]);
 });
+
+test("nextAnswer öffnet ein Gerät, wechselt und schliesst beim zweiten Klick", async () => {
+  const { nextAnswer } = await load("scene.js");
+  assert.equal(nextAnswer(null, "energy-speicher"), "energy-speicher");
+  assert.equal(nextAnswer("energy-speicher", "energy-netz"), "energy-netz");
+  assert.equal(nextAnswer("energy-netz", "energy-netz"), null);
+});
