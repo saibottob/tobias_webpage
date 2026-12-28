@@ -34,7 +34,7 @@ jobs:
   deploy:
     name: Build und FTPS-Upload
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - name: Repository auschecken
         uses: actions/checkout@v4

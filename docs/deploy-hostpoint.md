@@ -51,6 +51,8 @@ Wenn die Secrets schon vor dem Merge existieren, lädt der Merge sofort wirklich
 
 - Protokoll: explizites FTPS auf Port 21 (`AUTH TLS`), Steuer- und Datenverbindung verschlüsselt. Das Zertifikat des Hostnamens wird geprüft. `FTP_SERVER` muss zum Zertifikat passen.
 - Hochgeladen wird nur der Inhalt von `dist`, in den Zielordner hinein, nicht in einen Unterordner `dist`.
+- Es werden vier Dateien gleichzeitig hochgeladen: zuerst `assets/`, `css/` und `js/`, danach die Seiten und alles Übrige. Bricht der Upload ab, verweist so keine neue Seite auf fehlende Dateien.
+- Der ganze Lauf hat ein Zeitlimit von 45 Minuten. Scheitert er, lässt er sich unter **Actions** mit **Re-run jobs** wiederholen.
 - Gleichnamige Dateien werden überschrieben. Dateien, die nur auf dem Server liegen (`.htaccess`, Statistiken, andere Domains, manuell hochgeladene Dateien), bleiben.
 - Es gibt kein `--delete` und kein `dangerous-clean-slate`. Ein Blogpost, der aus dem Repo verschwindet, bleibt online, bis er in FileZilla gelöscht wird.
 - Ein falscher, aber vorhandener Zielordner wird überschrieben. `www/` allein enthält die anderen Domains und wird vom Workflow abgelehnt. Vor dem ersten echten Lauf den Dry-Run machen und im Log prüfen, dass der Pfad der Website-Ordner ist und ein bekannter Blogpost vorkommt.

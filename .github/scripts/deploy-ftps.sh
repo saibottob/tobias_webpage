@@ -128,12 +128,20 @@ mirror = [
     "--transfer-all",
     "--overwrite",
     "--no-perms",
+    "--parallel=4",
 ]
 if dry:
     mirror.append("--dry-run")
 forbidden = ("--delete", "--Remove-source-files", "--Move")
 if any(arg == flag or arg.startswith("--delete") for arg in mirror for flag in forbidden):
     raise SystemExit("Interner Fehler: Löschoption im mirror-Befehl.")
+
+# Zuerst Bilder, CSS und JS, danach alles Übrige mit den Seiten. Bricht der
+# Upload ab, verweist so keine neue Seite auf Dateien, die noch fehlen.
+ASSET_DIRS = ("assets", "css", "js")
+asset_dirs = [name for name in ASSET_DIRS if os.path.isdir(os.path.join(os.environ["LOCAL_ABS"], name))]
+asset_mirrors = [" ".join(mirror) + f" {name} {name}" for name in asset_dirs]
+pages_mirror = " ".join(mirror + [f"--exclude ^{name}/" for name in asset_dirs]) + " . ."
 
 server = os.environ["FTP_SERVER"]
 lines = [
@@ -155,7 +163,8 @@ lines = [
     f"user {q(os.environ['FTP_USERNAME'])} {q(os.environ['FTP_PASSWORD'])}",
     f"cd {q(os.environ['FTP_SERVER_DIR'])}",
     f"lcd {q(os.environ['LOCAL_ABS'])}",
-    " ".join(mirror) + " . .",
+    *asset_mirrors,
+    pages_mirror,
     "bye",
 ]
 with open(path, "w", encoding="utf-8") as handle:
